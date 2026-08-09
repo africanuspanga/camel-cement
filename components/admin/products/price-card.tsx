@@ -27,8 +27,8 @@ export function PriceCard({ currentPrice }: { currentPrice: number }) {
     startTransition(async () => {
       const result = await updateBagPrice(Math.round(parsed));
       if (result.ok) {
-        toast.success("Price updated", {
-          description: `All products now show ${formatTzs(Math.round(parsed))} per 50 kg bag.`,
+        toast.success("Default price updated", {
+          description: `Products without their own price now show ${formatTzs(Math.round(parsed))} per 50 kg bag.`,
         });
       } else {
         toast.error("Could not update price", { description: result.error });
@@ -44,11 +44,11 @@ export function PriceCard({ currentPrice }: { currentPrice: number }) {
             className="size-5 text-camel-green-700"
             aria-hidden="true"
           />
-          Bag price
+          Default bag price
         </CardTitle>
         <CardDescription>
-          The retail price per 50 kg bag shown on product cards, product pages
-          and the cart. Currently{" "}
+          The fallback price per 50 kg bag, used by any product that does not
+          have its own price set below. Currently{" "}
           <span className="font-bold tabular-nums text-foreground">
             {formatTzs(currentPrice)}
           </span>

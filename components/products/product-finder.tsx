@@ -80,19 +80,19 @@ export function recommendProduct(answers: FinderAnswers): Recommendation {
 
   switch (activity) {
     case "ready-mix":
-      slug = "42-5r";
+      slug = "imaraplus-42-5r";
       reasons.push(
         "Ready-mix concrete production relies on the high early strength and dense concrete performance that Grade 42.5R is developed for."
       );
       break;
     case "structural":
       if (rapid) {
-        slug = "42-5r";
+        slug = "imaraplus-42-5r";
         reasons.push(
           "Rapid early strength development keeps formwork cycles short and supports efficient progress on structural columns, beams and slabs."
         );
       } else {
-        slug = "42-5n";
+        slug = "supaimara-42-5n";
         reasons.push(
           "Strong long-term strength development and versatile structural performance suit columns, beams and slabs without a rapid-hardening requirement."
         );
@@ -100,12 +100,12 @@ export function recommendProduct(answers: FinderAnswers): Recommendation {
       break;
     case "blocks":
       if (rapid) {
-        slug = "42-5r";
+        slug = "imaraplus-42-5r";
         reasons.push(
           "Strong early strength development supports faster demoulding and higher daily output in block and precast production."
         );
       } else {
-        slug = "42-5n";
+        slug = "supaimara-42-5n";
         reasons.push(
           "Dependable performance for precast production delivers consistent results across block and brick work."
         );
@@ -113,12 +113,12 @@ export function recommendProduct(answers: FinderAnswers): Recommendation {
       break;
     case "foundations":
       if (largeScale) {
-        slug = "42-5n";
+        slug = "supaimara-42-5n";
         reasons.push(
           "Foundations for commercial and infrastructure projects benefit from the strong long-term strength development of Grade 42.5N."
         );
       } else {
-        slug = "32-5r";
+        slug = "powercem-32-5r";
         reasons.push(
           "A practical and economical choice for standard home foundations, with consistent and durable results."
         );
@@ -127,32 +127,32 @@ export function recommendProduct(answers: FinderAnswers): Recommendation {
     case "masonry":
     case "plastering":
     case "screed":
-      slug = "32-5r";
+      slug = "powercem-32-5r";
       reasons.push(
         "All-purpose workability and consistent performance make this grade well suited to masonry, mortar, plastering and floor screed work."
       );
       break;
     case "paving":
       if (building === "road") {
-        slug = "32-5n";
+        slug = "powercrete-32-5n";
         reasons.push(
           "High workability and controlled heat development suit paving carried out as part of road and infrastructure work."
         );
       } else {
-        slug = "32-5r";
+        slug = "powercem-32-5r";
         reasons.push(
           "Dependable all-purpose performance covers paving slabs and general paving around homes and buildings."
         );
       }
       break;
     case "stabilisation":
-      slug = "32-5n";
+      slug = "powercrete-32-5n";
       reasons.push(
         "Grade 32.5N is developed for road stabilisation, offering high workability and controlled heat development."
       );
       break;
     case "repairs":
-      slug = "32-5n";
+      slug = "powercrete-32-5n";
       reasons.push(
         "Good handling and controlled heat development make this grade practical for floor repairs and general site concrete."
       );
@@ -267,7 +267,11 @@ function OptionCards<T extends string>({
 
 /* ── Finder ───────────────────────────────────────────────────── */
 
-export function ProductFinder({ priceTzs }: { priceTzs?: number }) {
+export function ProductFinder({
+  prices,
+}: {
+  prices?: Record<string, number>;
+}) {
   const [step, setStep] = useState(0);
   const [showResult, setShowResult] = useState(false);
   const [building, setBuilding] = useState<BuildingValue | "">("");
@@ -303,7 +307,7 @@ export function ProductFinder({ priceTzs }: { priceTzs?: number }) {
     if (product) {
       return (
         <FinderResult
-          priceTzs={priceTzs}
+          prices={prices}
           product={product}
           reasons={recommendation.reasons}
           hasSpecification={specification === "yes"}
@@ -451,13 +455,13 @@ function FinderResult({
   reasons,
   hasSpecification,
   onRestart,
-  priceTzs,
+  prices,
 }: {
   product: Product;
   reasons: string[];
   hasSpecification: boolean;
   onRestart: () => void;
-  priceTzs?: number;
+  prices?: Record<string, number>;
 }) {
   return (
     <div className="mx-auto max-w-5xl space-y-10">
@@ -479,7 +483,11 @@ function FinderResult({
 
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-14">
         <div className="mx-auto w-full max-w-sm">
-          <ProductCard product={product} priority priceTzs={priceTzs} />
+          <ProductCard
+            product={product}
+            priority
+            priceTzs={prices?.[product.slug]}
+          />
         </div>
 
         <div className="space-y-8">
@@ -488,7 +496,7 @@ function FinderResult({
               Our Recommendation
             </p>
             <h2 className="text-h2 text-balance text-concrete-950">
-              Camel Cement Grade {product.grade}
+              Camel Cement {product.friendlyName}
             </h2>
             <p className="text-lead text-concrete-800">
               {product.friendlyName}

@@ -1,3 +1,8 @@
+> **ARCHIVED — original build brief (July 2026).** Superseded by the
+> August 2026 client round. Details here are stale, including the phone
+> number, the four-grade range and the AI provider. See `CLAUDE.md` for
+> the current state of the project.
+
 # CAMEL CEMENT DIGITAL PLATFORM
 ## Master Build Brief, Website Content and Claude Code Agent Prompt
 

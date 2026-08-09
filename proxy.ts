@@ -40,6 +40,12 @@ export default async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
+  // /account only needs the session refreshed above; the page itself renders
+  // either the sign-in card or the account view.
+  if (!request.nextUrl.pathname.startsWith("/admin")) {
+    return response;
+  }
+
   const isLoginRoute = request.nextUrl.pathname.startsWith("/admin/login");
 
   if (!user && !isLoginRoute) {
@@ -49,7 +55,12 @@ export default async function proxy(request: NextRequest) {
     return NextResponse.redirect(redirectUrl);
   }
 
-  if (user && isLoginRoute) {
+  // A signed-in customer is not staff. The dashboard layout bounces them back
+  // here with ?denied=1, so that case must not be redirected to /admin again
+  // or the two would ping-pong forever.
+  const denied = request.nextUrl.searchParams.has("denied");
+
+  if (user && isLoginRoute && !denied) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/admin";
     redirectUrl.search = "";
@@ -60,5 +71,5 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/account/:path*"],
 };

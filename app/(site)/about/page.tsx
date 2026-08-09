@@ -24,31 +24,36 @@ export const metadata: Metadata = {
 };
 
 const storyParagraphs = [
-  "For more than thirteen years, Camel Cement has built lasting goodwill through reliable products, responsive service and the success of the customers and projects we support. As Tanzania's construction market has grown and customer expectations have changed, our commitment has remained clear: manufacture dependable cement, serve customers professionally and keep improving the way people access our products and support.",
-  "Our modern manufacturing facility in Mbagala, Dar es Salaam is strategically positioned near major markets and transport routes. This location supports year-round access, efficient distribution and responsive deliveries to customers in Dar es Salaam and across Tanzania.",
-  "Camel Cement continues to grow as part of Amsons Group, one of East Africa's diversified business groups. The strength of the Group supports our ability to invest, innovate and serve a wide range of customers, from individual home builders to major contractors and institutions.",
+  "For years, Camel Cement has been part of Tanzania's construction journey, providing quality cement solutions that support the homes, businesses, communities, and infrastructure that shape our nation.",
+  "Our story is one of growth, ambition, and commitment to Tanzania's construction industry. From our beginnings to becoming a trusted name in the cement market, we have continued to invest in our people, our products, and our capabilities.",
+  "Today, Camel Cement continues to grow with the needs of the market, developing solutions that support the changing demands of construction while maintaining our commitment to quality and performance.",
 ];
 
 const coreValues = [
   {
-    icon: HeartHandshakeIcon,
-    title: "Customer Satisfaction",
-    body: "We listen to customers, understand their needs and work to provide dependable products, useful information and responsive service.",
-  },
-  {
     icon: ShieldCheckIcon,
-    title: "Safety and Integrity",
-    body: "We value safe operations, honest communication, responsible conduct and doing business the right way.",
+    title: "Quality",
+    body: "We are committed to delivering products that meet the needs of our customers and support reliable construction.",
   },
   {
-    icon: UsersIcon,
-    title: "Teamwork",
-    body: "We achieve stronger results by working together across our employees, partners, dealers, customers and communities.",
+    icon: HeartHandshakeIcon,
+    title: "Reliability",
+    body: "Our customers count on us to deliver products and service they can depend on.",
   },
   {
     icon: LightbulbIcon,
     title: "Innovation",
-    body: "We continuously improve our products, processes, technology and customer experience.",
+    body: "We continue to explore better ways to serve our customers and support the future of construction.",
+  },
+  {
+    icon: CompassIcon,
+    title: "Customer Focus",
+    body: "We listen, understand, and work to provide solutions that meet the needs of the people and projects we serve.",
+  },
+  {
+    icon: UsersIcon,
+    title: "Building Together",
+    body: "We believe progress is stronger when we work together with our customers, dealers, partners, employees, and communities.",
   },
 ];
 
@@ -89,13 +94,13 @@ export default function AboutPage() {
           <div className="max-w-3xl space-y-5">
             <Eyebrow>ABOUT CAMEL CEMENT</Eyebrow>
             <h1 className="text-h1 text-balance text-concrete-950">
-              Strength for the Structures That Shape Tanzania
+              Camel Cement. We Build Stronger.
             </h1>
             <p className="text-lead text-concrete-800">
-              Camel Cement is a trusted Tanzanian cement brand backed by Amsons
-              Group. We combine modern manufacturing, dependable products and
-              practical customer service to support homes, businesses,
-              institutions and infrastructure across the country.
+              Every strong structure begins with a strong foundation. We believe
+              that building is about more than bricks and concrete. It is about
+              creating places where people live, work, grow, and build a better
+              future.
             </p>
           </div>
         </div>
@@ -110,9 +115,19 @@ export default function AboutPage() {
               heading="Building Stronger Since the Beginning"
             />
             <div className="space-y-5 text-[16px] leading-[1.75] text-concrete-800">
+              <p>
+                Camel Cement is a trusted cement brand operated by Amsons
+                Industries (T) Ltd, a proudly Tanzanian owned company. Our
+                journey is built on a commitment to quality, reliability,
+                innovation, and the people we serve.
+              </p>
               {storyParagraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 32)}>{paragraph}</p>
               ))}
+              <p className="font-bold text-concrete-950">
+                Our goal is simple: to provide cement that helps people build
+                with confidence.
+              </p>
             </div>
           </div>
           <div className="relative overflow-hidden rounded-[24px] shadow-card">
@@ -138,7 +153,7 @@ export default function AboutPage() {
             {[
               { value: "4", label: "Specialised Cement Grades" },
               { value: "24/7", label: "Production" },
-              { value: "EN 197", label: "Compliant Products" },
+              { value: "EN 197-1", label: "Compliant Products" },
               { value: "Mbagala", label: "Strategic Manufacturing Location" },
               { value: "Nationwide", label: "Growing Distribution Reach" },
             ].map((item) => (
@@ -193,11 +208,11 @@ export default function AboutPage() {
       <Section surface="white">
         <div className="container-site space-y-10">
           <SectionHeading
-            eyebrow="Core Values"
+            eyebrow="What We Stand For"
             heading="The Principles Behind Every Bag"
             align="center"
           />
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {coreValues.map((value) => (
               <div
                 key={value.title}
@@ -256,8 +271,8 @@ export default function AboutPage() {
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark
-            heading="Let Us Build the Future Together"
-            body="Whether you are building a home, producing blocks, managing a commercial development or delivering national infrastructure, Camel Cement is ready to support the work."
+            heading="Building Stronger. Together."
+            body="Discover quality cement solutions designed to help you build with confidence."
             align="center"
           />
           <Button

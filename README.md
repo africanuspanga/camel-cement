@@ -9,7 +9,7 @@ dashboard for **Camel Cement (T) Limited**, a member of Amsons Group.
 
 - **Frontend:** Next.js 16.2 (App Router), TypeScript, Tailwind CSS v4, shadcn/ui, Motion
 - **Backend:** Supabase (Postgres, Auth, Storage, RLS)
-- **AI assistant:** Moonshot `kimi-k2.6` (OpenAI-compatible API), streaming
+- **AI assistant:** OpenAI (`gpt-4o-mini` by default), streaming, replies in English (Simplified Technical English), Kiswahili and Chinese
 - **Design system:** `docs/camel-cement-design.md` (source of truth)
 - **Build brief:** `docs/camel-cement-master-build-prompt.md`
 
@@ -29,7 +29,7 @@ See `.env.example`. Required for full functionality:
 |---|---|
 | `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase project |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only, used by API routes + seeds |
-| `MOONSHOT_API_KEY` | Camel Build Assistant |
+| `OPENAI_API_KEY` | Camel Build Assistant |
 | `ADMIN_EMAIL` / `ADMIN_SEED_PASSWORD` | Admin account seeding |
 
 The site runs gracefully in demo mode when Supabase/Moonshot are not

@@ -5,6 +5,7 @@ import { Database } from "lucide-react";
 import { PageHeader } from "@/components/admin/page-header";
 import { PriceCard } from "@/components/admin/products/price-card";
 import { ProductActiveSwitch } from "@/components/admin/product-active-switch";
+import { ProductPriceField } from "@/components/admin/products/product-price-field";
 import { getBagPriceTzs } from "@/lib/cart/pricing-server";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card } from "@/components/ui/card";
@@ -16,11 +17,14 @@ export const metadata: Metadata = {
   title: "Products",
 };
 
-const GRADE_CLASSES: Record<string, string> = {
-  "42.5R": "bg-product-425r",
-  "42.5N": "bg-product-425n",
-  "32.5R": "bg-product-325r",
-  "32.5N": "bg-product-325n",
+const PRODUCT_CLASSES: Record<string, string> = {
+  "powercrete-32-5n": "bg-product-powercrete",
+  "powercem-32-5r": "bg-product-powercem",
+  "supaimara-42-5n": "bg-product-supaimara",
+  "durastone-42-5n": "bg-product-durastone",
+  "ngamia-42-5n": "bg-product-ngamia",
+  "imaraplus-42-5r": "bg-product-imaraplus",
+  "duramax-42-5r": "bg-product-duramax",
 };
 
 interface ProductCardData {
@@ -32,6 +36,7 @@ interface ProductCardData {
   image: string | null;
   active: boolean;
   displayOrder: number;
+  priceTzs: number | null;
 }
 
 export default async function ProductsPage() {
@@ -45,7 +50,7 @@ export default async function ProductsPage() {
     const { data } = await supabase
       .from("products")
       .select(
-        "id, slug, grade, friendly_name, short_description, hero_image, active, display_order"
+        "id, slug, grade, friendly_name, short_description, hero_image, active, display_order, price_tzs"
       )
       .order("display_order", { ascending: true });
 
@@ -60,6 +65,7 @@ export default async function ProductsPage() {
         image: row.hero_image as string | null,
         active: row.active as boolean,
         displayOrder: row.display_order as number,
+        priceTzs: (row.price_tzs as number | null) ?? null,
       }));
     }
   }
@@ -71,9 +77,10 @@ export default async function ProductsPage() {
       grade: product.grade,
       friendlyName: product.friendlyName,
       description: product.description,
-      image: product.image,
+      image: product.image ?? null,
       active: true,
       displayOrder: index + 1,
+      priceTzs: null,
     }));
   }
 
@@ -81,7 +88,7 @@ export default async function ProductsPage() {
     <div className="space-y-5">
       <PageHeader
         title="Products"
-        description="The four Camel Cement grades shown on the public website. Toggle visibility without deleting anything."
+        description="The Camel Cement grades shown on the public website. Set each product's own bag price, or leave it empty to use the default."
       />
 
       <PriceCard currentPrice={currentPrice} />
@@ -98,7 +105,7 @@ export default async function ProductsPage() {
         </Alert>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {items.map((product) => (
           <Card
             key={product.slug}
@@ -119,7 +126,7 @@ export default async function ProductsPage() {
               <span
                 className={cn(
                   "absolute top-3 left-3 rounded-full px-2.5 py-1 text-xs font-bold text-white",
-                  GRADE_CLASSES[product.grade] ?? "bg-camel-green-800"
+                  PRODUCT_CLASSES[product.slug] ?? "bg-camel-green-800"
                 )}
               >
                 {product.grade}
@@ -137,6 +144,16 @@ export default async function ProductsPage() {
                   {product.description}
                 </p>
               </div>
+              {product.id ? (
+                <div className="border-t border-concrete-200 pt-3">
+                  <ProductPriceField
+                    productId={product.id}
+                    name={product.friendlyName}
+                    price={product.priceTzs}
+                    fallbackPrice={currentPrice}
+                  />
+                </div>
+              ) : null}
               <div className="mt-auto flex items-center justify-between border-t border-concrete-200 pt-3">
                 <span className="font-mono text-xs text-muted-foreground">
                   /{product.slug}

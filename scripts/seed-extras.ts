@@ -77,10 +77,13 @@ const galleryItems = [
   { title: "Project delivery", kind: "image", src: "/gallery/gallery-5.jpg", category: "Projects", display_order: 5 },
   { title: "Camel Cement delivery fleet", kind: "image", src: "/cement-truck.png", category: "Operations", display_order: 6 },
   { title: "Our team at the Mbagala facility", kind: "image", src: "/about-us.png", category: "Factory", display_order: 7 },
-  { title: "Camel Cement 42.5R", kind: "image", src: "/products/42-5r.png", category: "Products", display_order: 8 },
-  { title: "Camel Cement 42.5N", kind: "image", src: "/products/42-5n.png", category: "Products", display_order: 9 },
-  { title: "Camel Cement 32.5R", kind: "image", src: "/products/32-5r.png", category: "Products", display_order: 10 },
-  { title: "Camel Cement 32.5N", kind: "image", src: "/products/32-5n.png", category: "Products", display_order: 11 },
+  { title: "Camel Cement PowerCrete 32.5N", kind: "image", src: "/products/powercrete-32-5n.png", category: "Products", display_order: 8 },
+  { title: "Camel Cement PowerCem 32.5R", kind: "image", src: "/products/powercem-32-5r.png", category: "Products", display_order: 9 },
+  { title: "Camel Cement SupaImara 42.5N", kind: "image", src: "/products/supaimara-42-5n.png", category: "Products", display_order: 10 },
+  { title: "Camel Cement DuraStone 42.5N", kind: "image", src: "/products/durastone-42-5n.png", category: "Products", display_order: 11 },
+  { title: "Camel Cement Ngamia 42.5N", kind: "image", src: "/products/ngamia-42-5n.png", category: "Products", display_order: 12 },
+  { title: "Camel Cement ImaraPlus 42.5R", kind: "image", src: "/products/imaraplus-42-5r.png", category: "Products", display_order: 13 },
+  { title: "Camel Cement Duramax 42.5R", kind: "image", src: "/products/duramax-42-5r.png", category: "Products", display_order: 14 },
   { title: "Camel Cement brand film", kind: "video", src: "/videos/hero-background.mp4", poster: "/gallery/gallery-2.jpg", category: "Brand", display_order: 12 },
 ];
 

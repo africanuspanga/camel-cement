@@ -21,6 +21,7 @@ import {
   MapPinIcon,
   NewspaperIcon,
   PhoneIcon,
+  UserRoundIcon,
 } from "lucide-react";
 
 export function SiteHeader() {
@@ -76,7 +77,7 @@ export function SiteHeader() {
                 height={80}
                 priority
                 className={cn(
-                  "h-14 w-auto transition-all lg:h-[72px]",
+                  "h-14 w-auto transition-all lg:h-16 xl:h-[72px]",
                   transparent &&
                     "drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] brightness-[1.04]"
                 )}
@@ -97,7 +98,7 @@ export function SiteHeader() {
                     <DropdownMenu key={link.href}>
                       <DropdownMenuTrigger
                         className={cn(
-                          "relative flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] font-semibold outline-none transition-colors",
+                          "relative flex items-center gap-1 rounded-full px-2 py-2 text-[14px] font-semibold outline-none transition-colors xl:px-3.5 xl:text-[15px]",
                           transparent
                             ? mediaActive
                               ? "text-camel-yellow-500"
@@ -115,7 +116,7 @@ export function SiteHeader() {
                         {mediaActive ? (
                           <span
                             aria-hidden="true"
-                            className="absolute inset-x-3.5 -bottom-px h-0.5 rounded-full bg-camel-yellow-500"
+                            className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-camel-yellow-500 xl:inset-x-3.5"
                           />
                         ) : null}
                       </DropdownMenuTrigger>
@@ -190,7 +191,7 @@ export function SiteHeader() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "relative rounded-full px-3.5 py-2 text-[15px] font-semibold transition-colors",
+                      "relative rounded-full px-2 py-2 text-[14px] font-semibold transition-colors xl:px-3.5 xl:text-[15px]",
                       transparent
                         ? active
                           ? "text-camel-yellow-500"
@@ -205,7 +206,7 @@ export function SiteHeader() {
                     {active ? (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-x-3.5 -bottom-px h-0.5 rounded-full bg-camel-yellow-500"
+                        className="absolute inset-x-2 -bottom-px h-0.5 rounded-full bg-camel-yellow-500 xl:inset-x-3.5"
                       />
                     ) : null}
                   </Link>
@@ -218,7 +219,7 @@ export function SiteHeader() {
                 asChild
                 variant="ghost"
                 className={cn(
-                  "hidden rounded-full font-semibold xl:inline-flex",
+                  "hidden rounded-full font-semibold 2xl:inline-flex",
                   transparent
                     ? "text-white hover:bg-white/10 hover:text-white"
                     : "text-concrete-800"
@@ -229,11 +230,27 @@ export function SiteHeader() {
                   Find a Dealer
                 </Link>
               </Button>
+              <Button
+                asChild
+                variant="ghost"
+                size="icon"
+                aria-label="My account"
+                className={cn(
+                  "size-11 rounded-full",
+                  transparent
+                    ? "text-white hover:bg-white/10 hover:text-white"
+                    : "text-concrete-800 hover:bg-concrete-100"
+                )}
+              >
+                <Link href="/account">
+                  <UserRoundIcon aria-hidden="true" />
+                </Link>
+              </Button>
               <CartButton onDark={transparent} />
               <Button
                 asChild
                 className={cn(
-                  "hidden h-11 rounded-full px-5 font-bold sm:inline-flex",
+                  "hidden h-11 rounded-full px-5 font-bold sm:inline-flex lg:hidden xl:inline-flex",
                   transparent
                     ? "bg-camel-yellow-500 text-camel-black hover:bg-camel-yellow-600"
                     : "bg-camel-green-700 text-white hover:bg-camel-green-800"

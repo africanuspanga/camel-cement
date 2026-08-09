@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import {
   BoxIcon,
   BrickWallIcon,
+  ChevronDownIcon,
   Columns3Icon,
   Grid3x3Icon,
   LandmarkIcon,
@@ -16,7 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { getProduct } from "@/lib/products";
+import { getProduct, products } from "@/lib/products";
 import {
   CALCULATOR_DISCLAIMER,
   calculatorInputSchemas,
@@ -25,8 +26,12 @@ import {
   defaultInputsFor,
   defaultOptionsFor,
   getCalculatorConfig,
+  displayUnit,
+  fromMetricValue,
   recommendedProduct,
+  toMetricValue,
   type CalculationResult,
+  type MeasurementSystem,
   type CalculatorConfig,
   type CalculatorInputs,
   type CalculatorOptions,
@@ -54,14 +59,16 @@ function typeFromParam(param: string | null): CalculatorType {
     return param as CalculatorType;
   }
   switch (param) {
-    case "42-5r":
+    case "imaraplus-42-5r":
       return "block-laying";
-    case "42-5n":
+    case "supaimara-42-5n":
       return "concrete-slab";
-    case "32-5r":
+    case "powercem-32-5r":
       return "wall-plastering";
-    case "32-5n":
+    case "powercrete-32-5n":
       return "paving";
+    case "ngamia-42-5n":
+      return "general-concrete";
     default:
       return "concrete-slab";
   }
@@ -93,13 +100,14 @@ function initialOptionsByType(): Record<CalculatorType, CalculatorOptions> {
 
 function parseInputs(
   config: CalculatorConfig,
-  raw: RawInputs
+  raw: RawInputs,
+  system: MeasurementSystem
 ): CalculatorInputs | null {
   const parsed: CalculatorInputs = {};
   for (const field of config.fields) {
     const value = Number(raw[field.key]);
     if (raw[field.key] === "" || !Number.isFinite(value)) return null;
-    parsed[field.key] = value;
+    parsed[field.key] = toMetricValue(value, field.unit, system);
   }
   const checked = calculatorInputSchemas[config.type].safeParse(parsed);
   return checked.success ? checked.data : null;
@@ -110,14 +118,17 @@ function buildSummary(
   raw: RawInputs,
   options: CalculatorOptions,
   result: CalculationResult,
-  productName: string
+  productName: string,
+  system: MeasurementSystem
 ): string {
   const lines: string[] = [
     "Camel Cement material estimate",
     `Project type: ${config.label}`,
   ];
   for (const field of config.fields) {
-    lines.push(`${field.label}: ${raw[field.key]} ${field.unit}`);
+    lines.push(
+      `${field.label}: ${raw[field.key]} ${displayUnit(field.unit, system)}`
+    );
   }
   for (const select of config.selects) {
     const choice = select.choices.find((c) => c.value === options[select.key]);
@@ -138,7 +149,7 @@ function buildSummary(
     lines.push(`Wet volume: ${result.wetVolumeM3} m3`);
   }
   lines.push(
-    `Recommended product: ${productName}`,
+    `Cement grade: ${productName}`,
     "",
     "Preliminary planning estimate only. Final quantities should be confirmed by a qualified professional.",
     "Calculated with the Camel Cement calculator."
@@ -153,14 +164,18 @@ export function Calculator() {
   );
   const [inputsByType, setInputsByType] = useState(initialInputsByType);
   const [optionsByType, setOptionsByType] = useState(initialOptionsByType);
+  const [system, setSystem] = useState<MeasurementSystem>("metric");
+  // "auto" keeps the engine's recommendation; anything else is the customer's
+  // own choice of grade, which we then respect throughout the estimate.
+  const [gradeChoice, setGradeChoice] = useState<string>("auto");
 
   const config = getCalculatorConfig(activeType);
   const rawInputs = inputsByType[activeType];
   const options = optionsByType[activeType];
 
   const parsedInputs = useMemo(
-    () => parseInputs(config, rawInputs),
-    [config, rawInputs]
+    () => parseInputs(config, rawInputs, system),
+    [config, rawInputs, system]
   );
 
   const result = useMemo(
@@ -168,22 +183,33 @@ export function Calculator() {
     [config, parsedInputs, options]
   );
 
-  const recommendation = useMemo(
+  const autoRecommendation = useMemo(
     () => recommendedProduct(activeType, options),
     [activeType, options]
   );
 
+  const recommendation = useMemo(() => {
+    if (gradeChoice === "auto") return autoRecommendation;
+    const chosen = getProduct(gradeChoice);
+    if (!chosen) return autoRecommendation;
+    return {
+      slug: chosen.slug,
+      reason: `You selected Camel Cement ${chosen.friendlyName}. ${chosen.whyChoose}`,
+    };
+  }, [gradeChoice, autoRecommendation]);
+
+  const autoProduct = getProduct(autoRecommendation.slug);
   const product = getProduct(recommendation.slug);
   const productName = product
-    ? `Camel Cement ${product.grade}`
+    ? `Camel Cement ${product.friendlyName} ${product.grade}`
     : "Camel Cement";
 
   const summary = useMemo(
     () =>
       result
-        ? buildSummary(config, rawInputs, options, result, productName)
+        ? buildSummary(config, rawInputs, options, result, productName, system)
         : "",
-    [config, rawInputs, options, result, productName]
+    [config, rawInputs, options, result, productName, system]
   );
 
   // Label/value pairs of the current inputs and mix settings, used by the
@@ -193,7 +219,7 @@ export function Calculator() {
     for (const field of config.fields) {
       rows.push({
         label: field.label,
-        value: `${rawInputs[field.key]} ${field.unit}`,
+        value: `${rawInputs[field.key]} ${displayUnit(field.unit, system)}`,
       });
     }
     for (const select of config.selects) {
@@ -205,8 +231,9 @@ export function Calculator() {
         value: choice?.label ?? options[select.key],
       });
     }
+    rows.push({ label: "Cement grade", value: productName });
     return rows;
-  }, [config, rawInputs, options]);
+  }, [config, rawInputs, options, system, productName]);
 
   // Debounced fire-and-forget analytics persist. Failures are ignored.
   useEffect(() => {
@@ -231,6 +258,33 @@ export function Calculator() {
     }, 1500);
     return () => clearTimeout(timer);
   }, [config.type, parsedInputs, options, result, recommendation.slug]);
+
+  /**
+   * Switching units converts the values already entered rather than
+   * reinterpreting them, so 150 mm becomes 5.91 in — not 150 in.
+   */
+  const changeSystem = (next: MeasurementSystem) => {
+    if (next === system) return;
+    setInputsByType((previous) => {
+      const updated = { ...previous };
+      for (const type of calculatorTypes) {
+        const raw = { ...previous[type] };
+        for (const field of getCalculatorConfig(type).fields) {
+          const current = raw[field.key];
+          const value = Number(current);
+          if (current === "" || !Number.isFinite(value)) continue;
+          const converted =
+            next === "imperial"
+              ? fromMetricValue(value, field.unit, "imperial")
+              : toMetricValue(value, field.unit, "imperial");
+          raw[field.key] = String(Number(converted.toFixed(2)));
+        }
+        updated[type] = raw;
+      }
+      return updated;
+    });
+    setSystem(next);
+  };
 
   const setFieldValue = (key: string, value: string) => {
     setInputsByType((previous) => ({
@@ -291,11 +345,37 @@ export function Calculator() {
         </fieldset>
 
         <div className="rounded-3xl border border-concrete-200 bg-white p-6 shadow-card md:p-8">
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h2 className="text-h3 text-concrete-950">{config.label}</h2>
               <p className="mt-1 text-concrete-800">{config.description}</p>
             </div>
+            <fieldset className="shrink-0">
+              <legend className="sr-only">Unit of measurement</legend>
+              <div className="flex rounded-full border border-concrete-200 bg-concrete-50 p-1">
+                {(
+                  [
+                    { value: "metric", label: "Metres" },
+                    { value: "imperial", label: "Feet" },
+                  ] as const
+                ).map((choice) => (
+                  <button
+                    key={choice.value}
+                    type="button"
+                    aria-pressed={system === choice.value}
+                    onClick={() => changeSystem(choice.value)}
+                    className={cn(
+                      "rounded-full px-4 py-2 text-sm font-bold transition-colors",
+                      system === choice.value
+                        ? "bg-camel-green-700 text-white"
+                        : "text-concrete-800 hover:text-camel-green-700"
+                    )}
+                  >
+                    {choice.label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
           </div>
 
           <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -304,9 +384,55 @@ export function Calculator() {
                 key={`${config.type}-${field.key}`}
                 field={field}
                 value={rawInputs[field.key] ?? ""}
+                unit={displayUnit(field.unit, system)}
+                min={Number(
+                  fromMetricValue(field.min, field.unit, system).toFixed(3)
+                )}
+                max={Number(
+                  fromMetricValue(field.max, field.unit, system).toFixed(3)
+                )}
+                step={system === "imperial" ? "any" : field.step}
                 onChange={(value) => setFieldValue(field.key, value)}
               />
             ))}
+          </div>
+
+          <div className="mt-7 border-t border-concrete-200 pt-6">
+            <label
+              htmlFor="calc-grade"
+              className="block text-sm font-[650] text-concrete-950"
+            >
+              Choose your cement grade
+            </label>
+            <div className="relative mt-3 sm:max-w-sm">
+              <select
+                id="calc-grade"
+                value={gradeChoice}
+                onChange={(event) => setGradeChoice(event.target.value)}
+                aria-describedby="calc-grade-help"
+                className="h-13 w-full appearance-none rounded-xl border border-concrete-200 bg-white px-3.5 pr-11 text-base text-concrete-950 outline-none transition-[border-color,box-shadow] focus:border-camel-green-700 focus:shadow-[0_0_0_4px_rgba(0,135,44,0.12)]"
+              >
+                <option value="auto">
+                  Recommend one for me ({autoProduct?.friendlyName ?? "auto"})
+                </option>
+                {products.map((item) => (
+                  <option key={item.slug} value={item.slug}>
+                    {item.grade} — {item.friendlyName}
+                  </option>
+                ))}
+              </select>
+              <ChevronDownIcon
+                aria-hidden="true"
+                className="pointer-events-none absolute right-3.5 top-1/2 size-4.5 -translate-y-1/2 text-concrete-600"
+              />
+            </div>
+            <p
+              id="calc-grade-help"
+              className="mt-1.5 text-sm leading-snug text-concrete-600"
+            >
+              Leave this on the recommendation unless an engineer has specified
+              a grade for your project.
+            </p>
           </div>
 
           <div className="mt-7 border-t border-concrete-200 pt-6">
@@ -338,6 +464,7 @@ export function Calculator() {
           recommendation={recommendation}
           summary={summary}
           details={details}
+          manualGrade={gradeChoice !== "auto"}
         />
         <p className="rounded-2xl border border-concrete-200 bg-white p-4 text-sm leading-relaxed text-concrete-800">
           <strong className="font-bold text-concrete-950">Important:</strong>{" "}

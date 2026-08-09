@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ProductCard } from "@/components/site/product-card";
+import { ProductBagImage } from "@/components/site/product-bag-image";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -22,11 +22,16 @@ import {
   TableHead,
   TableRow,
 } from "@/components/ui/table";
-import { getProduct, products } from "@/lib/products";
+import {
+  CEMENT_STANDARD,
+  LEGACY_PRODUCT_SLUGS,
+  getProduct,
+  products,
+} from "@/lib/products";
 import { JsonLd, productJsonLd } from "@/lib/seo";
 import { AddToCartButton } from "@/components/cart/add-to-cart";
 import { formatTzs } from "@/lib/cart/pricing";
-import { getBagPriceTzs } from "@/lib/cart/pricing-server";
+import { getProductPricesTzs, priceFor } from "@/lib/cart/pricing-server";
 import {
   ArrowRightIcon,
   CalculatorIcon,
@@ -71,8 +76,14 @@ export default async function ProductDetailPage({
 }) {
   const { slug } = await params;
   const product = getProduct(slug);
-  if (!product) notFound();
-  const priceTzs = await getBagPriceTzs();
+  if (!product) {
+    // Pre-rebrand links (/products/42-5n and friends) move to their successor.
+    const replacement = LEGACY_PRODUCT_SLUGS[slug];
+    if (replacement) permanentRedirect(`/products/${replacement}`);
+    notFound();
+  }
+  const prices = await getProductPricesTzs();
+  const priceTzs = priceFor(prices, product.slug);
 
   const compareProduct = getProduct(product.compareWith);
   const relatedProducts = products.filter((p) => p.slug !== product.slug);
@@ -82,7 +93,7 @@ export default async function ProductDetailPage({
     { label: "Strength class", value: product.grade },
     { label: "Early strength", value: product.strengthDevelopment },
     { label: "Bag size", value: product.bagSize },
-    { label: "Standard", value: "EN 197" },
+    { label: "Standard", value: CEMENT_STANDARD },
   ];
 
   const relatedActions = [
@@ -115,7 +126,7 @@ export default async function ProductDetailPage({
 
   return (
     <>
-      <JsonLd data={productJsonLd(product)} />
+      <JsonLd data={productJsonLd(product, priceTzs)} />
 
       {/* Hero */}
       <Section surface="white" className="pt-8 md:pt-12 lg:pt-14">
@@ -136,7 +147,7 @@ export default async function ProductDetailPage({
               <BreadcrumbSeparator />
               <BreadcrumbItem>
                 <BreadcrumbPage className="font-semibold text-concrete-950">
-                  {product.grade}
+                  {product.friendlyName}
                 </BreadcrumbPage>
               </BreadcrumbItem>
             </BreadcrumbList>
@@ -151,9 +162,8 @@ export default async function ProductDetailPage({
                 >
                   {product.grade}
                 </Badge>
-                <Image
-                  src={product.image}
-                  alt={`Camel Cement ${product.grade} ${product.bagSize} bag`}
+                <ProductBagImage
+                  product={product}
                   width={520}
                   height={520}
                   priority
@@ -164,10 +174,10 @@ export default async function ProductDetailPage({
             <div className="space-y-5 lg:col-span-7">
               <Eyebrow>{product.eyebrow}</Eyebrow>
               <h1 className="text-h1 text-balance text-concrete-950">
-                Camel Cement Grade {product.grade}
+                Camel Cement {product.friendlyName}
               </h1>
               <p className="text-h3 text-camel-green-700">
-                {product.friendlyName}
+                {product.tagline}
               </p>
               <p className="max-w-2xl text-lead text-concrete-800">
                 {product.heroBody}
@@ -376,7 +386,7 @@ export default async function ProductDetailPage({
           <SectionHeading
             onDark
             eyebrow="The Right Fit"
-            heading={`Why choose ${product.grade}`}
+            heading={`Why choose ${product.friendlyName}`}
             body={product.whyChoose}
           />
         </div>
@@ -433,7 +443,11 @@ export default async function ProductDetailPage({
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {relatedProducts.map((related) => (
-              <ProductCard key={related.slug} product={related} priceTzs={priceTzs} />
+              <ProductCard
+                key={related.slug}
+                product={related}
+                priceTzs={priceFor(prices, related.slug)}
+              />
             ))}
           </div>
         </div>

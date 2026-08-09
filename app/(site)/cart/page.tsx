@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Section, Eyebrow } from "@/components/site/section";
 import { CartView } from "@/components/cart/cart-view";
-import { getCementPriceTzs } from "@/lib/cart/get-cement-price";
+import { getProductPricesTzs } from "@/lib/cart/pricing-server";
 import { formatTzs } from "@/lib/cart/pricing";
 
 export const metadata: Metadata = {
@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default async function CartPage() {
-  const pricePerBag = await getCementPriceTzs();
+  const prices = await getProductPricesTzs();
+  const fromPrice = Math.min(...Object.values(prices));
 
   return (
     <>
@@ -29,16 +30,16 @@ export default async function CartPage() {
             Your Cement Order
           </h1>
           <p className="max-w-2xl text-lead text-concrete-800">
-            Every Camel Cement grade is supplied in 50 kg bags at{" "}
+            Every Camel Cement grade is supplied in 50 kg bags, from{" "}
             <span className="font-bold tabular-nums text-concrete-950">
-              {formatTzs(pricePerBag)}
+              {formatTzs(fromPrice)}
             </span>{" "}
             per bag. Adjust your quantities below, then send us your order.
           </p>
         </div>
       </Section>
 
-      <CartView pricePerBag={pricePerBag} />
+      <CartView prices={prices} />
     </>
   );
 }

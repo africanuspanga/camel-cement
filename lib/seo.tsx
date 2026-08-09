@@ -76,18 +76,18 @@ export function articleJsonLd(article: Article): object {
  * Product schema for a cement product page. Exported for the product detail
  * page to wire in; not rendered anywhere by default.
  */
-export function productJsonLd(product: Product): object {
+export function productJsonLd(product: Product, priceTzs: number): object {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `Camel Cement ${product.grade} ${product.friendlyName}`,
-    image: [absoluteUrl(product.image)],
+    name: `Camel Cement ${product.friendlyName} ${product.grade}`,
+    ...(product.image ? { image: [absoluteUrl(product.image)] } : {}),
     description: product.description,
     brand: { "@type": "Brand", name: site.name },
     offers: {
       "@type": "Offer",
       url: absoluteUrl(`/products/${product.slug}`),
-      price: 18500,
+      price: priceTzs,
       priceCurrency: "TZS",
       availability: "https://schema.org/InStock",
     },

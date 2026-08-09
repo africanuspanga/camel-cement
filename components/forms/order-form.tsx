@@ -1,9 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+import { ProductBagImage } from "@/components/site/product-bag-image";
 import Link from "next/link";
 import { toast } from "sonner";
+import {
+  clearRememberedDetails,
+  saveRememberedDetails,
+  useRememberedDetails,
+  type RememberedDetails,
+} from "@/lib/forms/remembered-details";
 import { MinusIcon, PlusIcon, TruckIcon, WarehouseIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -90,28 +96,62 @@ function formatWeight(kg: number): string {
   return `${kg.toLocaleString()} kg`;
 }
 
-export function OrderForm() {
+/**
+ * Resolves the prefill source before the form mounts: a signed-in customer's
+ * saved profile wins, otherwise this device's remembered details. Remounting
+ * via `key` keeps the initial state in useState rather than an effect.
+ */
+export function OrderForm({
+  savedDetails,
+}: {
+  savedDetails?: RememberedDetails | null;
+} = {}) {
+  const remembered = useRememberedDetails();
+  const prefill = savedDetails ?? remembered;
+  return (
+    <OrderFormInner key={prefill ? "prefilled" : "empty"} prefill={prefill} />
+  );
+}
+
+function OrderFormInner({ prefill }: { prefill: RememberedDetails | null }) {
   const [form, setForm] = useState<OrderFormState>({
     quantities: {},
-    fulfilment: "",
-    region: "",
-    district: "",
-    siteAddress: "",
+    fulfilment: prefill?.fulfilment ?? "",
+    region: prefill?.region ?? "",
+    district: prefill?.district ?? "",
+    siteAddress: prefill?.siteAddress ?? "",
     preferredDate: "",
-    fullName: "",
-    company: "",
-    phone: "",
-    email: "",
+    fullName: prefill?.fullName ?? "",
+    company: prefill?.company ?? "",
+    phone: prefill?.phone ?? "",
+    email: prefill?.email ?? "",
     notes: "",
     consent: false,
     website: "",
   });
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [prefilled, setPrefilled] = useState(Boolean(prefill));
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState<{
     reference: string;
     persisted: boolean;
   } | null>(null);
+
+  const forgetDetails = () => {
+    clearRememberedDetails();
+    setForm((current) => ({
+      ...current,
+      fullName: "",
+      company: "",
+      phone: "",
+      email: "",
+      region: "",
+      district: "",
+      siteAddress: "",
+    }));
+    setPrefilled(false);
+    toast.success("Saved details cleared on this device.");
+  };
 
   const summaryRef = useRef<HTMLDivElement>(null);
 
@@ -215,6 +255,16 @@ export function OrderForm() {
         );
         return;
       }
+      saveRememberedDetails({
+        fullName: form.fullName,
+        company: form.company,
+        phone: form.phone,
+        email: form.email,
+        fulfilment: form.fulfilment,
+        region: form.region,
+        district: form.district,
+        siteAddress: form.siteAddress,
+      });
       setResult({ reference: json.reference, persisted: json.persisted });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
@@ -268,6 +318,21 @@ export function OrderForm() {
             summaryRef={summaryRef}
           />
 
+          {prefilled ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-camel-green-200 bg-camel-green-50 px-4 py-3">
+              <p className="text-sm font-semibold text-camel-green-800">
+                We filled in your details from your last order.
+              </p>
+              <button
+                type="button"
+                onClick={forgetDetails}
+                className="text-sm font-bold text-camel-green-800 underline underline-offset-4 hover:text-camel-green-900"
+              >
+                Not you? Clear them
+              </button>
+            </div>
+          ) : null}
+
           <section aria-labelledby="order-products-heading">
             <h2
               id="order-products-heading"
@@ -290,9 +355,8 @@ export function OrderForm() {
                     className="flex flex-col rounded-2xl bg-white p-5 shadow-card"
                   >
                     <div className="flex items-start gap-4">
-                      <Image
-                        src={product.image}
-                        alt={`Camel Cement ${product.grade} bag`}
+                      <ProductBagImage
+                        product={product}
                         width={72}
                         height={96}
                         className="h-24 w-auto shrink-0 object-contain"

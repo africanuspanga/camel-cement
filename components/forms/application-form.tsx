@@ -147,7 +147,7 @@ export function ApplicationForm({
       phone.replace(/\D/g, "").length < 9 ||
       phone.length > 24
     ) {
-      next.phone = "Enter at least 9 digits, for example +255 788 026 188";
+      next.phone = "Enter at least 9 digits, for example +255 788 826 188";
     }
     if (!form.region) next.region = "Select your region";
     if (form.currentLocation.trim().length < 2)

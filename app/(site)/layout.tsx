@@ -1,6 +1,7 @@
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { CamelAssistant } from "@/components/chat/camel-assistant";
+import { WhatsAppButton } from "@/components/site/whatsapp-button";
 import { CartProvider } from "@/lib/cart/cart-context";
 
 export default function SiteLayout({
@@ -21,6 +22,7 @@ export default function SiteLayout({
         {children}
       </main>
       <SiteFooter />
+      <WhatsAppButton />
       <CamelAssistant />
     </CartProvider>
   );

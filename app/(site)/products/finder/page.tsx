@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProductFinder } from "@/components/products/product-finder";
-import { getBagPriceTzs } from "@/lib/cart/pricing-server";
+import { getProductPricesTzs } from "@/lib/cart/pricing-server";
 import { Section, Eyebrow } from "@/components/site/section";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProductFinderPage() {
-  const priceTzs = await getBagPriceTzs();
+  const prices = await getProductPricesTzs();
   return (
     <>
       <Section surface="canvas" className="pb-10 md:pb-14 lg:pb-16">
@@ -32,7 +32,7 @@ export default async function ProductFinderPage() {
 
       <Section surface="white">
         <div className="container-site">
-          <ProductFinder priceTzs={priceTzs} />
+          <ProductFinder prices={prices} />
         </div>
       </Section>
     </>

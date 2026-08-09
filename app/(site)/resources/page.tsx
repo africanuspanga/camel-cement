@@ -10,7 +10,13 @@ import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
 import {
   ArrowRightIcon,
+  BookOpenIcon,
+  CalculatorIcon,
+  CircleHelpIcon,
   DownloadIcon,
+  FileStackIcon,
+  LayersIcon,
+  MapPinIcon,
   FileArchiveIcon,
   FileIcon,
   FileSpreadsheetIcon,
@@ -35,6 +41,52 @@ const resourceCategories = [
   "Company documents",
   "Sustainability and CSR reports",
   "Media resources",
+];
+
+/** The six-tile resource hub requested in the client's website review. */
+const hubTiles = [
+  {
+    icon: CalculatorIcon,
+    title: "Material Calculator",
+    body: "Estimate the cement and materials you may need for your project.",
+    cta: "Calculate Materials",
+    href: "/calculator",
+  },
+  {
+    icon: LayersIcon,
+    title: "Product Information",
+    body: "Explore our cement grades and learn more about their applications and performance.",
+    cta: "Explore Products",
+    href: "/products",
+  },
+  {
+    icon: FileStackIcon,
+    title: "Technical Documents",
+    body: "Access product information, technical data, and other useful documents.",
+    cta: "View Documents",
+    href: "#library",
+  },
+  {
+    icon: BookOpenIcon,
+    title: "Building Guides",
+    body: "Explore helpful information and practical guidance for different construction needs.",
+    cta: "Explore Guides",
+    href: "/news",
+  },
+  {
+    icon: CircleHelpIcon,
+    title: "Frequently Asked Questions",
+    body: "Find answers to common questions about our products, applications, ordering, and more.",
+    cta: "View FAQs",
+    href: "/faq",
+  },
+  {
+    icon: MapPinIcon,
+    title: "Find a Dealer",
+    body: "Looking for Camel Cement near you? Find a dealer in your area.",
+    cta: "Find a Dealer",
+    href: "/dealers",
+  },
 ];
 
 interface ResourceRow {
@@ -122,21 +174,59 @@ export default async function ResourcesPage({
       <Section surface="canvas" className="border-b border-concrete-200">
         <div className="container-site">
           <div className="max-w-3xl space-y-5">
-            <Eyebrow>RESOURCES AND DOWNLOADS</Eyebrow>
+            <Eyebrow>RESOURCES</Eyebrow>
             <h1 className="text-h1 text-balance text-concrete-950">
-              Approved Information, Ready When You Need It
+              Everything You Need to Build with Confidence
             </h1>
             <p className="text-lead text-concrete-800">
-              Access product documents, technical guidance, certificates,
-              brochures and practical construction resources from one organised
-              library.
+              Whether you are planning a project, choosing the right cement, or
+              looking for technical information, our resources are here to
+              help. Explore useful tools, guides, and information to support
+              your construction journey.
             </p>
           </div>
         </div>
       </Section>
 
-      {/* Library */}
+      {/* Resource hub */}
       <Section surface="white">
+        <div className="container-site space-y-10">
+          <SectionHeading
+            eyebrow="Where to Start"
+            heading="Find the Right Information for Your Project"
+            align="center"
+          />
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {hubTiles.map((tile) => (
+              <Link
+                key={tile.title}
+                href={tile.href}
+                className="group flex flex-col gap-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+              >
+                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                  <tile.icon className="size-5.5" aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-bold text-concrete-950">
+                  {tile.title}
+                </h3>
+                <p className="text-[15px] leading-relaxed text-concrete-800">
+                  {tile.body}
+                </p>
+                <p className="mt-auto flex items-center gap-1.5 pt-2 text-sm font-bold text-camel-green-700">
+                  {tile.cta}
+                  <ArrowRightIcon
+                    className="size-4 transition-transform duration-150 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Library */}
+      <Section surface="canvas" id="library" className="scroll-mt-24">
         <div className="container-site space-y-8">
           {/* Search */}
           <form action="/resources" method="get" className="max-w-2xl">
@@ -299,8 +389,8 @@ export default async function ResourcesPage({
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark
-            heading="Cannot Find the Document You Need?"
-            body="Our technical team can provide approved product information, certificates and guidance for your project."
+            heading="Need More Help?"
+            body="Can't find what you are looking for? Our team is here to help you find the right information and support your project."
             align="center"
           />
           <Button

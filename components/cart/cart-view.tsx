@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ProductBagImage } from "@/components/site/product-bag-image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -94,9 +94,8 @@ function CartLine({
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[18px] border border-concrete-200 bg-white p-4 shadow-card sm:p-5">
       <div className="flex size-20 shrink-0 items-center justify-center rounded-xl bg-concrete-50 p-2">
-        <Image
-          src={product.image}
-          alt={`Camel Cement ${product.grade} 50 kg bag`}
+        <ProductBagImage
+          product={product}
           width={80}
           height={80}
           className="h-16 w-auto object-contain"
@@ -182,7 +181,7 @@ function CartLine({
 
 /* ── Empty state ────────────────────────────────────────────── */
 
-function EmptyCart({ pricePerBag }: { pricePerBag: number }) {
+function EmptyCart({ fromPrice }: { fromPrice: number }) {
   return (
     <div className="mx-auto max-w-xl rounded-[24px] border border-concrete-200 bg-concrete-50 px-6 py-14 text-center md:py-16">
       <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
@@ -191,7 +190,7 @@ function EmptyCart({ pricePerBag }: { pricePerBag: number }) {
       <h2 className="mt-5 text-h3 text-concrete-950">Your cart is empty</h2>
       <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-concrete-800">
         Add bags of any Camel Cement grade and we will put together your order
-        — every grade is {formatTzs(pricePerBag)} per 50 kg bag.
+        — prices start from {formatTzs(fromPrice)} per 50 kg bag.
       </p>
       <Button
         asChild
@@ -223,9 +222,11 @@ function CartSkeleton() {
 
 /* ── Cart view ──────────────────────────────────────────────── */
 
-export function CartView({ pricePerBag }: { pricePerBag: number }) {
+export function CartView({ prices }: { prices: Record<string, number> }) {
   const { ready, items, totalBags } = useCart();
   const [payOpen, setPayOpen] = React.useState(false);
+
+  const priceOf = (slug: string) => prices[slug] ?? 0;
 
   const lineItems = products.flatMap((product) => {
     const item = items.find((entry) => entry.slug === product.slug);
@@ -234,7 +235,12 @@ export function CartView({ pricePerBag }: { pricePerBag: number }) {
   const suggestions = products.filter(
     (product) => !items.some((entry) => entry.slug === product.slug)
   );
-  const subtotal = totalBags * pricePerBag;
+  // Each grade carries its own price, so the subtotal is summed per line.
+  const subtotal = lineItems.reduce(
+    (total, { product, qty }) => total + qty * priceOf(product.slug),
+    0
+  );
+  const fromPrice = Math.min(...products.map((p) => priceOf(p.slug)));
 
   return (
     <Section surface="white" className="pt-10 md:pt-12 lg:pt-14">
@@ -242,7 +248,7 @@ export function CartView({ pricePerBag }: { pricePerBag: number }) {
         {!ready ? (
           <CartSkeleton />
         ) : lineItems.length === 0 ? (
-          <EmptyCart pricePerBag={pricePerBag} />
+          <EmptyCart fromPrice={fromPrice} />
         ) : (
           <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
             {/* Line items + suggestions */}
@@ -253,7 +259,7 @@ export function CartView({ pricePerBag }: { pricePerBag: number }) {
                     key={product.slug}
                     product={product}
                     qty={qty}
-                    pricePerBag={pricePerBag}
+                    pricePerBag={priceOf(product.slug)}
                   />
                 ))}
               </ul>
@@ -270,9 +276,8 @@ export function CartView({ pricePerBag }: { pricePerBag: number }) {
                         className="flex items-center gap-3 rounded-[18px] border border-concrete-200 bg-white p-3 shadow-card"
                       >
                         <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-concrete-50 p-1.5">
-                          <Image
-                            src={product.image}
-                            alt={`Camel Cement ${product.grade} 50 kg bag`}
+                          <ProductBagImage
+                            product={product}
                             width={56}
                             height={56}
                             className="h-11 w-auto object-contain"
@@ -283,7 +288,8 @@ export function CartView({ pricePerBag }: { pricePerBag: number }) {
                             {product.friendlyName}
                           </p>
                           <p className="text-xs font-semibold tabular-nums text-concrete-600">
-                            Grade {product.grade} · {formatTzs(pricePerBag)}
+                            {product.grade} ·{" "}
+                            {formatTzs(priceOf(product.slug))}
                           </p>
                         </div>
                         <AddToCartButton

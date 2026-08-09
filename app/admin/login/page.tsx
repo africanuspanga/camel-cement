@@ -7,7 +7,13 @@ export const metadata: Metadata = {
   title: "Sign in",
 };
 
-export default function AdminLoginPage() {
+export default async function AdminLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ denied?: string }>;
+}) {
+  const { denied } = await searchParams;
+
   return (
     <div className="grid min-h-svh lg:grid-cols-2">
       {/* ── Brand panel (stacks on top on mobile) ── */}
@@ -34,6 +40,16 @@ export default function AdminLoginPage() {
           <p className="mt-1.5 text-sm text-muted-foreground">
             Use your staff account to continue.
           </p>
+
+          {denied ? (
+            <p
+              role="alert"
+              className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-amber-900"
+            >
+              That account does not have staff access. Customer accounts sign
+              in at /account instead.
+            </p>
+          ) : null}
 
           <div className="mt-7">
             <LoginForm />

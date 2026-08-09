@@ -6,12 +6,17 @@ import { createClient } from "@/lib/supabase/server";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRightIcon,
+  BadgeCheckIcon,
+  ClipboardCheckIcon,
   FileTextIcon,
   FlaskConicalIcon,
   GaugeIcon,
+  HeartHandshakeIcon,
+  LeafIcon,
   MountainIcon,
   PackageCheckIcon,
   TrendingUpIcon,
+  UsersIcon,
   WarehouseIcon,
 } from "lucide-react";
 
@@ -41,6 +46,44 @@ const certifications = [
     name: "Superbrands",
     body: "Brand excellence recognition earned through sustained market trust.",
     image: "/qa-logos/superbrands.png",
+  },
+];
+
+/**
+ * The client's approved Quality Policy, reproduced from the website review
+ * document. Treat this copy as controlled text: do not reword it without
+ * sign-off from Amsons Industries (T) Ltd.
+ */
+const qualityPolicyCommitments = [
+  {
+    icon: ClipboardCheckIcon,
+    title: "Ensuring Product Conformance",
+    body: "Implement and maintain strict quality control systems at every production stage — raw material testing, process monitoring, and finished product evaluation — to ensure conformity to specification.",
+  },
+  {
+    icon: HeartHandshakeIcon,
+    title: "Customer Focus",
+    body: "Understand and meet the needs of our customers by delivering consistent product performance, reliable service, and technical support.",
+  },
+  {
+    icon: TrendingUpIcon,
+    title: "Continuous Improvement",
+    body: "Use performance monitoring, data analysis, and feedback mechanisms to drive continual improvement of our Quality Management System (QMS).",
+  },
+  {
+    icon: BadgeCheckIcon,
+    title: "Compliance and Certification",
+    body: "Maintain compliance with applicable national (TZS/EAS) and international (EN/ISO) standards, and uphold certification requirements with regulatory authorities such as TBS.",
+  },
+  {
+    icon: UsersIcon,
+    title: "Employee Involvement",
+    body: "Promote training, awareness, and accountability among all staff to enhance quality consciousness and ownership of the QMS objectives.",
+  },
+  {
+    icon: LeafIcon,
+    title: "Sustainability and Integrity",
+    body: "Operate responsibly by minimizing environmental impact, ensuring workplace safety, and maintaining transparency and integrity in all quality activities.",
   },
 ];
 
@@ -124,13 +167,61 @@ export default async function QualityPage() {
         </div>
       </Section>
 
-      {/* Standards and certifications */}
+      {/* Quality policy */}
       <Section surface="white">
+        <div className="container-site space-y-10">
+          <div className="max-w-3xl space-y-5">
+            <Eyebrow>Our Quality Policy</Eyebrow>
+            <h2 className="text-h2 text-balance text-concrete-950">
+              Our Commitment, in Writing
+            </h2>
+            <p className="text-[17px] leading-[1.75] text-concrete-800">
+              AMSONS INDUSTRIES (T) LIMITED is dedicated and fully committed to
+              produce and provide high end quality cement and related products
+              that comply with the international and local standards with
+              ultimate goal to meet the customer&apos;s satisfaction and
+              anticipated demand.
+            </p>
+            <p className="text-[17px] leading-[1.75] text-concrete-800">
+              We recognize that product quality is the foundation of customer
+              satisfaction, business growth, and our company&apos;s reputation.
+              Therefore, our Quality Department is dedicated to:
+            </p>
+          </div>
+
+          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {qualityPolicyCommitments.map((item, index) => (
+              <li
+                key={item.title}
+                className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                    <item.icon className="size-5.5" aria-hidden="true" />
+                  </div>
+                  <span className="text-2xl font-bold tabular-nums text-concrete-200">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="text-lg font-bold text-concrete-950">
+                  {item.title}
+                </h3>
+                <p className="text-[15px] leading-relaxed text-concrete-800">
+                  {item.body}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      {/* Standards and certifications */}
+      <Section surface="canvas">
         <div className="container-site space-y-10">
           <SectionHeading
             eyebrow="Standards"
             heading="Manufactured to Recognised Standards"
-            body="Camel Cement products comply with EN 197 standards. Approved ISO 9001:2015, SGS, TBS and recognition assets are presented on this page to give customers direct access to the company's quality credentials."
+            body="Camel Cement products comply with EN 197-1. Approved ISO 9001:2015, SGS, TBS and recognition assets are presented on this page to give customers direct access to the company's quality credentials."
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {certifications.map((cert) => (
@@ -160,7 +251,7 @@ export default async function QualityPage() {
       </Section>
 
       {/* Quality process */}
-      <Section surface="canvas">
+      <Section surface="white">
         <div className="container-site space-y-10">
           <SectionHeading
             eyebrow="Quality Process"

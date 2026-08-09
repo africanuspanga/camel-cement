@@ -2,24 +2,33 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Section, Eyebrow } from "@/components/site/section";
 import { ArticleImage } from "@/components/site/article-image";
+import { SocialLinks } from "@/components/site/social-icons";
+import { Button } from "@/components/ui/button";
 import { articles } from "@/lib/articles";
 import { cn } from "@/lib/utils";
-import { NewspaperIcon } from "lucide-react";
+import { ArrowRightIcon, NewspaperIcon } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Camel Cement News and Construction Insights",
+  title: "Camel Cement News and Updates",
   description:
-    "Read Camel Cement announcements, construction guidance and practical articles about cement, concrete, storage, material planning and curing.",
+    "The latest news, stories, achievements, events and updates from Camel Cement, plus practical construction guidance.",
 };
 
-const newsCategories = [
+/**
+ * Categories requested in the client's website review. Any category already
+ * in use by a published article is appended so no existing story becomes
+ * unreachable from the filters.
+ */
+const CLIENT_CATEGORIES = [
   "Company News",
-  "Product Guidance",
-  "Construction Knowledge",
-  "Quality and Safety",
-  "Sustainability and CSR",
-  "Careers",
+  "Events & Activities",
+  "Community & Impact",
+  "Industry Updates",
 ];
+
+const newsCategories = Array.from(
+  new Set([...CLIENT_CATEGORIES, ...articles.map((article) => article.category)])
+);
 
 function formatDate(value: string): string {
   return new Date(value).toLocaleDateString("en-GB", {
@@ -42,24 +51,74 @@ export default async function NewsPage({
     ? articles.filter((article) => article.category === activeCategory)
     : articles;
 
+  // The newest story leads the page when no filter is applied.
+  const featured = activeCategory ? null : filteredArticles[0];
+  const rest = featured ? filteredArticles.slice(1) : filteredArticles;
+
   return (
     <>
       {/* Hero */}
       <Section surface="canvas" className="border-b border-concrete-200">
         <div className="container-site">
           <div className="max-w-3xl space-y-5">
-            <Eyebrow>NEWS AND INSIGHTS</Eyebrow>
+            <Eyebrow>NEWS AND UPDATES</Eyebrow>
             <h1 className="text-h1 text-balance text-concrete-950">
-              Practical Knowledge for Stronger Construction
+              The Latest from Camel Cement
             </h1>
             <p className="text-lead text-concrete-800">
-              Explore official Camel Cement updates and useful guidance created
-              for builders, contractors, students, professionals and anyone who
-              wants to understand cement and concrete better.
+              Stay up to date with the latest news, stories, achievements,
+              events and updates from Camel Cement. From industry developments
+              and company milestones to community initiatives and events,
+              discover what is happening at Camel Cement.
             </p>
           </div>
         </div>
       </Section>
+
+      {/* Featured story */}
+      {featured ? (
+        <Section surface="white" className="pb-0">
+          <div className="container-site">
+            <p className="text-eyebrow mb-5 text-camel-green-700">
+              Featured Story
+            </p>
+            <article className="group relative grid overflow-hidden rounded-[24px] border border-concrete-200 bg-white shadow-card transition-all duration-[220ms] hover:border-camel-green-200 hover:shadow-raised lg:grid-cols-2">
+              <ArticleImage
+                src={featured.image}
+                className="aspect-[16/10] lg:aspect-auto lg:h-full"
+                imgClassName="transition-transform duration-[220ms] group-hover:scale-[1.02]"
+              />
+              <div className="flex flex-col justify-center gap-4 p-7 md:p-10">
+                <p className="text-eyebrow text-camel-green-700">
+                  {featured.category}
+                </p>
+                <h2 className="text-h2 text-balance text-concrete-950">
+                  <Link
+                    href={`/news/${featured.slug}`}
+                    className="after:absolute after:inset-0"
+                  >
+                    {featured.title}
+                  </Link>
+                </h2>
+                <p className="text-[17px] leading-relaxed text-concrete-800">
+                  {featured.excerpt}
+                </p>
+                <p className="text-sm font-semibold text-concrete-600">
+                  {featured.readingMinutes} min read ·{" "}
+                  {formatDate(featured.publishedAt)}
+                </p>
+                <p className="flex items-center gap-1.5 pt-1 font-bold text-camel-green-700">
+                  Read More
+                  <ArrowRightIcon
+                    className="size-4 transition-transform duration-150 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </p>
+              </div>
+            </article>
+          </div>
+        </Section>
+      ) : null}
 
       {/* Articles */}
       <Section surface="white">
@@ -93,7 +152,7 @@ export default async function NewsPage({
             ))}
           </div>
 
-          {filteredArticles.length === 0 ? (
+          {rest.length === 0 ? (
             <div className="flex flex-col items-center gap-4 rounded-[24px] border border-dashed border-concrete-300 bg-concrete-50 px-8 py-16 text-center">
               <div className="flex size-14 items-center justify-center rounded-full bg-white text-camel-green-700 shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
                 <NewspaperIcon className="size-6" aria-hidden="true" />
@@ -111,7 +170,7 @@ export default async function NewsPage({
             </div>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filteredArticles.map((article) => (
+              {rest.map((article) => (
                 <article
                   key={article.slug}
                   className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
@@ -145,6 +204,32 @@ export default async function NewsPage({
               ))}
             </div>
           )}
+        </div>
+      </Section>
+
+      {/* Stay connected */}
+      <Section surface="deep">
+        <div className="container-site flex flex-col items-center gap-6 text-center">
+          <div className="max-w-2xl space-y-4">
+            <p className="text-eyebrow text-camel-yellow-500">
+              Explore Our Stories
+            </p>
+            <h2 className="text-h2 text-balance text-white">
+              Building Stronger. Together.
+            </h2>
+            <p className="text-lead text-white/76">
+              Stay connected with Camel Cement and discover the people,
+              projects and moments that continue to shape our journey.
+            </p>
+          </div>
+          <SocialLinks className="justify-center" />
+          <Button
+            asChild
+            size="lg"
+            className="h-12 rounded-full bg-camel-yellow-500 px-7 font-bold text-camel-black hover:bg-camel-yellow-600"
+          >
+            <Link href="/contact">Contact Us</Link>
+          </Button>
         </div>
       </Section>
     </>

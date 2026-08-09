@@ -28,6 +28,8 @@ export interface CartContextValue extends CartSnapshot {
   /** Sets the exact quantity (clamped 0..100000). Setting 0 removes the item. */
   setBags: (slug: string, n: number) => void;
   remove: (slug: string) => void;
+  /** Replaces the whole cart in one write. Used by Reorder. */
+  replaceAll: (entries: CartItem[]) => void;
   clear: () => void;
 }
 
@@ -145,6 +147,15 @@ const actions = {
   },
   remove(slug: string) {
     applyQty(slug, () => 0);
+  },
+  replaceAll(entries: CartItem[]) {
+    initStore();
+    const next: CartState = {};
+    for (const { slug, qty } of entries) {
+      const clamped = clampBags(qty);
+      if (clamped > 0) next[slug] = clamped;
+    }
+    setCart(next);
   },
   clear() {
     initStore();

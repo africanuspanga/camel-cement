@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/site/product-card";
-import { getBagPriceTzs } from "@/lib/cart/pricing-server";
+import { getProductPricesTzs } from "@/lib/cart/pricing-server";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -23,16 +23,16 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Camel Cement Products | 32.5N, 32.5R, 42.5N and 42.5R",
+  title: "Camel Cement Products | PowerCrete, PowerCem, SupaImara, DuraStone, Ngamia, ImaraPlus, Duramax",
   description:
-    "Compare Camel Cement grades and choose the right product for masonry, structural concrete, precast work, roads, bridges, plastering and more.",
+    "Compare the seven Camel Cement products and choose the right one for masonry, structural concrete, precast work, roads, bridges, plastering and more.",
 };
 
 const stickyCellClasses =
   "sticky left-0 z-10 w-44 min-w-44 bg-white whitespace-normal align-top";
 
 export default async function ProductsPage() {
-  const priceTzs = await getBagPriceTzs();
+  const prices = await getProductPricesTzs();
   return (
     <>
       {/* Hero */}
@@ -44,9 +44,9 @@ export default async function ProductsPage() {
               Engineered for Every Construction Challenge
             </h1>
             <p className="text-lead text-concrete-800">
-              Camel Cement offers four specialised grades designed for
+              Camel Cement offers a range of specialised grades designed for
               dependable strength, workability, durability and efficiency.
-              Every product complies with EN 197 standards and is supported by
+              Every product complies with EN 197-1 and is supported by
               clear application guidance and technical resources.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
@@ -77,13 +77,13 @@ export default async function ProductsPage() {
       {/* Product range */}
       <Section surface="white">
         <div className="container-site">
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product, i) => (
               <ProductCard
                 key={product.slug}
                 product={product}
                 priority={i < 2}
-                priceTzs={priceTzs}
+                priceTzs={prices[product.slug]}
               />
             ))}
           </div>
@@ -100,7 +100,7 @@ export default async function ProductsPage() {
           />
 
           <div className="overflow-hidden rounded-[24px] border border-concrete-200 bg-white shadow-card">
-            <Table className="min-w-[960px] text-[15px]">
+            <Table className="min-w-[1220px] text-[15px]">
               <TableHeader>
                 <TableRow className="border-concrete-200 hover:bg-transparent">
                   <TableHead

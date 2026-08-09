@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { ArrowRightIcon, CalculatorIcon } from "lucide-react";
+import { ArrowRightIcon, MapPinIcon } from "lucide-react";
 
 export function HomeHero() {
   return (
@@ -44,7 +44,7 @@ export function HomeHero() {
             className="size-1.5 rounded-full bg-camel-yellow-500"
           />
           <span className="text-[11px] font-bold uppercase tracking-[0.1em] text-white/90">
-            The Engineer&apos;s Choice
+            Part of Amsons Group
           </span>
         </p>
 
@@ -55,9 +55,9 @@ export function HomeHero() {
             "animate-in fade-in slide-in-from-bottom-10 fill-mode-backwards delay-100 duration-500 ease-out"
           )}
         >
-          We Build{" "}
+          Building Stronger.{" "}
           <span className="relative inline-block text-camel-yellow-500">
-            Stronger
+            Together.
             <svg
               aria-hidden="true"
               viewBox="0 0 220 12"
@@ -76,13 +76,22 @@ export function HomeHero() {
 
         <p
           className={cn(
+            "text-h3 max-w-2xl text-pretty text-white",
+            "animate-in fade-in slide-in-from-bottom-10 fill-mode-backwards delay-150 duration-500 ease-out"
+          )}
+        >
+          Quality Cement for Every Build.
+        </p>
+
+        <p
+          className={cn(
             "text-lead max-w-2xl text-pretty text-white/85",
             "animate-in fade-in slide-in-from-bottom-10 fill-mode-backwards delay-200 duration-500 ease-out"
           )}
         >
-          Camel Cement delivers dependable strength, consistent quality and
-          reliable performance for homes, commercial developments and major
-          infrastructure across Tanzania.
+          From the foundations of a home to the strength of major
+          infrastructure, Camel Cement provides reliable cement solutions
+          designed to help you build with confidence.
         </p>
 
         <div
@@ -106,21 +115,21 @@ export function HomeHero() {
             size="lg"
             className="h-12 rounded-full bg-camel-yellow-500 px-6 font-bold text-camel-black hover:bg-camel-yellow-600"
           >
-            <Link href="/calculator">
-              <CalculatorIcon aria-hidden="true" />
-              Calculate Your Cement
+            <Link href="/dealers">
+              <MapPinIcon aria-hidden="true" />
+              Find a Dealer
             </Link>
           </Button>
         </div>
 
         <Link
-          href="/request-quote"
+          href="/calculator"
           className={cn(
             "group inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 transition-colors hover:text-camel-yellow-500",
             "animate-in fade-in slide-in-from-bottom-10 fill-mode-backwards delay-400 duration-500 ease-out"
           )}
         >
-          Request a Quote
+          Calculate Your Cement
           <ArrowRightIcon
             className="size-4 transition-transform duration-150 ease-out group-hover:translate-x-1"
             aria-hidden="true"

@@ -20,7 +20,7 @@ interface ChatMessage {
 }
 
 const GREETING =
-  "Hello. I am the Camel Build Assistant. I can help you compare products, estimate materials, find a dealer or request a quotation. How can I help?";
+  "Hello. I am the Camel Build Assistant. I can help you compare products, estimate materials, find a dealer or request a quotation. You can write to me in English, Kiswahili or 中文. How can I help?";
 
 const quickActions = [
   { icon: MessageCircleQuestionIcon, label: "Help me choose cement" },
@@ -91,7 +91,7 @@ export function CamelAssistant() {
           {
             role: "assistant",
             content:
-              "I could not reach the assistant service. Please try again shortly, or call our team on +255 788 026 188.",
+              "I could not reach the assistant service. Please try again shortly, or call our team on +255 788 826 188.",
           },
         ]);
       } finally {
@@ -227,7 +227,7 @@ export function CamelAssistant() {
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about products, quantities, dealers..."
+              placeholder="Ask in English, Kiswahili or 中文..."
               aria-label="Message the Camel Build Assistant"
               className="h-11 flex-1 rounded-full border border-concrete-300 bg-white px-4 text-[15px] outline-none transition-shadow focus:border-camel-green-700 focus:shadow-[0_0_0_4px_rgba(0,135,44,0.12)]"
             />

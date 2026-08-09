@@ -128,7 +128,7 @@ function validateStep(step: number, form: QuoteFormState): FieldErrors {
       phone.replace(/\D/g, "").length < 9 ||
       phone.length > 24
     ) {
-      errors.phone = "Enter at least 9 digits, for example +255 788 026 188";
+      errors.phone = "Enter at least 9 digits, for example +255 788 826 188";
     }
     if (form.email.trim() !== "" && !EMAIL_PATTERN.test(form.email.trim())) {
       errors.email = "Enter a valid email address";

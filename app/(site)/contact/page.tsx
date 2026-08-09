@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import { Section, Eyebrow } from "@/components/site/section";
 import { ContactForm } from "@/components/forms/contact-form";
 import { site } from "@/lib/site";
+import { Button } from "@/components/ui/button";
 import {
+  ExternalLinkIcon,
   MailIcon,
   MailboxIcon,
   MapPinIcon,
   PhoneIcon,
 } from "lucide-react";
-import { InstagramIcon } from "@/components/site/instagram-icon";
+import { SocialLinks } from "@/components/site/social-icons";
 
 export const metadata: Metadata = {
   title: "Contact Camel Cement Tanzania",
@@ -40,10 +42,10 @@ const contactCards = [
   },
   {
     icon: MapPinIcon,
-    title: "Factory Location",
+    title: "Head Office and Plant",
     lines: [
-      { label: "Mbagala Industrial Area, Kilwa Road" },
-      { label: "Dar es Salaam, Tanzania" },
+      { label: "Plot No. 62-64, Mbagala Industrial Area" },
+      { label: "Kilwa Road, Dar es Salaam, Tanzania" },
     ],
   },
   {
@@ -52,16 +54,6 @@ const contactCards = [
     lines: [
       { label: "P.O. Box 22786" },
       { label: "Dar es Salaam, Tanzania" },
-    ],
-  },
-  {
-    icon: InstagramIcon,
-    title: "Follow Us",
-    lines: [
-      {
-        label: site.instagramHandle,
-        href: site.instagram,
-      },
     ],
   },
 ];
@@ -84,13 +76,13 @@ export default function ContactPage() {
 
       <Section surface="canvas">
         <div className="container-site">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {contactCards.map((card) => {
               const Icon = card.icon;
               return (
                 <div
                   key={card.title}
-                  className="rounded-2xl bg-white p-6 shadow-card"
+                  className="min-w-0 rounded-2xl bg-white p-6 shadow-card"
                 >
                   <span className="flex size-11 items-center justify-center rounded-full bg-camel-green-100 text-camel-green-800">
                     <Icon aria-hidden="true" className="size-5" />
@@ -102,14 +94,17 @@ export default function ContactPage() {
                     {card.lines.map((line) => (
                       <li key={line.label} className="text-sm">
                         {"href" in line && line.href ? (
+                          // inline-block (not inline-flex) so long email
+                          // addresses wrap inside the card instead of
+                          // overflowing it.
                           <a
                             href={line.href}
-                            className="inline-flex min-h-11 items-center font-medium text-camel-green-700 underline-offset-4 hover:underline"
+                            className="inline-block break-words py-2 font-medium text-camel-green-700 underline-offset-4 hover:underline"
                           >
                             {line.label}
                           </a>
                         ) : (
-                          <span className="text-concrete-700">
+                          <span className="block break-words text-concrete-700">
                             {line.label}
                           </span>
                         )}
@@ -119,6 +114,47 @@ export default function ContactPage() {
                 </div>
               );
             })}
+          </div>
+
+          {/* Office map */}
+          <div className="mt-12 overflow-hidden rounded-[24px] border border-concrete-200 bg-white shadow-card">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-concrete-200 p-6">
+              <div className="min-w-0">
+                <h2 className="text-h3 text-concrete-950">Find Our Office</h2>
+                <p className="mt-1.5 break-words text-sm text-concrete-700">
+                  {site.address}
+                </p>
+              </div>
+              <Button
+                asChild
+                className="h-11 shrink-0 rounded-full bg-camel-green-700 px-5 font-bold text-white hover:bg-camel-green-800"
+              >
+                <a
+                  href={site.mapDirectionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLinkIcon aria-hidden="true" />
+                  Get Directions
+                </a>
+              </Button>
+            </div>
+            <iframe
+              src={site.mapEmbedUrl}
+              title="Map showing the Camel Cement head office and plant at Plot No. 62-64, Mbagala Industrial Area, Kilwa Road, Dar es Salaam"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block h-[320px] w-full border-0 md:h-[420px]"
+            />
+          </div>
+
+          {/* Social */}
+          <div className="mt-12 rounded-[24px] bg-camel-green-900 p-8 text-white shadow-card md:p-10">
+            <h2 className="text-h3 text-white">Follow Camel Cement</h2>
+            <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-white/76">
+              Product updates, project stories and company news from our team.
+            </p>
+            <SocialLinks className="mt-6" />
           </div>
 
           <div className="mx-auto mt-12 max-w-3xl">

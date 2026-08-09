@@ -4,14 +4,22 @@ import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { TalentForm } from "@/components/forms/talent-form";
 import { Badge } from "@/components/ui/badge";
 import { createClient } from "@/lib/supabase/server";
+import { Button } from "@/components/ui/button";
 import {
+  AwardIcon,
   BriefcaseIcon,
-  Building2Icon,
   CalendarIcon,
   GraduationCapIcon,
+  HandshakeIcon,
   HardHatIcon,
+  HeartHandshakeIcon,
+  LeafIcon,
+  LightbulbIcon,
   MapPinIcon,
+  QuoteIcon,
+  ScaleIcon,
   ShieldCheckIcon,
+  TrendingUpIcon,
   UsersIcon,
 } from "lucide-react";
 
@@ -23,30 +31,79 @@ export const metadata: Metadata = {
 
 const whyWorkWithUs = [
   {
-    icon: HardHatIcon,
-    title: "Meaningful Industry",
-    body: "Contribute to products and services that support homes, businesses, institutions and infrastructure.",
+    icon: TrendingUpIcon,
+    title: "Career Growth",
+    body: "Opportunities to develop your skills and progress professionally.",
   },
   {
     icon: GraduationCapIcon,
-    title: "Learning and Growth",
-    body: "Develop practical skills through real responsibility, teamwork and continuous improvement.",
+    title: "Learning & Development",
+    body: "Continuous learning and training to support your growth.",
   },
   {
     icon: ShieldCheckIcon,
-    title: "Safety and Integrity",
-    body: "Work in an environment where responsible conduct, professional standards and safe practices matter.",
+    title: "A Safe & Supportive Workplace",
+    body: "An environment built on respect, teamwork, and wellbeing.",
+  },
+  {
+    icon: AwardIcon,
+    title: "Competitive Benefits",
+    body: "Remuneration and benefits designed to support our employees.",
   },
   {
     icon: UsersIcon,
-    title: "Strong Team Culture",
-    body: "Collaborate with people who value performance, respect and shared success.",
+    title: "A Culture of Collaboration",
+    body: "Work alongside talented people and contribute to meaningful projects.",
   },
   {
-    icon: Building2Icon,
-    title: "Group Opportunity",
-    body: "Be part of a business supported by the wider capabilities and growth of Amsons Group.",
+    icon: HardHatIcon,
+    title: "A Chance to Make an Impact",
+    body: "Be part of the work contributing to Tanzania's growth and development.",
   },
+];
+
+/** "Life at Camel Cement" values, from the client's website review. */
+const cultureValues = [
+  {
+    icon: ScaleIcon,
+    title: "Integrity",
+    body: "We do the right thing and build trust through honesty and accountability.",
+  },
+  {
+    icon: HandshakeIcon,
+    title: "Teamwork",
+    body: "We achieve more when we work together.",
+  },
+  {
+    icon: AwardIcon,
+    title: "Excellence",
+    body: "We strive to deliver our best in everything we do.",
+  },
+  {
+    icon: LightbulbIcon,
+    title: "Innovation",
+    body: "We welcome new ideas and continuously look for better ways to grow.",
+  },
+  {
+    icon: HeartHandshakeIcon,
+    title: "Customer Focus",
+    body: "We put our customers at the heart of what we do.",
+  },
+  {
+    icon: LeafIcon,
+    title: "Sustainability",
+    body: "We are committed to building a stronger future for our business, communities, and environment.",
+  },
+];
+
+/**
+ * Placeholder employee voices supplied in the review document. Names and job
+ * titles are still to be confirmed by the client before launch.
+ */
+const employeeVoices = [
+  "Working at Camel Cement has given me the opportunity to grow professionally while being part of a team that is making a real contribution to Tanzania's development.",
+  "What I value most is the opportunity to learn, work with different people, and contribute to meaningful projects.",
+  "Every day brings a new opportunity to learn something, solve a problem, and make a difference.",
 ];
 
 interface Vacancy {
@@ -106,12 +163,22 @@ export default async function CareersPage() {
           <div className="max-w-3xl space-y-5">
             <Eyebrow>CAREERS</Eyebrow>
             <h1 className="text-h1 text-balance text-concrete-950">
-              Build Your Career. Help Build Tanzania.
+              Build Your Future with Us
             </h1>
             <p className="text-lead text-concrete-800">
-              Join a team working across manufacturing, quality, engineering,
-              sales, logistics, finance, technology, customer service and
-              corporate operations.
+              At Camel Cement, our people are at the heart of everything we do.
+              As a proud brand of Amsons Industries (T) Ltd, we are committed to
+              creating opportunities for talented individuals to grow, learn,
+              innovate, and make a meaningful impact.
+            </p>
+            <p className="text-[17px] leading-[1.75] text-concrete-800">
+              Whether you are an experienced professional, a recent graduate, or
+              looking to begin your career through an internship, Camel Cement
+              offers an environment where people are encouraged to develop their
+              skills, work together, and achieve their potential.
+            </p>
+            <p className="font-bold text-camel-green-700">
+              Build your career. Build Tanzania. Build with Camel Cement.
             </p>
           </div>
         </div>
@@ -121,8 +188,8 @@ export default async function CareersPage() {
       <Section surface="white">
         <div className="container-site space-y-10">
           <SectionHeading
-            eyebrow="Why Work with Us"
-            heading="A Workplace Built on Shared Success"
+            eyebrow="Why Join Camel Cement?"
+            heading="When Our People Grow, We Grow With Them"
             align="center"
           />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -139,6 +206,35 @@ export default async function CareersPage() {
                 </h3>
                 <p className="text-[15px] leading-relaxed text-concrete-800">
                   {item.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Life at Camel Cement */}
+      <Section surface="canvas">
+        <div className="container-site space-y-10">
+          <SectionHeading
+            eyebrow="Life at Camel Cement"
+            heading="The Values That Guide How We Work"
+            body="Our culture is built on the values that guide how we work and grow together. Every employee has a role to play. We value collaboration, celebrate achievements, encourage new ideas, and create opportunities for people to grow."
+          />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {cultureValues.map((value) => (
+              <div
+                key={value.title}
+                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
+              >
+                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                  <value.icon className="size-5.5" aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-bold text-concrete-950">
+                  {value.title}
+                </h3>
+                <p className="text-[15px] leading-relaxed text-concrete-800">
+                  {value.body}
                 </p>
               </div>
             ))}
@@ -252,6 +348,96 @@ export default async function CareersPage() {
               })}
             </ul>
           )}
+        </div>
+      </Section>
+
+      {/* Graduate and internship */}
+      <Section surface="deep">
+        <div className="container-site grid items-center gap-10 lg:grid-cols-2">
+          <SectionHeading
+            onDark
+            eyebrow="Start Your Career with Us"
+            heading="Graduate & Internship Opportunities"
+            body="We believe in investing in the next generation of talent. Our graduate and internship opportunities give young professionals and students practical experience, valuable skills, and the chance to learn from experienced professionals."
+          />
+          <div className="space-y-5">
+            <p className="text-[17px] leading-relaxed text-white/76">
+              Whether you are taking your first step into the working world or
+              looking to gain industry experience, your journey can start here.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Button
+                asChild
+                size="lg"
+                className="h-12 rounded-full bg-camel-yellow-500 px-6 font-bold text-camel-black hover:bg-camel-yellow-600"
+              >
+                <a href="#talent-community">Explore Graduate Opportunities</a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-12 rounded-full border-white/40 bg-transparent px-6 font-bold text-white hover:bg-white/10 hover:text-white"
+              >
+                <a href="#talent-community">Explore Internships</a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Employee voices */}
+      <Section surface="white">
+        <div className="container-site space-y-10">
+          <SectionHeading
+            eyebrow="Meet the People Behind Camel Cement"
+            heading="Our People. Our Stories."
+            body="Behind every product, project, and achievement are the people who make it possible."
+            align="center"
+          />
+          <div className="grid gap-5 md:grid-cols-3">
+            {employeeVoices.map((quote) => (
+              <figure
+                key={quote.slice(0, 32)}
+                className="flex h-full flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
+              >
+                <QuoteIcon
+                  className="size-7 text-camel-yellow-500"
+                  aria-hidden="true"
+                />
+                <blockquote className="text-[15px] leading-relaxed text-concrete-800">
+                  {quote}
+                </blockquote>
+                <figcaption className="mt-auto border-t border-concrete-100 pt-4 text-sm font-semibold text-concrete-600">
+                  Camel Cement team member
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Equal opportunity */}
+      <Section surface="canvas">
+        <div className="container-site max-w-3xl space-y-4">
+          <Eyebrow>Equal Opportunity</Eyebrow>
+          <h2 className="text-h2 text-balance text-concrete-950">
+            Recruited and Promoted on Merit
+          </h2>
+          <p className="text-[17px] leading-[1.75] text-concrete-800">
+            Camel Cement, a proud brand of Amsons Industries (T) Ltd, is
+            committed to providing equal employment opportunities. We recruit,
+            develop, and promote employees based on merit, qualifications,
+            skills, experience, and performance.
+          </p>
+          <p className="text-[17px] leading-[1.75] text-concrete-800">
+            We are committed to maintaining a workplace where everyone is
+            treated with dignity, fairness, and respect, and where
+            discrimination and harassment are not tolerated. We believe that
+            different perspectives and experiences strengthen our teams,
+            inspire innovation, and help us better serve our customers and
+            communities.
+          </p>
         </div>
       </Section>
 

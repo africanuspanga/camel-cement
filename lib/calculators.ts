@@ -115,6 +115,56 @@ export const BLOCK_MORTAR_M3_PER_M2 = 0.02;
 /** Wet mortar allowance per square metre of brick wall. */
 export const BRICK_MORTAR_M3_PER_M2 = 0.03;
 
+// ── Measurement units ────────────────────────────────────────────────
+// The engine always calculates in metric. When a customer works in feet the
+// UI converts their entries to the field's metric unit before validation, so
+// the estimation maths never has to know which system was used.
+
+export type MeasurementSystem = "metric" | "imperial";
+
+/** Imperial label shown in place of each metric field unit. */
+const IMPERIAL_UNIT_LABEL: Record<string, string> = {
+  m: "ft",
+  mm: "in",
+  "m²": "ft²",
+  "m³": "ft³",
+};
+
+/** Multiplier that converts one imperial unit into the metric field unit. */
+const IMPERIAL_TO_METRIC: Record<string, number> = {
+  m: 0.3048,
+  mm: 25.4,
+  "m²": 0.09290304,
+  "m³": 0.028316846592,
+};
+
+/** The unit label to show for a field under the chosen system. */
+export function displayUnit(unit: string, system: MeasurementSystem): string {
+  if (system === "metric") return unit;
+  return IMPERIAL_UNIT_LABEL[unit] ?? unit;
+}
+
+/** Converts a value entered in the display system into the field's unit. */
+export function toMetricValue(
+  value: number,
+  unit: string,
+  system: MeasurementSystem
+): number {
+  if (system === "metric") return value;
+  return value * (IMPERIAL_TO_METRIC[unit] ?? 1);
+}
+
+/** Converts a metric bound into the display system, for input min/max. */
+export function fromMetricValue(
+  value: number,
+  unit: string,
+  system: MeasurementSystem
+): number {
+  if (system === "metric") return value;
+  const factor = IMPERIAL_TO_METRIC[unit] ?? 1;
+  return value / factor;
+}
+
 // ── Shared option definitions ────────────────────────────────────────
 
 export const WASTAGE_SELECT: CalculatorSelect = {
@@ -725,22 +775,22 @@ export function recommendedProduct(
   if (CONCRETE_TYPES.has(type)) {
     if (options.mix === "1:3:6") {
       return {
-        slug: "32-5r",
+        slug: "powercem-32-5r",
         reason:
-          "Grade 32.5R gives consistent, economical performance for lean 1:3:6 site concrete.",
+          "PowerCem gives consistent, economical performance for lean 1:3:6 site concrete.",
       };
     }
     if (options.mix === "1:1.5:3") {
       return {
-        slug: "42-5n",
+        slug: "supaimara-42-5n",
         reason:
-          "Grade 42.5N delivers the dependable structural strength required for a higher-strength 1:1.5:3 mix.",
+          "SupaImara delivers the dependable structural strength required for a higher-strength 1:1.5:3 mix.",
       };
     }
     return {
-      slug: "42-5n",
+      slug: "supaimara-42-5n",
       reason:
-        "Grade 42.5N provides strong long-term strength development for structural concrete work.",
+        "SupaImara provides strong long-term strength development for structural concrete work.",
     };
   }
 
@@ -748,39 +798,39 @@ export function recommendedProduct(
     case "block-laying":
       if (options.highEarly === "yes") {
         return {
-          slug: "42-5r",
+          slug: "imaraplus-42-5r",
           reason:
-            "Grade 42.5R provides the high early strength that supports efficient block production and early handling.",
+            "ImaraPlus provides the high early strength that supports efficient block production and early handling.",
         };
       }
       return {
-        slug: "32-5r",
+        slug: "powercem-32-5r",
         reason:
-          "Grade 32.5R offers practical workability and economical performance for general blockwork mortar.",
+          "PowerCem offers practical workability and economical performance for general blockwork mortar.",
       };
     case "brick-laying":
       return {
-        slug: "32-5r",
+        slug: "powercem-32-5r",
         reason:
-          "Grade 32.5R is a dependable all-purpose choice for brickwork and jointing mortar.",
+          "PowerCem is a dependable all-purpose choice for brickwork and jointing mortar.",
       };
     case "wall-plastering":
       return {
-        slug: "32-5r",
+        slug: "powercem-32-5r",
         reason:
-          "Grade 32.5R offers the consistent workability that plastering mortar requires.",
+          "PowerCem offers the consistent workability that plastering mortar requires.",
       };
     case "floor-screed":
       return {
-        slug: "32-5r",
+        slug: "powercem-32-5r",
         reason:
-          "Grade 32.5R provides reliable, economical performance for floor screed work.",
+          "PowerCem provides reliable, economical performance for floor screed work.",
       };
     default:
       return {
-        slug: "32-5n",
+        slug: "powercrete-32-5n",
         reason:
-          "Grade 32.5N offers high workability and controlled heat development for paving and bedding work.",
+          "PowerCrete offers high workability and controlled heat development for paving and bedding work.",
       };
   }
 }

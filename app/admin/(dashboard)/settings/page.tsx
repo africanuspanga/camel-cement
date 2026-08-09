@@ -65,7 +65,7 @@ function EnvRow({ label, present }: { label: string; present: boolean }) {
 export default async function SettingsPage() {
   const supabaseConfigured = isSupabaseConfigured();
   const serviceRolePresent = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY);
-  const moonshotPresent = Boolean(process.env.MOONSHOT_API_KEY);
+  const openaiPresent = Boolean(process.env.OPENAI_API_KEY);
 
   const supabase = await createClient();
 
@@ -129,7 +129,7 @@ export default async function SettingsPage() {
             <ul className="divide-y divide-concrete-200">
               <EnvRow label="Supabase connection" present={supabaseConfigured} />
               <EnvRow label="Supabase service role" present={serviceRolePresent} />
-              <EnvRow label="Moonshot AI key" present={moonshotPresent} />
+              <EnvRow label="OpenAI API key" present={openaiPresent} />
             </ul>
           </CardContent>
         </Card>

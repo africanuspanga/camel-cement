@@ -178,15 +178,15 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
           </div>
           <p className="max-w-xl text-balance font-bold text-concrete-950">
             No dealer matched the current search. Contact Camel Cement on +255
-            788 026 188 and our sales team will help you.
+            788 826 188 and our sales team will help you.
           </p>
           <Button
             asChild
             className="h-11 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
           >
-            <a href="tel:+255788026188">
+            <a href="tel:+255788826188">
               <PhoneIcon aria-hidden="true" />
-              Call +255 788 026 188
+              Call +255 788 826 188
             </a>
           </Button>
         </div>

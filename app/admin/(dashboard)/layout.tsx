@@ -23,14 +23,19 @@ export default async function DashboardLayout({
   } = await supabase.auth.getUser();
   if (!user) redirect("/admin/login");
 
+  // A signed-in session is not enough: customers authenticate against the same
+  // Supabase project via magic links, so the dashboard requires an active
+  // staff profile. Without this a customer session would reach the shell.
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, email")
+    .select("full_name, email, active")
     .eq("id", user.id)
     .maybeSingle();
 
-  const userName = profile?.full_name ?? "";
-  const userEmail = profile?.email ?? user.email ?? "";
+  if (!profile || profile.active === false) redirect("/admin/login?denied=1");
+
+  const userName = profile.full_name ?? "";
+  const userEmail = profile.email ?? user.email ?? "";
 
   return (
     <SidebarProvider style={{ "--sidebar-width": "17rem" } as React.CSSProperties}>

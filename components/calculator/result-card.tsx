@@ -44,12 +44,15 @@ export function ResultCard({
   recommendation,
   summary,
   details,
+  manualGrade = false,
 }: {
   config: CalculatorConfig;
   result: CalculationResult | null;
   recommendation: ProductRecommendation;
   summary: string;
   details: { label: string; value: string }[];
+  /** True when the customer picked the grade instead of taking the suggestion. */
+  manualGrade?: boolean;
 }) {
   const [downloading, setDownloading] = useState(false);
   const product = getProduct(recommendation.slug);
@@ -115,7 +118,7 @@ export function ResultCard({
         rows,
         bags: result.cementBags,
         productName: product
-          ? `Camel Cement ${product.grade} (${product.friendlyName})`
+          ? `Camel Cement ${product.friendlyName} (${product.grade})`
           : null,
         productReason: recommendation.reason,
         assumptions: result.assumptions,
@@ -209,13 +212,13 @@ export function ResultCard({
       {product ? (
         <div className="mt-5 rounded-2xl bg-white/8 p-4">
           <p className="text-xs font-bold uppercase tracking-[0.1em] text-camel-yellow-500">
-            Recommended product
+            {manualGrade ? "Your cement grade" : "Recommended product"}
           </p>
           <p className="mt-1.5 text-lg font-bold">
-            Camel Cement {product.grade}
+            Camel Cement {product.friendlyName}
             <span className="font-normal text-white/70">
               {" "}
-              ({product.friendlyName})
+              ({product.grade})
             </span>
           </p>
           <p className="mt-1.5 text-sm leading-relaxed text-white/70">

@@ -37,7 +37,7 @@ async function seedProducts(): Promise<number> {
     bag_size: product.bagSize,
     strength_development: product.strengthDevelopment,
     color: product.color,
-    hero_image: product.image,
+    hero_image: product.image ?? null,
     key_features: product.keyFeatures,
     applications: product.applications,
     storage_guidance: product.storage,
@@ -53,6 +53,19 @@ async function seedProducts(): Promise<number> {
   if (error) {
     throw new Error(`Failed to upsert products: ${error.message}`);
   }
+
+  // Retire any row that is no longer part of the range (e.g. the pre-rebrand
+  // single-grade SKUs) so it stops appearing in admin and in price lookups.
+  const slugs = rows.map((row) => row.slug);
+  const { error: retireError, count } = await supabase
+    .from("products")
+    .delete({ count: "exact" })
+    .not("slug", "in", `(${slugs.join(",")})`);
+  if (retireError) {
+    throw new Error(`Failed to retire old products: ${retireError.message}`);
+  }
+  if (count) console.log(`Retired ${count} product(s) no longer in the range`);
+
   return rows.length;
 }
 

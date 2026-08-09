@@ -71,10 +71,13 @@
   --color-concrete-600: #6b716c;
   --color-concrete-800: #3f443f;
   --color-concrete-950: #20231f;
-  --color-product-325n: #008519;
-  --color-product-325r: #c82d32;
-  --color-product-425n: #20242a;
-  --color-product-425r: #6e2638;
+  --color-product-powercrete: #0b7a3b;
+  --color-product-powercem: #dc2b26;
+  --color-product-supaimara: #1c1a18;
+  --color-product-durastone: #2f4faf;
+  --color-product-ngamia: #21286b;
+  --color-product-imaraplus: #a31739;
+  --color-product-duramax: #6b2a6b;
   --color-success: #00872c;
   --color-warning: #b97800;
   --color-error: #c62828;

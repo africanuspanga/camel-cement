@@ -5,7 +5,7 @@ import { groupLogos } from "@/lib/site";
 /** "Part of Amsons Group" floating logo cloud, adapted from the hero-1 logos section. */
 export function AmsonsBand() {
   return (
-    <section aria-label="Part of Amsons Group" className="border-b border-concrete-200 bg-white py-10">
+    <section aria-label="Part of Amsons Group" className="border-t border-concrete-200 bg-white py-10">
       <div className="container-site space-y-6">
         <p className="text-eyebrow text-center text-concrete-600">
           Part of Amsons Group

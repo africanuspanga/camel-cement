@@ -75,13 +75,13 @@ export async function POST(req: NextRequest) {
     return new Response("Invalid request body.", { status: 400 });
   }
 
-  const apiKey = process.env.MOONSHOT_API_KEY;
+  const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     return textStream(OFFLINE_MESSAGE);
   }
 
-  const baseUrl = process.env.MOONSHOT_BASE_URL ?? "https://api.moonshot.ai/v1";
-  const model = process.env.MOONSHOT_MODEL ?? "kimi-k2.6";
+  const baseUrl = process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1";
+  const model = process.env.OPENAI_MODEL ?? "gpt-4o-mini";
   const systemPrompt = await buildSystemPrompt();
 
   const upstream = await fetch(`${baseUrl}/chat/completions`, {
@@ -90,15 +90,13 @@ export async function POST(req: NextRequest) {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
     },
-    // kimi-k2.6 is a hybrid reasoning model. Customer chat needs fast
-    // first-token latency, so thinking is disabled; that mode requires
-    // temperature 0.6 exactly (thinking mode requires 1).
+    // Low temperature keeps replies inside Simplified Technical English:
+    // consistent vocabulary, no improvised phrasing.
     body: JSON.stringify({
       model,
       stream: true,
-      temperature: 0.6,
+      temperature: 0.3,
       max_tokens: 2048,
-      thinking: { type: "disabled" },
       messages: [
         { role: "system", content: systemPrompt },
         ...parsed.data.messages,
@@ -107,7 +105,7 @@ export async function POST(req: NextRequest) {
   });
 
   if (!upstream.ok || !upstream.body) {
-    console.error("Moonshot API error:", upstream.status);
+    console.error("OpenAI API error:", upstream.status);
     if (upstream.status === 429) {
       return textStream(
         `I am helping many customers at the moment. Please try again in a few seconds. If it is urgent, call our team on ${site.phone}.`
@@ -137,7 +135,11 @@ export async function POST(req: NextRequest) {
           const json = JSON.parse(payload);
           const delta: string | undefined =
             json.choices?.[0]?.delta?.content;
-          if (delta) controller.enqueue(encoder.encode(delta));
+          // The chat window renders plain text, and the client asked for no
+          // "**" in answers. Stripping asterisks here is stateless, so it
+          // works even when a "**" pair is split across two SSE chunks.
+          const clean = delta?.replace(/\*/g, "");
+          if (clean) controller.enqueue(encoder.encode(clean));
         } catch {
           // Ignore malformed keep-alive lines
         }

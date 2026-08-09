@@ -7,50 +7,35 @@ import { createClient } from "@/lib/supabase/server";
 import {
   ArrowRightIcon,
   Building2Icon,
-  FactoryIcon,
   HomeIcon,
-  LandmarkIcon,
   MapPinIcon,
   RouteIcon,
-  WarehouseIcon,
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Construction Applications and Projects | Camel Cement",
+  title: "Our Projects | Camel Cement",
   description:
-    "See how Camel Cement products support residential, commercial, infrastructure, precast, industrial and public construction applications.",
+    "From homes and businesses to major developments and infrastructure, Camel Cement supports construction projects that help shape communities.",
 };
 
 const applicationCategories = [
   {
     icon: HomeIcon,
-    title: "Homes Built to Last",
-    body: "Reliable cement for foundations, walls, slabs, plastering, paving and the everyday work that turns a plan into a permanent home.",
+    title: "Residential",
+    body: "Supporting the construction of homes, apartments, and residential communities.",
+    strapline: "Build a place to call home.",
   },
   {
     icon: Building2Icon,
-    title: "Commercial Developments",
-    body: "Products suited to structural concrete, floors, columns, walls, precast components and the demanding schedules of business construction.",
+    title: "Commercial",
+    body: "Helping build offices, shops, factories, and commercial spaces where businesses grow.",
+    strapline: "Build spaces for opportunity.",
   },
   {
     icon: RouteIcon,
-    title: "Roads and Infrastructure",
-    body: "High-performance and stabilisation-focused options for roads, bridges, drainage, paving and public infrastructure work.",
-  },
-  {
-    icon: WarehouseIcon,
-    title: "Precast and Block Production",
-    body: "Consistent products for block makers, brick producers, pavers and precast manufacturers who depend on repeatable results.",
-  },
-  {
-    icon: FactoryIcon,
-    title: "Industrial Construction",
-    body: "Cement options for structural, flooring, repair and general work in factories, warehouses and industrial facilities.",
-  },
-  {
-    icon: LandmarkIcon,
-    title: "Public and Institutional Projects",
-    body: "Dependable cement for schools, hospitals, government buildings, community facilities and other projects that serve the public.",
+    title: "Infrastructure",
+    body: "Supporting the roads, public facilities, and essential structures that connect and strengthen communities.",
+    strapline: "Build the foundations of progress.",
   },
 ];
 
@@ -84,14 +69,15 @@ export default async function ProjectsPage() {
       <Section surface="canvas" className="border-b border-concrete-200">
         <div className="container-site">
           <div className="max-w-3xl space-y-5">
-            <Eyebrow>PROJECTS AND APPLICATIONS</Eyebrow>
+            <Eyebrow>OUR PROJECTS</Eyebrow>
             <h1 className="text-h1 text-balance text-concrete-950">
-              Built for the Work That Moves Tanzania Forward
+              Building the Places That Move Us Forward
             </h1>
             <p className="text-lead text-concrete-800">
-              Camel Cement products are designed to support projects of
-              different scales, from individual homes and masonry work to
-              commercial structures, precast production and infrastructure.
+              Every project tells a story. From homes and businesses to major
+              developments and infrastructure, Camel Cement supports
+              construction projects that help shape communities and create a
+              stronger future.
             </p>
           </div>
         </div>
@@ -150,9 +136,9 @@ export default async function ProjectsPage() {
       <Section surface={publishedProjects.length > 0 ? "canvas" : "white"}>
         <div className="container-site space-y-10">
           <SectionHeading
-            eyebrow="Application Categories"
-            heading="Where Camel Cement Goes to Work"
-            body="Explore the construction applications our four grades are engineered to serve. Approved project case studies will be published here as they are documented."
+            eyebrow="Built for Every Kind of Project"
+            heading="Our Cement Supports a Wide Range of Construction Needs"
+            body="From everyday building to large scale developments, our products are designed for projects of every size."
           />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {applicationCategories.map((category) => (
@@ -176,6 +162,9 @@ export default async function ProjectsPage() {
                   <p className="text-[15px] leading-relaxed text-concrete-800">
                     {category.body}
                   </p>
+                  <p className="mt-auto pt-2 font-bold text-camel-green-700">
+                    {category.strapline}
+                  </p>
                 </div>
               </div>
             ))}
@@ -188,8 +177,8 @@ export default async function ProjectsPage() {
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark
-            heading="Tell Us About Your Project"
-            body="Share the location, construction type, expected quantities and timeline. Our team will help you identify the next step."
+            heading="Have a Project to Build?"
+            body="Discover quality cement solutions designed to support your next project. Share the location, construction type, expected quantities and timeline and our team will help you take the next step."
             align="center"
           />
           <Button

@@ -6,7 +6,7 @@ import Image from "next/image";
 import { HomeHero } from "@/components/home/hero";
 import { AmsonsBand } from "@/components/home/amsons-band";
 import { TestimonialsSection } from "@/components/home/testimonials";
-import { getBagPriceTzs } from "@/lib/cart/pricing-server";
+import { getProductPricesTzs } from "@/lib/cart/pricing-server";
 import { ProductCard } from "@/components/site/product-card";
 import { Section, SectionHeading } from "@/components/site/section";
 import { ComingSoonImage } from "@/components/site/coming-soon-image";
@@ -42,34 +42,43 @@ export const metadata: Metadata = {
 
 const whyItems = [
   {
-    icon: FactoryIcon,
-    title: "Modern Manufacturing",
-    body: "Our Mbagala facility uses modern production systems and skilled teams to manufacture dependable cement products for Tanzania's changing construction needs.",
-  },
-  {
     icon: FlaskConicalIcon,
-    title: "Consistent Quality",
-    body: "Every Camel Cement grade is developed to deliver reliable performance and comply with EN 197 standards.",
-  },
-  {
-    icon: MapPinIcon,
-    title: "Strategic Location",
-    body: "Our Mbagala manufacturing location provides convenient access to Dar es Salaam and major transport routes, supporting efficient distribution.",
+    title: "Reliable Quality",
+    body: "Cement you can depend on, from the first mix to the final finish.",
   },
   {
     icon: LayersIcon,
-    title: "Four Specialised Grades",
-    body: "Choose from rapid-strength, structural, all-purpose and stabilisation-focused cement products.",
-  },
-  {
-    icon: HandshakeIcon,
-    title: "Practical Customer Support",
-    body: "Customers can access product guidance, quotations, technical resources and material estimation tools through one connected platform.",
+    title: "Built for Performance",
+    body: "Products designed to support strong, durable, and lasting construction.",
   },
   {
     icon: Building2Icon,
-    title: "Amsons Group Strength",
-    body: "Camel Cement benefits from the experience, resources and operating capabilities of Amsons Group.",
+    title: "Solutions for Every Project",
+    body: "A range of cement products to meet different construction needs.",
+  },
+  {
+    icon: HandshakeIcon,
+    title: "Here to Support You",
+    body: "From choosing the right product to finding a dealer, we are here to support your building journey.",
+  },
+];
+
+/** The three plain-language buckets the client uses to introduce the range. */
+const rangeBuckets = [
+  {
+    icon: HomeIcon,
+    title: "For Homes & Everyday Construction",
+    body: "Reliable solutions for residential construction, renovations, masonry, plastering, and more.",
+  },
+  {
+    icon: LayersIcon,
+    title: "For Strength & Performance",
+    body: "Cement solutions designed for projects that demand strength, durability, and reliable performance.",
+  },
+  {
+    icon: LandmarkIcon,
+    title: "For Large Scale Projects",
+    body: "Trusted products to support commercial developments, infrastructure, and projects built to last.",
   },
 ];
 
@@ -115,7 +124,7 @@ const projectCategories = [
 ];
 
 export default async function HomePage() {
-  const priceTzs = await getBagPriceTzs();
+  const prices = await getProductPricesTzs();
   const latestArticles = articles.slice(0, 3);
   // Gallery photography for the projects section; falls back to designed
   // placeholders until files exist in public/gallery.
@@ -126,16 +135,45 @@ export default async function HomePage() {
   return (
     <>
       <HomeHero />
-      <AmsonsBand />
+
+      {/* Opening statement */}
+      <Section surface="white">
+        <div className="container-site max-w-3xl space-y-5 text-center">
+          <p className="text-eyebrow text-camel-green-700">
+            The Strength Behind Every Build
+          </p>
+          <h2 className="text-h2 text-balance text-concrete-950">
+            Every great structure starts with a strong foundation
+          </h2>
+          <p className="text-lead text-concrete-800">
+            At Camel Cement, we provide quality cement solutions for homes,
+            businesses, infrastructure, and projects of every scale. With a
+            commitment to quality, reliability, and innovation, we help build
+            the places where people live, work, and grow.
+          </p>
+          <div className="flex justify-center pt-2">
+            <Button
+              asChild
+              variant="outline"
+              className="rounded-full border-camel-green-700 font-bold text-camel-green-700"
+            >
+              <Link href="/about">
+                Discover Camel Cement
+                <ArrowRightIcon aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </Section>
 
       {/* Product range */}
-      <Section surface="white" id="products">
+      <Section surface="canvas" id="products">
         <div className="container-site space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
               eyebrow="Our Products"
-              heading="The Right Cement for Every Build"
-              body="From home construction and masonry to precast production, ready-mix concrete and major infrastructure, Camel Cement offers four dependable grades developed for different strength, setting and application requirements."
+              heading="The Right Cement for Your Build"
+              body="Every project is different. That is why our range of cement products is designed to meet a variety of construction needs."
             />
             <Button
               asChild
@@ -148,13 +186,32 @@ export default async function HomePage() {
               </Link>
             </Button>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-5 md:grid-cols-3">
+            {rangeBuckets.map((bucket) => (
+              <div
+                key={bucket.title}
+                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
+              >
+                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                  <bucket.icon className="size-5.5" aria-hidden="true" />
+                </div>
+                <h3 className="text-lg font-bold text-concrete-950">
+                  {bucket.title}
+                </h3>
+                <p className="text-[15px] leading-relaxed text-concrete-800">
+                  {bucket.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product, i) => (
               <ProductCard
                 key={product.slug}
                 product={product}
                 priority={i < 2}
-                priceTzs={priceTzs}
+                priceTzs={prices[product.slug]}
               />
             ))}
           </div>
@@ -270,11 +327,11 @@ export default async function HomePage() {
       <Section surface="white">
         <div className="container-site space-y-10">
           <SectionHeading
-            eyebrow="Built on Reliability"
-            heading="A Stronger Choice for Construction"
+            eyebrow="Quality You Can Build On"
+            heading="Why Customers Choose Camel Cement"
             align="center"
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {whyItems.map((item) => (
               <div
                 key={item.title}
@@ -343,7 +400,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="Quality You Can Build On"
             heading="Standards, Testing and Trusted Performance"
-            body="Quality is central to the way Camel Cement manufactures, tests, packages and delivers its products. Our products comply with EN 197 standards, supported by approved certification and recognition."
+            body="Quality is central to the way Camel Cement manufactures, tests, packages and delivers its products. Our products comply with EN 197-1, supported by approved certification and recognition."
             align="center"
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -497,9 +554,9 @@ export default async function HomePage() {
         <div className="container-site space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
-              eyebrow="Knowledge and Updates"
-              heading="News, Guidance and Construction Insights"
-              body="Read practical guidance about cement, concrete and construction, together with official Camel Cement announcements, activities and company updates."
+              eyebrow="Latest News & Updates"
+              heading="Stay Connected with Camel Cement"
+              body="Discover the latest news, company updates, events, achievements, and stories from Camel Cement."
             />
             <Button
               asChild
@@ -564,13 +621,16 @@ export default async function HomePage() {
         </div>
       </Section>
 
+      {/* Part of Amsons Group */}
+      <AmsonsBand />
+
       {/* Final CTA */}
       <Section surface="deep">
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark
-            heading="Ready to Build Stronger?"
-            body="Tell us what you are building, the product you need and where your project is located. Our sales team will help you move forward."
+            heading="Build With Confidence. Build With Camel Cement."
+            body="Whether you are building a home, managing a construction project, or looking for a trusted cement supplier, we are here to help. Strong foundations. Stronger futures."
             align="center"
           />
           <div className="flex flex-wrap justify-center gap-3">

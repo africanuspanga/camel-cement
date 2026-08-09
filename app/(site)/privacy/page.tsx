@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section, Eyebrow } from "@/components/site/section";
-import { site } from "@/lib/site";
-import { ScaleIcon } from "lucide-react";
+import { LEGAL_LAST_UPDATED, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Camel Cement",
@@ -92,7 +91,7 @@ const sections: { id?: string; heading: string; paragraphs: string[] }[] = [
   {
     heading: "Contact for Privacy Requests",
     paragraphs: [
-      `For privacy questions or requests, contact Camel Cement at ${site.generalEmail} or call ${site.phone}. You can also write to ${site.postal}.`,
+      `For privacy questions or requests, contact Camel Cement at ${site.salesEmail} or call ${site.phone}. You can also write to ${site.postal}.`,
     ],
   },
   {
@@ -112,21 +111,14 @@ export default function PrivacyPage() {
           <h1 className="text-h1 text-balance text-concrete-950">
             Privacy Policy
           </h1>
+          <p className="text-sm font-semibold text-concrete-600">
+            Last updated: {LEGAL_LAST_UPDATED}
+          </p>
         </div>
       </Section>
 
       <Section surface="white">
         <div className="container-reading space-y-10">
-          <div className="flex items-start gap-3 rounded-xl border border-camel-yellow-200 bg-camel-yellow-50 p-5">
-            <ScaleIcon
-              className="mt-0.5 size-5 shrink-0 text-camel-yellow-700"
-              aria-hidden="true"
-            />
-            <p className="text-sm font-semibold text-concrete-950">
-              This page is prepared for legal review before production launch.
-            </p>
-          </div>
-
           <div className="space-y-5">
             <p className="text-xl font-bold text-concrete-950">
               Your privacy matters to us.

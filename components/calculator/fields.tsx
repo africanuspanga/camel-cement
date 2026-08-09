@@ -11,10 +11,19 @@ export function NumberField({
   field,
   value,
   onChange,
+  unit,
+  min,
+  max,
+  step,
 }: {
   field: CalculatorField;
   value: string;
   onChange: (value: string) => void;
+  /** Display unit, which differs from field.unit in imperial mode. */
+  unit?: string;
+  min?: number;
+  max?: number;
+  step?: number | "any";
 }) {
   const inputId = `calc-${field.key}`;
   const helpId = field.help ? `${inputId}-help` : undefined;
@@ -32,9 +41,9 @@ export function NumberField({
           id={inputId}
           type="number"
           inputMode="decimal"
-          min={field.min}
-          max={field.max}
-          step={field.step}
+          min={min ?? field.min}
+          max={max ?? field.max}
+          step={step ?? field.step}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder="0"
@@ -45,7 +54,7 @@ export function NumberField({
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 flex items-center rounded-r-xl border-l border-concrete-200 bg-concrete-50 px-3 text-sm font-[650] text-concrete-600"
         >
-          {field.unit}
+          {unit ?? field.unit}
         </span>
       </div>
       {field.help ? (

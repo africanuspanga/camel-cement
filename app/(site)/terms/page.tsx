@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section, Eyebrow } from "@/components/site/section";
-import { site } from "@/lib/site";
-import { ScaleIcon } from "lucide-react";
+import { LEGAL_LAST_UPDATED, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Use | Camel Cement",
@@ -104,7 +103,7 @@ const sections: { heading: string; paragraphs: string[] }[] = [
   {
     heading: "Contact Information",
     paragraphs: [
-      `Questions about these terms can be sent to ${site.generalEmail} or raised by calling ${site.phone}. You can also write to ${site.postal}.`,
+      `Questions about these terms can be sent to ${site.salesEmail} or raised by calling ${site.phone}. You can also write to ${site.postal}.`,
     ],
   },
 ];
@@ -118,21 +117,14 @@ export default function TermsPage() {
           <h1 className="text-h1 text-balance text-concrete-950">
             Terms of Use
           </h1>
+          <p className="text-sm font-semibold text-concrete-600">
+            Last updated: {LEGAL_LAST_UPDATED}
+          </p>
         </div>
       </Section>
 
       <Section surface="white">
         <div className="container-reading space-y-10">
-          <div className="flex items-start gap-3 rounded-xl border border-camel-yellow-200 bg-camel-yellow-50 p-5">
-            <ScaleIcon
-              className="mt-0.5 size-5 shrink-0 text-camel-yellow-700"
-              aria-hidden="true"
-            />
-            <p className="text-sm font-semibold text-concrete-950">
-              This page is prepared for legal review before production launch.
-            </p>
-          </div>
-
           <p className="text-xl font-bold text-concrete-950">
             These terms govern the use of the Camel Cement website and digital
             services.

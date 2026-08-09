@@ -30,7 +30,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "Do Camel Cement products comply with recognised standards?",
-    answer: "Yes. Camel Cement's four grades comply with EN 197 standards.",
+    answer: "Yes. Every Camel Cement grade complies with EN 197-1.",
     category: "Products",
   },
   {
@@ -48,7 +48,7 @@ export const faqs: Faq[] = [
   {
     question: "Can I find a dealer near me?",
     answer:
-      "Yes. Use the dealer locator to search by region, district or location. You can also call +255 788 026 188 for assistance.",
+      "Yes. Use the dealer locator to search by region, district or location. You can also call +255 788 826 188 for assistance.",
     category: "Ordering",
   },
   {

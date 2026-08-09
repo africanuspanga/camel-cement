@@ -54,7 +54,7 @@ const phoneField = z
   .max(24, "Phone number is too long")
   .regex(/^\+?[0-9()\s-]+$/, "Use digits only, with an optional leading +")
   .refine((value) => value.replace(/\D/g, "").length >= 9, {
-    message: "Enter at least 9 digits, for example +255 788 026 188",
+    message: "Enter at least 9 digits, for example +255 788 826 188",
   });
 
 const optionalEmailField = z

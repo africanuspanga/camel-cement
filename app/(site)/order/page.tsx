@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Section, Eyebrow } from "@/components/site/section";
 import { OrderForm } from "@/components/forms/order-form";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
   title: "Order Camel Cement | Prepare Your Cement Order",
@@ -8,7 +9,43 @@ export const metadata: Metadata = {
     "Select Camel Cement products and quantities, provide the delivery or collection details and submit the order for price and availability confirmation.",
 };
 
-export default function OrderPage() {
+/** Signed-in customers get their saved defaults prefilled server-side. */
+async function getSavedDetails() {
+  const supabase = await createClient();
+  if (!supabase) return null;
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const { data } = await supabase
+    .from("customer_profiles")
+    .select(
+      "full_name, company, phone, email, default_fulfilment, default_region, default_district, default_site_address"
+    )
+    .eq("id", user.id)
+    .maybeSingle();
+  if (!data) return null;
+
+  return {
+    fullName: data.full_name ?? "",
+    company: data.company ?? "",
+    phone: data.phone ?? "",
+    email: data.email ?? user.email ?? "",
+    fulfilment:
+      data.default_fulfilment === "collection"
+        ? ("collection" as const)
+        : ("delivery" as const),
+    region: data.default_region ?? "",
+    district: data.default_district ?? "",
+    siteAddress: data.default_site_address ?? "",
+  };
+}
+
+export default async function OrderPage() {
+  const savedDetails = await getSavedDetails();
+
   return (
     <>
       <Section surface="deep" className="py-14 md:py-20">
@@ -27,7 +64,7 @@ export default function OrderPage() {
 
       <Section surface="canvas">
         <div className="container-site">
-          <OrderForm />
+          <OrderForm savedDetails={savedDetails} />
         </div>
       </Section>
     </>

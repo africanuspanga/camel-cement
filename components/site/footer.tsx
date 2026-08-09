@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { site } from "@/lib/site";
 import { MapPinIcon, MailIcon, PhoneIcon } from "lucide-react";
-import { InstagramIcon } from "@/components/site/instagram-icon";
+import { SocialLinks } from "@/components/site/social-icons";
 
 const footerColumns = [
   {
@@ -19,6 +19,7 @@ const footerColumns = [
   {
     title: "Customer Support",
     links: [
+      { label: "My Account", href: "/account" },
       { label: "Cement Calculator", href: "/calculator" },
       { label: "Find a Dealer", href: "/dealers" },
       { label: "Request a Quote", href: "/request-quote" },
@@ -59,15 +60,7 @@ export function SiteFooter() {
           <p className="text-label text-camel-yellow-500">
             {site.brandRelationship}
           </p>
-          <a
-            href={site.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm font-semibold text-white/85 transition-colors hover:border-camel-yellow-500 hover:text-camel-yellow-500"
-          >
-            <InstagramIcon className="size-4" aria-hidden="true" />
-            {site.instagramHandle}
-          </a>
+          <SocialLinks variant="icon" className="pt-1" />
         </div>
 
         {footerColumns.map((column) => (

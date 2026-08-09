@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import { ProductBagImage } from "@/components/site/product-bag-image";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AddToCartButton } from "@/components/cart/add-to-cart";
@@ -25,9 +25,8 @@ export function ProductCard({
         style={{ backgroundColor: product.color }}
       />
       <div className="flex items-center justify-center bg-concrete-50 p-6">
-        <Image
-          src={product.image}
-          alt={`Camel Cement ${product.grade} 50 kg bag`}
+        <ProductBagImage
+          product={product}
           width={280}
           height={280}
           priority={priority}

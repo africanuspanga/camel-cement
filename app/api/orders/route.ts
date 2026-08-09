@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { orderSchema } from "@/lib/validation/forms";
 import { rateLimit, clientIp, localReference } from "@/lib/validation/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
 import { getProduct } from "@/lib/products";
 
 export const runtime = "nodejs";
@@ -73,9 +74,25 @@ export async function POST(request: Request) {
       });
     }
 
+    // Attribute the order to the signed-in customer, when there is one, so it
+    // shows up in their order history and can be reordered later.
+    let customerId: string | null = null;
+    try {
+      const sessionClient = await createClient();
+      if (sessionClient) {
+        const {
+          data: { user },
+        } = await sessionClient.auth.getUser();
+        customerId = user?.id ?? null;
+      }
+    } catch {
+      // Anonymous checkout stays supported; attribution is best-effort.
+    }
+
     const { data: order, error: orderError } = await supabase
       .from("orders")
       .insert({
+        customer_id: customerId,
         full_name: data.fullName,
         company: orNull(data.company),
         phone: data.phone,
@@ -114,6 +131,28 @@ export async function POST(request: Request) {
 
     if (itemsError) {
       throw new Error("Failed to save order items");
+    }
+
+    // Keep the customer's saved defaults in step with their latest order so
+    // the next one is prefilled without them doing anything.
+    if (customerId) {
+      const { error: profileError } = await supabase
+        .from("customer_profiles")
+        .upsert({
+          id: customerId,
+          full_name: data.fullName,
+          company: orNull(data.company),
+          phone: data.phone,
+          email: orNull(data.email),
+          default_fulfilment: data.fulfilment,
+          default_region: data.region,
+          default_district: orNull(data.district),
+          default_site_address: orNull(data.siteAddress),
+        });
+      if (profileError) {
+        // Non-fatal: the order is already saved.
+        console.error("[api/orders] profile sync failed", profileError.message);
+      }
     }
 
     return NextResponse.json({
