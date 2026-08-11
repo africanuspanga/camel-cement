@@ -117,7 +117,7 @@ function CartLine({
         <p className="mt-1.5 font-bold text-concrete-950">
           <Link
             href={`/products/${product.slug}`}
-            className="hover:text-camel-green-700"
+            className="hover:text-camel-black"
           >
             {product.friendlyName}
           </Link>
@@ -184,7 +184,7 @@ function CartLine({
 function EmptyCart({ fromPrice }: { fromPrice: number }) {
   return (
     <div className="mx-auto max-w-xl rounded-[24px] border border-concrete-200 bg-concrete-50 px-6 py-14 text-center md:py-16">
-      <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
+      <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
         <ShoppingCartIcon className="size-7" aria-hidden="true" />
       </div>
       <h2 className="mt-5 text-h3 text-concrete-950">Your cart is empty</h2>
@@ -195,7 +195,7 @@ function EmptyCart({ fromPrice }: { fromPrice: number }) {
       <Button
         asChild
         size="lg"
-        className="mt-7 h-12 rounded-full bg-camel-green-700 px-7 font-bold text-white hover:bg-camel-green-800"
+        className="mt-7 h-12 rounded-full bg-camel-black px-7 font-bold text-white hover:bg-concrete-800"
       >
         <Link href="/products">
           Browse Products
@@ -342,7 +342,7 @@ export function CartView({ prices }: { prices: Record<string, number> }) {
               <p className="mt-4 text-center text-sm">
                 <Link
                   href="/request-quote"
-                  className="font-bold text-camel-green-700 underline underline-offset-4 hover:text-camel-green-800"
+                  className="font-bold text-camel-black underline underline-offset-4 hover:text-camel-black"
                 >
                   Request a Quote instead
                 </Link>
@@ -372,13 +372,13 @@ export function CartView({ prices }: { prices: Record<string, number> }) {
             <Button
               asChild
               variant="outline"
-              className="h-12 flex-1 rounded-full border-camel-green-700 font-bold text-camel-green-700 hover:bg-camel-green-50 hover:text-camel-green-800"
+              className="h-12 flex-1 rounded-full border-camel-black font-bold text-camel-black hover:bg-camel-yellow-50 hover:text-camel-black"
             >
               <Link href="/products">Keep Shopping</Link>
             </Button>
             <Button
               asChild
-              className="h-12 flex-1 rounded-full bg-camel-green-700 font-bold text-white hover:bg-camel-green-800"
+              className="h-12 flex-1 rounded-full bg-camel-black font-bold text-white hover:bg-concrete-800"
             >
               <Link href="/order">
                 Submit as Order Request

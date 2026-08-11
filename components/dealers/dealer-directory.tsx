@@ -173,7 +173,7 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
           role="status"
           className="flex flex-col items-center gap-4 rounded-[24px] border border-dashed border-concrete-300 bg-white px-8 py-16 text-center"
         >
-          <div className="flex size-14 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
+          <div className="flex size-14 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
             <MapPinIcon className="size-6" aria-hidden="true" />
           </div>
           <p className="max-w-xl text-balance font-bold text-concrete-950">
@@ -182,7 +182,7 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
           </p>
           <Button
             asChild
-            className="h-11 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+            className="h-11 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
           >
             <a href="tel:+255788826188">
               <PhoneIcon aria-hidden="true" />
@@ -202,7 +202,7 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
                   {dealer.name}
                 </h3>
                 {dealer.authorised ? (
-                  <Badge className="h-6 gap-1 border-camel-green-200 bg-camel-green-50 px-2.5 font-bold text-camel-green-800">
+                  <Badge className="h-6 gap-1 border-camel-yellow-200 bg-camel-yellow-50 px-2.5 font-bold text-camel-black">
                     <BadgeCheckIcon aria-hidden="true" />
                     Authorised
                   </Badge>
@@ -213,7 +213,7 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
                 {dealer.address ? (
                   <p className="flex items-start gap-2">
                     <MapPinIcon
-                      className="mt-0.5 size-4 shrink-0 text-camel-green-700"
+                      className="mt-0.5 size-4 shrink-0 text-camel-black"
                       aria-hidden="true"
                     />
                     {dealer.address}
@@ -225,7 +225,7 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
                 {dealer.opening_hours ? (
                   <p className="flex items-center gap-2 text-concrete-600">
                     <ClockIcon
-                      className="size-4 shrink-0 text-camel-green-700"
+                      className="size-4 shrink-0 text-camel-black"
                       aria-hidden="true"
                     />
                     {dealer.opening_hours}
@@ -270,7 +270,7 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
                   <Button
                     asChild
                     size="sm"
-                    className="h-9 rounded-full bg-camel-green-700 px-4 font-bold text-white hover:bg-camel-green-800"
+                    className="h-9 rounded-full bg-camel-black px-4 font-bold text-white hover:bg-concrete-800"
                   >
                     <a href={`tel:${dealer.phone.replace(/\s/g, "")}`}>
                       <PhoneIcon aria-hidden="true" />
@@ -283,7 +283,7 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
                     asChild
                     size="sm"
                     variant="outline"
-                    className="h-9 rounded-full border-camel-green-700 px-4 font-bold text-camel-green-700 hover:bg-camel-green-50"
+                    className="h-9 rounded-full border-camel-black px-4 font-bold text-camel-black hover:bg-camel-yellow-50"
                   >
                     <a
                       href={whatsappUrl(dealer.whatsapp)}
@@ -314,7 +314,7 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
                   asChild
                   size="sm"
                   variant="ghost"
-                  className="h-9 rounded-full px-4 font-bold text-camel-green-700 hover:bg-camel-green-50"
+                  className="h-9 rounded-full px-4 font-bold text-camel-black hover:bg-camel-yellow-50"
                 >
                   <Link href="/contact?type=dealer">Request availability</Link>
                 </Button>

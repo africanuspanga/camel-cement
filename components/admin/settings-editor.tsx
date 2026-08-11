@@ -56,7 +56,7 @@ function SettingRow({ setting }: { setting: SettingDefinition }) {
         <Button
           onClick={save}
           disabled={!dirty || pending}
-          className="h-10 rounded-full bg-camel-green-700 px-4 hover:bg-camel-green-800"
+          className="h-10 rounded-full bg-camel-black px-4 hover:bg-concrete-800"
         >
           {pending ? "Saving…" : "Save"}
         </Button>

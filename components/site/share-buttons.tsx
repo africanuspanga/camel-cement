@@ -9,7 +9,7 @@ interface ShareButtonsProps {
 }
 
 const buttonClass =
-  "flex size-11 items-center justify-center rounded-full border border-concrete-300 bg-white text-concrete-700 transition-colors hover:border-camel-green-600 hover:text-camel-green-700 focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-camel-green-700/25";
+  "flex size-11 items-center justify-center rounded-full border border-concrete-300 bg-white text-concrete-700 transition-colors hover:border-camel-black hover:text-camel-black focus-visible:outline-none focus-visible:ring-[4px] focus-visible:ring-camel-black/25";
 
 /** Minimal 24px line-style brand glyphs (lucide ships no brand icons). */
 function WhatsAppGlyph() {

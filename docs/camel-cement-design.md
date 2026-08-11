@@ -94,56 +94,80 @@ Use large construction photography, clear typography, controlled green surfaces 
 
 ## 4. Color System
 
-The two supplied greens are extremely close. They should have separate roles instead of being placed next to each other as contrasting colors.
+**Revised August 2026.** Green was retired as Camel Cement site chrome. It is the
+Amsons Group mark's colour, and using it here made the subsidiary read as the
+holding company. The Camel Cement logo contains no green at all — a yellow camel,
+a near-black wordmark and a grey tagline — so the palette below is simply the
+logo's own colours.
+
+**Black leads, yellow accents, grey carries the structure.** Roughly 60% of the
+pixels are the grey ramp (surfaces, borders, secondary copy), 30% black
+(structure, type, buttons) and 10% yellow (things that must be noticed).
+
+Green survives in exactly two places, neither of them chrome: PowerCrete's
+product colour (it is the bag) and the semantic success state, which users read
+as meaning rather than branding.
 
 ### 4.1 Core brand colors
 
 | Token | Hex | Role |
 |---|---:|---|
-| `camel-green-primary` | `#00872C` | Primary brand green, buttons, links, active states, section headings |
-| `camel-green-secondary` | `#008519` | Secondary brand green, hover states, data visualization and supporting accents |
-| `camel-yellow` | `#FFAC00` | Camel icon color, emphasis, active indicators and high-attention accents |
-| `camel-black` | `#171717` | Logo-compatible black, high-emphasis headings and icons |
+| `camel-black` | `#231F20` | Primary surface and action colour. Header, footer, buttons, sidebar, body type |
+| `camel-black-deep` | `#171415` | One step below black, for strips that must read as deeper than the surface above (footer bottom bar) |
+| `camel-yellow` | `#FCAF17` | The accent. Active states, the one CTA per screen that must pop, the camel |
+| `concrete-500` | `#949599` | Brand grey. Secondary text on dark surfaces, dividers, icons |
 | `camel-white` | `#FFFFFF` | Primary card, modal and content surface |
 
-### 4.2 Derived green scale
+**The binding constraint:** `#FCAF17` is only **1.9:1** on white. It can never
+carry text on a light surface and can never be a button with white text. Pair it
+with `camel-black` (**8.7:1**). Where warm *text* is needed on a light surface,
+use `camel-yellow-800` (**4.9:1**).
+
+### 4.2 Neutral ramp
+
+Derived from the brand grey at 500 and closing on the brand black at 950, so both
+brand colours are steps in a single family.
 
 | Token | Hex | Role |
 |---|---:|---|
-| `green-950` | `#003A14` | Maximum-depth surfaces, footer bottom strip |
-| `green-900` | `#004D1A` | Footer, dashboard sidebar, dark hero band |
-| `green-800` | `#005E20` | Hover on deep surfaces, dark cards |
-| `green-700` | `#00872C` | Official primary green |
-| `green-600` | `#008519` | Official secondary green |
-| `green-200` | `#A9DFC0` | Borders, chart fills and soft badges |
-| `green-100` | `#D7F0E0` | Success backgrounds and light feature surfaces |
-| `green-50` | `#ECF8F0` | Pale brand wash |
+| `concrete-50` | `#F7F7F8` | Page canvas |
+| `concrete-100` | `#EFF0F1` | Muted surfaces, secondary buttons |
+| `concrete-200` | `#DFE0E3` | Borders |
+| `concrete-300` | `#C6C8CC` | Input outlines, dividers |
+| `concrete-400` | `#A8AAB0` | Disabled text, decorative icons |
+| `concrete-500` | `#949599` | Brand grey. 5.4:1 on black — secondary text on dark surfaces |
+| `concrete-600` | `#6F7178` | Lightest step that passes AA as body text on white (4.9:1) |
+| `concrete-700` | `#5A5C62` | Emphasis on light |
+| `concrete-800` | `#45474B` | Dark surfaces short of black; hover lift on black buttons |
+| `concrete-900` | `#2F3134` | Layered dark panels and bands |
+| `concrete-950` | `#231F20` | Brand black |
+
+`concrete-500` is not a text colour on white (3.0:1). It is the threshold for
+non-text UI, so it belongs on borders, dividers and icons.
 
 ### 4.3 Yellow scale
 
 | Token | Hex | Role |
 |---|---:|---|
-| `yellow-700` | `#B97800` | Dark yellow for outlines and small text on light surfaces |
-| `yellow-600` | `#D99000` | Hover state for yellow controls |
-| `yellow-500` | `#FFAC00` | Main camel yellow |
-| `yellow-200` | `#FFD978` | Soft chart and badge accent |
-| `yellow-100` | `#FFE9AD` | Notification and informational surface |
-| `yellow-50` | `#FFF8E5` | Light yellow wash |
+| `yellow-800` | `#9A6600` | The only yellow readable as body text on white (4.9:1) |
+| `yellow-700` | `#B87A04` | Outlines and large text on light surfaces (3.6:1 — not body copy) |
+| `yellow-600` | `#E09708` | Hover state for yellow controls |
+| `yellow-500` | `#FCAF17` | Main camel yellow, straight off the logo |
+| `yellow-400` | `#FCBB2E` | Accent on dark surfaces |
+| `yellow-300` | `#FDC94F` | Soft chart accent |
+| `yellow-200` | `#FFDC8F` | Badge borders |
+| `yellow-100` | `#FFECC2` | Notification and informational surface |
+| `yellow-50` | `#FFF8E8` | The accent surface — icon tiles, callouts, button hovers |
 
-Yellow buttons must use black or deep green text. White text on yellow does not meet contrast requirements.
+Yellow buttons must use `camel-black` text. White text on yellow is 1.9:1 and
+fails every threshold.
 
 ### 4.4 Concrete neutral scale
 
-| Token | Hex | Role |
-|---|---:|---|
-| `concrete-950` | `#20231F` | High-emphasis dark text |
-| `concrete-800` | `#3F443F` | Body text |
-| `concrete-600` | `#6B716C` | Secondary text |
-| `concrete-400` | `#AEB4AF` | Disabled labels and borders |
-| `concrete-300` | `#D1D5D2` | Input borders and separators |
-| `concrete-200` | `#E4E6E3` | Soft borders |
-| `concrete-100` | `#F1F2EF` | Utility backgrounds |
-| `concrete-50` | `#F8F7F2` | Main page canvas |
+Superseded by the neutral ramp in section 4.2 — the same scale now carries both
+the surfaces and the brand grey, so there is one family rather than two. The
+previous ramp was tinted warm-olive to sit beside the green; it is now the cool
+neutral derived from `#949599`.
 
 ### 4.5 Product identification colors
 
@@ -1469,35 +1493,38 @@ Every dynamic component must have:
 ```css
 :root {
   /* Brand */
-  --camel-green-primary: #00872c;
-  --camel-green-secondary: #008519;
-  --camel-green-deep: #004d1a;
-  --camel-green-dark: #003a14;
-  --camel-yellow: #ffac00;
-  --camel-yellow-dark: #d99000;
-  --camel-black: #171717;
+  --camel-black: #231f20;
+  --camel-yellow: #fcaf17;
+  --camel-yellow-dark: #e09708;
+  --camel-yellow-text: #9a6600; /* the only yellow legible on white */
+  --camel-grey: #949599;
   --camel-white: #ffffff;
 
-  /* Product identity */
-  --product-325n: #008519;
-  --product-325r: #c82d32;
-  --product-425n: #20242a;
-  --product-425r: #6e2638;
+  /* Product identity — taken from the bag artwork, keyed by slug.
+     Deliberately NOT part of the brand palette: PowerCrete stays green
+     because the bag is green. Source of truth is app/globals.css. */
+  --product-powercrete: #0b7a3b;
+  --product-powercem: #dc2b26;
+  --product-supaimara: #1c1a18;
+  --product-durastone: #2f4faf;
+  --product-ngamia: #21286b;
+  --product-imaraplus: #a31739;
+  --product-duramax: #6b2a6b;
 
   /* Surfaces */
-  --surface-page: #f8f7f2;
-  --surface-subtle: #f1f2ef;
+  --surface-page: #f7f7f8;
+  --surface-subtle: #eff0f1;
   --surface-card: #ffffff;
-  --surface-dark: #004d1a;
+  --surface-dark: #231f20;
 
   /* Text */
-  --text-primary: #20231f;
-  --text-secondary: #5f665f;
-  --text-muted: #7a817b;
+  --text-primary: #231f20;
+  --text-secondary: #6f7178;
+  --text-muted: #949599;
   --text-inverse: #ffffff;
 
   /* Borders */
-  --border-soft: #e4e6e3;
+  --border-soft: #dfe0e3;
   --border-default: #d1d5d2;
   --border-strong: #aeb4af;
 

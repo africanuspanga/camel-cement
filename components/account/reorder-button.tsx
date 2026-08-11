@@ -37,7 +37,7 @@ export function ReorderButton({
       type="button"
       onClick={reorder}
       disabled={pending || items.length === 0}
-      className="h-11 rounded-full bg-camel-green-700 px-5 font-bold text-white hover:bg-camel-green-800"
+      className="h-11 rounded-full bg-camel-black px-5 font-bold text-white hover:bg-concrete-800"
     >
       <RotateCcwIcon aria-hidden="true" />
       {pending ? "Loading..." : "Reorder"}

@@ -49,7 +49,7 @@ export function SignInCard() {
   if (status === "sent") {
     return (
       <div className="rounded-[24px] border border-concrete-200 bg-white p-8 text-center shadow-card">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
+        <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
           <CheckCircle2Icon className="size-7" aria-hidden="true" />
         </div>
         <h2 className="mt-5 text-h3 text-concrete-950">Check your email</h2>
@@ -62,7 +62,7 @@ export function SignInCard() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 text-sm font-bold text-camel-green-700 underline underline-offset-4 hover:text-camel-green-800"
+          className="mt-6 text-sm font-bold text-camel-black underline underline-offset-4 hover:text-camel-black"
         >
           Use a different email
         </button>
@@ -75,7 +75,7 @@ export function SignInCard() {
       onSubmit={submit}
       className="rounded-[24px] border border-concrete-200 bg-white p-8 shadow-card"
     >
-      <div className="flex size-12 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
+      <div className="flex size-12 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
         <MailIcon className="size-6" aria-hidden="true" />
       </div>
       <h2 className="mt-5 text-h3 text-concrete-950">Sign in to your account</h2>
@@ -107,7 +107,7 @@ export function SignInCard() {
       <Button
         type="submit"
         disabled={status === "sending" || email.trim().length < 5}
-        className="mt-5 h-12 w-full rounded-full bg-camel-green-700 font-bold text-white hover:bg-camel-green-800"
+        className="mt-5 h-12 w-full rounded-full bg-camel-black font-bold text-white hover:bg-concrete-800"
       >
         {status === "sending" ? "Sending link..." : "Email me a sign-in link"}
       </Button>

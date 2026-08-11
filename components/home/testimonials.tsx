@@ -51,7 +51,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
     .join(" · ");
 
   return (
-    <figure className="relative flex flex-col rounded-[18px] border border-concrete-200 bg-white p-7 shadow-card transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-raised">
+    <figure className="relative flex flex-col rounded-[18px] border border-concrete-200 bg-white p-7 shadow-card transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-raised">
       {/* Subtle yellow detail + oversized quotation mark */}
       <span
         aria-hidden="true"

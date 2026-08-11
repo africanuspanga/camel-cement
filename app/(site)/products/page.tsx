@@ -52,7 +52,7 @@ export default async function ProductsPage() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Button
                 asChild
-                className="h-12 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+                className="h-12 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
               >
                 <Link href="/products/finder">
                   <CompassIcon aria-hidden="true" />
@@ -62,7 +62,7 @@ export default async function ProductsPage() {
               <Button
                 asChild
                 variant="outline"
-                className="h-12 rounded-full border-camel-green-700 px-6 font-bold text-camel-green-700 hover:bg-camel-green-50 hover:text-camel-green-800"
+                className="h-12 rounded-full border-camel-black px-6 font-bold text-camel-black hover:bg-camel-yellow-50 hover:text-camel-black"
               >
                 <Link href="#compare">
                   Compare the Range
@@ -210,7 +210,7 @@ export default async function ProductsPage() {
                           asChild
                           size="sm"
                           variant="outline"
-                          className="rounded-full border-camel-green-700 font-bold text-camel-green-700 hover:bg-camel-green-50 hover:text-camel-green-800"
+                          className="rounded-full border-camel-black font-bold text-camel-black hover:bg-camel-yellow-50 hover:text-camel-black"
                         >
                           <Link href={`/products/${product.slug}`}>
                             View Details
@@ -231,7 +231,7 @@ export default async function ProductsPage() {
                         <Button
                           asChild
                           size="sm"
-                          className="rounded-full bg-camel-green-700 font-bold text-white hover:bg-camel-green-800"
+                          className="rounded-full bg-camel-black font-bold text-white hover:bg-concrete-800"
                         >
                           <Link href={`/request-quote?product=${product.slug}`}>
                             Request Quote
@@ -247,7 +247,7 @@ export default async function ProductsPage() {
 
           <p className="flex max-w-3xl items-start gap-2.5 text-sm leading-relaxed text-concrete-600">
             <InfoIcon
-              className="mt-0.5 size-4 shrink-0 text-camel-green-700"
+              className="mt-0.5 size-4 shrink-0 text-camel-black"
               aria-hidden="true"
             />
             Final product selection for structural work should follow the

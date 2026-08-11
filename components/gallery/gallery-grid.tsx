@@ -32,7 +32,7 @@ function CardMedia({ item }: { item: GalleryItem }) {
       );
     }
     return (
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-camel-green-900 px-6 text-center transition-colors duration-500 group-hover:bg-camel-green-800">
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-concrete-900 px-6 text-center transition-colors duration-500 group-hover:bg-concrete-800">
         <span className="inline-flex size-12 items-center justify-center rounded-full bg-white/12 text-camel-yellow-500">
           <PlayIcon className="size-5 fill-current" aria-hidden />
         </span>
@@ -90,7 +90,7 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
                 <span className="block truncate text-sm font-semibold text-concrete-950">
                   {item.title}
                 </span>
-                <span className="mt-0.5 block text-xs font-medium tracking-wide text-camel-green-700 uppercase">
+                <span className="mt-0.5 block text-xs font-medium tracking-wide text-camel-black uppercase">
                   {item.category}
                 </span>
               </span>

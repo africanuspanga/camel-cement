@@ -5,9 +5,9 @@ type Surface = "canvas" | "white" | "deep" | "subtle" | "wash";
 const surfaceClasses: Record<Surface, string> = {
   canvas: "bg-concrete-50",
   white: "bg-white",
-  deep: "bg-camel-green-900 text-white",
+  deep: "bg-concrete-900 text-white",
   subtle: "bg-concrete-100",
-  wash: "bg-camel-green-50",
+  wash: "bg-camel-yellow-50",
 };
 
 export function Section({
@@ -48,7 +48,7 @@ export function Eyebrow({
     <p
       className={cn(
         "text-eyebrow",
-        onDark ? "text-camel-yellow-500" : "text-camel-green-700",
+        onDark ? "text-camel-yellow-500" : "text-camel-black",
         className
       )}
     >

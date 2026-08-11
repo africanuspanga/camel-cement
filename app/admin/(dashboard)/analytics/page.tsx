@@ -99,7 +99,7 @@ export default async function AnalyticsPage() {
                 {data.topProduct ?? "—"}
               </p>
             </div>
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
               <Package className="size-5" aria-hidden />
             </div>
           </div>
@@ -132,7 +132,7 @@ export default async function AnalyticsPage() {
           </CardHeader>
           <CardContent>
             <div className="flex h-64 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-concrete-300 bg-concrete-50 text-center">
-              <div className="flex size-10 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+              <div className="flex size-10 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                 <Globe className="size-5" aria-hidden />
               </div>
               <p className="text-sm font-semibold">Traffic sources and page views</p>

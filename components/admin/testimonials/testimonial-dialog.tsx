@@ -261,7 +261,7 @@ function TestimonialForm({
           <Switch
             checked={form.published}
             onCheckedChange={(value) => set("published", value)}
-            className="data-[state=checked]:bg-camel-green-700"
+            className="data-[state=checked]:bg-camel-black"
           />
           Published on the website
         </label>
@@ -284,7 +284,7 @@ function TestimonialForm({
             !form.quote.trim() ||
             form.quote.length > QUOTE_MAX
           }
-          className="rounded-full bg-camel-green-700 hover:bg-camel-green-800"
+          className="rounded-full bg-camel-black hover:bg-concrete-800"
         >
           {pending ? "Saving…" : editing ? "Save changes" : "Add testimonial"}
         </Button>
@@ -301,7 +301,7 @@ export function AddTestimonialDialog() {
     <>
       <Button
         onClick={() => setOpen(true)}
-        className="h-10 rounded-full bg-camel-green-700 px-4 font-semibold hover:bg-camel-green-800"
+        className="h-10 rounded-full bg-camel-black px-4 font-semibold hover:bg-concrete-800"
       >
         <Plus className="size-4" aria-hidden />
         Add testimonial

@@ -25,8 +25,8 @@ export function ReferenceNumber({ reference }: { reference: string }) {
   };
 
   return (
-    <div className="inline-flex items-center gap-3 rounded-2xl border border-camel-green-200 bg-camel-green-50 px-5 py-3">
-      <span className="text-2xl font-bold tracking-wide text-camel-green-800 tabular-nums">
+    <div className="inline-flex items-center gap-3 rounded-2xl border border-camel-yellow-200 bg-camel-yellow-50 px-5 py-3">
+      <span className="text-2xl font-bold tracking-wide text-camel-black tabular-nums">
         {reference}
       </span>
       <Button
@@ -34,7 +34,7 @@ export function ReferenceNumber({ reference }: { reference: string }) {
         variant="ghost"
         onClick={copyReference}
         aria-label="Copy reference number"
-        className="size-11 rounded-full text-camel-green-800 hover:bg-camel-green-100 hover:text-camel-green-900"
+        className="size-11 rounded-full text-camel-black hover:bg-camel-yellow-100 hover:text-camel-black"
       >
         <CopyIcon className="size-5" />
       </Button>
@@ -59,7 +59,7 @@ export function SuccessScreen({
     <div className="mx-auto max-w-2xl rounded-2xl bg-white p-8 text-center shadow-card md:p-12">
       <CheckCircle2Icon
         aria-hidden="true"
-        className="mx-auto size-16 text-camel-green-700"
+        className="mx-auto size-16 text-camel-black"
       />
       <h2 className="mt-6 text-h2 text-concrete-950">{title}</h2>
       <div className="mt-6">

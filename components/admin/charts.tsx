@@ -24,17 +24,17 @@ import { formatNumber } from "@/lib/admin/format";
 
 /** Brand chart palette per design doc section 29. */
 export const CHART_PALETTE = [
-  "#00872C",
-  "#FFAC00",
-  "#005E20",
-  "#A9DFC0",
-  "#6B716C",
+  "#231f20",
+  "#fcaf17",
+  "#6f7178",
+  "#c6c8cc",
+  "#b87a04",
 ] as const;
 
 function ChartEmptyOverlay({ message }: { message?: string }) {
   return (
     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-xl bg-white/72 backdrop-blur-[2px]">
-      <div className="flex size-10 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+      <div className="flex size-10 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
         <BarChart3 className="size-5" aria-hidden />
       </div>
       <p className="text-sm font-semibold text-foreground">No data yet</p>
@@ -55,8 +55,8 @@ export interface ActivityPoint {
 }
 
 const activityConfig = {
-  enquiries: { label: "Enquiries", color: "#00872C" },
-  quotes: { label: "Quote requests", color: "#FFAC00" },
+  enquiries: { label: "Enquiries", color: "#231f20" },
+  quotes: { label: "Quote requests", color: "#fcaf17" },
 } satisfies ChartConfig;
 
 export function ActivityAreaChart({ data }: { data: ActivityPoint[] }) {
@@ -71,12 +71,12 @@ export function ActivityAreaChart({ data }: { data: ActivityPoint[] }) {
         <AreaChart data={data} margin={{ left: 0, right: 8, top: 8 }}>
           <defs>
             <linearGradient id="fillEnquiries" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#00872C" stopOpacity={0.25} />
-              <stop offset="95%" stopColor="#00872C" stopOpacity={0.02} />
+              <stop offset="5%" stopColor="#231f20" stopOpacity={0.25} />
+              <stop offset="95%" stopColor="#231f20" stopOpacity={0.02} />
             </linearGradient>
             <linearGradient id="fillQuotes" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#FFAC00" stopOpacity={0.3} />
-              <stop offset="95%" stopColor="#FFAC00" stopOpacity={0.02} />
+              <stop offset="5%" stopColor="#fcaf17" stopOpacity={0.3} />
+              <stop offset="95%" stopColor="#fcaf17" stopOpacity={0.02} />
             </linearGradient>
           </defs>
           <CartesianGrid vertical={false} strokeDasharray="3 3" />
@@ -92,14 +92,14 @@ export function ActivityAreaChart({ data }: { data: ActivityPoint[] }) {
           <Area
             dataKey="enquiries"
             type="monotone"
-            stroke="#00872C"
+            stroke="#231f20"
             strokeWidth={2}
             fill="url(#fillEnquiries)"
           />
           <Area
             dataKey="quotes"
             type="monotone"
-            stroke="#FFAC00"
+            stroke="#fcaf17"
             strokeWidth={2}
             fill="url(#fillQuotes)"
           />
@@ -117,7 +117,7 @@ export interface ProductCount {
 }
 
 const productConfig = {
-  requests: { label: "Requests", color: "#00872C" },
+  requests: { label: "Requests", color: "#231f20" },
 } satisfies ChartConfig;
 
 export function ProductBarChart({ data }: { data: ProductCount[] }) {
@@ -208,7 +208,7 @@ export function OrderStatusDonut({
             {slices.map((slice, index) => (
               <Cell
                 key={slice.name}
-                fill={isEmpty ? "#E4E6E3" : CHART_PALETTE[index % CHART_PALETTE.length]}
+                fill={isEmpty ? "#dfe0e3" : CHART_PALETTE[index % CHART_PALETTE.length]}
               />
             ))}
           </Pie>
@@ -266,7 +266,7 @@ export interface SimpleBarPoint {
 }
 
 const simpleBarConfig = {
-  value: { label: "Sessions", color: "#00872C" },
+  value: { label: "Sessions", color: "#231f20" },
 } satisfies ChartConfig;
 
 export function SimpleBarChart({

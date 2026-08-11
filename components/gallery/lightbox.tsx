@@ -176,7 +176,7 @@ export function Lightbox({
                   download
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex h-10 items-center gap-2 rounded-full bg-camel-green-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-camel-green-800"
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-camel-black px-5 text-sm font-semibold text-white transition-colors hover:bg-concrete-800"
                 >
                   <DownloadIcon className="size-4" aria-hidden />
                   Download

@@ -319,14 +319,14 @@ function OrderFormInner({ prefill }: { prefill: RememberedDetails | null }) {
           />
 
           {prefilled ? (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-camel-green-200 bg-camel-green-50 px-4 py-3">
-              <p className="text-sm font-semibold text-camel-green-800">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-camel-yellow-200 bg-camel-yellow-50 px-4 py-3">
+              <p className="text-sm font-semibold text-camel-black">
                 We filled in your details from your last order.
               </p>
               <button
                 type="button"
                 onClick={forgetDetails}
-                className="text-sm font-bold text-camel-green-800 underline underline-offset-4 hover:text-camel-green-900"
+                className="text-sm font-bold text-camel-black underline underline-offset-4 hover:text-camel-black"
               >
                 Not you? Clear them
               </button>
@@ -362,7 +362,7 @@ function OrderFormInner({ prefill }: { prefill: RememberedDetails | null }) {
                         className="h-24 w-auto shrink-0 object-contain"
                       />
                       <div>
-                        <Badge className="bg-camel-green-100 text-camel-green-800">
+                        <Badge className="bg-camel-yellow-100 text-camel-black">
                           {product.grade}
                         </Badge>
                         <p className="mt-2 font-bold text-concrete-950">
@@ -440,10 +440,10 @@ function OrderFormInner({ prefill }: { prefill: RememberedDetails | null }) {
                   <label
                     key={option.value}
                     className={cn(
-                      "flex min-h-11 cursor-pointer items-start gap-4 rounded-xl border p-4 transition-colors has-[:focus-visible]:ring-[4px] has-[:focus-visible]:ring-camel-green-700/25",
+                      "flex min-h-11 cursor-pointer items-start gap-4 rounded-xl border p-4 transition-colors has-[:focus-visible]:ring-[4px] has-[:focus-visible]:ring-camel-black/25",
                       selected
-                        ? "border-camel-green-700 bg-camel-green-50"
-                        : "border-concrete-300 bg-white hover:border-camel-green-600"
+                        ? "border-camel-black bg-camel-yellow-50"
+                        : "border-concrete-300 bg-white hover:border-camel-black"
                     )}
                   >
                     <input
@@ -459,7 +459,7 @@ function OrderFormInner({ prefill }: { prefill: RememberedDetails | null }) {
                       className={cn(
                         "mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full",
                         selected
-                          ? "bg-camel-green-700 text-white"
+                          ? "bg-camel-black text-white"
                           : "bg-concrete-100 text-concrete-700"
                       )}
                     >
@@ -751,7 +751,7 @@ function OrderFormInner({ prefill }: { prefill: RememberedDetails | null }) {
             <Button
               type="submit"
               disabled={submitting}
-              className="mt-5 h-12 w-full rounded-full bg-camel-green-700 font-bold text-white hover:bg-camel-green-800"
+              className="mt-5 h-12 w-full rounded-full bg-camel-black font-bold text-white hover:bg-concrete-800"
             >
               {submitting ? "Submitting..." : "Submit order request"}
             </Button>

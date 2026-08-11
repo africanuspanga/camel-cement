@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export type KpiTrend = "up" | "down" | "flat";
 
 const trendStyles: Record<KpiTrend, string> = {
-  up: "bg-camel-green-50 text-camel-green-800",
+  up: "bg-camel-yellow-50 text-camel-black",
   down: "bg-camel-yellow-50 text-camel-yellow-700",
   flat: "bg-concrete-100 text-concrete-600",
 };
@@ -67,7 +67,7 @@ export function KpiCard({
         </div>
         <div
           className={cn(
-            "flex shrink-0 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700",
+            "flex shrink-0 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black",
             compact ? "size-9" : "size-10"
           )}
         >

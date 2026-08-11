@@ -139,7 +139,7 @@ export default async function HomePage() {
       {/* Opening statement */}
       <Section surface="white">
         <div className="container-site max-w-3xl space-y-5 text-center">
-          <p className="text-eyebrow text-camel-green-700">
+          <p className="text-eyebrow text-camel-black">
             The Strength Behind Every Build
           </p>
           <h2 className="text-h2 text-balance text-concrete-950">
@@ -155,7 +155,7 @@ export default async function HomePage() {
             <Button
               asChild
               variant="outline"
-              className="rounded-full border-camel-green-700 font-bold text-camel-green-700"
+              className="rounded-full border-camel-black font-bold text-camel-black"
             >
               <Link href="/about">
                 Discover Camel Cement
@@ -178,7 +178,7 @@ export default async function HomePage() {
             <Button
               asChild
               variant="outline"
-              className="rounded-full border-camel-green-700 font-bold text-camel-green-700"
+              className="rounded-full border-camel-black font-bold text-camel-black"
             >
               <Link href="/products">
                 Compare the Range
@@ -192,7 +192,7 @@ export default async function HomePage() {
                 key={bucket.title}
                 className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
               >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                   <bucket.icon className="size-5.5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold text-concrete-950">
@@ -227,7 +227,7 @@ export default async function HomePage() {
             body="Answer a few simple questions about what you are building, the work being carried out and the performance you need. We will guide you towards the most suitable Camel Cement grade and the next practical step."
           />
           <div className="flex flex-col items-start gap-5 rounded-3xl border border-concrete-200 bg-white p-8 shadow-card">
-            <div className="flex size-12 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
+            <div className="flex size-12 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
               <CompassIcon className="size-6" aria-hidden="true" />
             </div>
             <ul className="space-y-2.5 text-[15px] text-concrete-800">
@@ -239,7 +239,7 @@ export default async function HomePage() {
               ].map((q) => (
                 <li key={q} className="flex items-start gap-2.5">
                   <CheckCircle2Icon
-                    className="mt-0.5 size-4.5 shrink-0 text-camel-green-700"
+                    className="mt-0.5 size-4.5 shrink-0 text-camel-black"
                     aria-hidden="true"
                   />
                   {q}
@@ -248,7 +248,7 @@ export default async function HomePage() {
             </ul>
             <Button
               asChild
-              className="h-12 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+              className="h-12 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
             >
               <Link href="/products/finder">Find My Cement</Link>
             </Button>
@@ -295,7 +295,7 @@ export default async function HomePage() {
             </p>
           </div>
           {/* Illustrative live-estimate card */}
-          <div className="mx-auto w-full max-w-md rounded-3xl border border-white/15 bg-camel-green-950/60 p-7 shadow-raised backdrop-blur-sm">
+          <div className="mx-auto w-full max-w-md rounded-3xl border border-white/15 bg-camel-black/60 p-7 shadow-raised backdrop-blur-sm">
             <p className="text-eyebrow text-white/60">Estimated requirement</p>
             <p className="mt-3 text-display tabular-nums text-camel-yellow-500">
               126 bags
@@ -315,7 +315,7 @@ export default async function HomePage() {
             </div>
             <Button
               asChild
-              className="mt-6 h-11 w-full rounded-full bg-white font-bold text-camel-green-800 hover:bg-concrete-100"
+              className="mt-6 h-11 w-full rounded-full bg-white font-bold text-camel-black hover:bg-concrete-100"
             >
               <Link href="/calculator">Try It with Your Measurements</Link>
             </Button>
@@ -335,9 +335,9 @@ export default async function HomePage() {
             {whyItems.map((item) => (
               <div
                 key={item.title}
-                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                   <item.icon className="size-5.5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold text-concrete-950">
@@ -377,7 +377,7 @@ export default async function HomePage() {
                   className="flex items-center gap-2.5 text-[15px] font-medium text-concrete-800"
                 >
                   <CheckCircle2Icon
-                    className="size-4.5 shrink-0 text-camel-green-700"
+                    className="size-4.5 shrink-0 text-camel-black"
                     aria-hidden="true"
                   />
                   {feature}
@@ -386,7 +386,7 @@ export default async function HomePage() {
             </ul>
             <Button
               asChild
-              className="h-12 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+              className="h-12 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
             >
               <Link href="/about">Explore Our Manufacturing</Link>
             </Button>
@@ -407,7 +407,7 @@ export default async function HomePage() {
             {certifications.map((cert) => (
               <div
                 key={cert.name}
-                className="flex flex-col items-center gap-3 rounded-xl border border-concrete-200 bg-white p-6 text-center transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="flex flex-col items-center gap-3 rounded-xl border border-concrete-200 bg-white p-6 text-center transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
                 <div className="flex h-20 items-center justify-center">
                   <Image
@@ -427,7 +427,7 @@ export default async function HomePage() {
             <Button
               asChild
               variant="outline"
-              className="rounded-full border-camel-green-700 font-bold text-camel-green-700"
+              className="rounded-full border-camel-black font-bold text-camel-black"
             >
               <Link href="/quality">
                 View Quality Assurance
@@ -454,7 +454,7 @@ export default async function HomePage() {
             <Button
               asChild
               size="lg"
-              className="h-12 w-full rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800 sm:w-auto"
+              className="h-12 w-full rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800 sm:w-auto"
             >
               <Link href="/dealers">
                 <MapPinIcon aria-hidden="true" />
@@ -465,7 +465,7 @@ export default async function HomePage() {
               asChild
               size="lg"
               variant="outline"
-              className="h-12 w-full rounded-full border-camel-green-700 px-6 font-bold text-camel-green-700 hover:bg-camel-green-50 sm:w-auto"
+              className="h-12 w-full rounded-full border-camel-black px-6 font-bold text-camel-black hover:bg-camel-yellow-50 sm:w-auto"
             >
               <a href={site.phoneHref}>
                 <PhoneIcon aria-hidden="true" />
@@ -489,7 +489,7 @@ export default async function HomePage() {
               <Link
                 key={category.title}
                 href="/projects"
-                className="group overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="group overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
                 {galleryImages.length > 0 ? (
                   <div className="aspect-[16/9] overflow-hidden">
@@ -510,7 +510,7 @@ export default async function HomePage() {
                 <div className="flex items-center justify-between gap-3 p-5">
                   <div className="flex items-center gap-3">
                     <category.icon
-                      className="size-5 text-camel-green-700"
+                      className="size-5 text-camel-black"
                       aria-hidden="true"
                     />
                     <h3 className="font-bold text-concrete-950">
@@ -518,7 +518,7 @@ export default async function HomePage() {
                     </h3>
                   </div>
                   <ArrowRightIcon
-                    className="size-4 text-concrete-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-camel-green-700"
+                    className="size-4 text-concrete-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-camel-black"
                     aria-hidden="true"
                   />
                 </div>
@@ -539,7 +539,7 @@ export default async function HomePage() {
           <Button
             asChild
             size="lg"
-            className="h-12 w-fit rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+            className="h-12 w-fit rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
           >
             <Link href="/sustainability">
               <SproutIcon aria-hidden="true" />
@@ -561,7 +561,7 @@ export default async function HomePage() {
             <Button
               asChild
               variant="outline"
-              className="rounded-full border-camel-green-700 font-bold text-camel-green-700"
+              className="rounded-full border-camel-black font-bold text-camel-black"
             >
               <Link href="/news">
                 View All News and Insights
@@ -573,7 +573,7 @@ export default async function HomePage() {
             {latestArticles.map((article) => (
               <article
                 key={article.slug}
-                className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
                 {article.image ? (
                   <div className="aspect-[16/10] overflow-hidden">
@@ -592,7 +592,7 @@ export default async function HomePage() {
                   />
                 )}
                 <div className="flex flex-1 flex-col gap-3 p-6">
-                  <p className="text-eyebrow text-camel-green-700">
+                  <p className="text-eyebrow text-camel-black">
                     {article.category}
                   </p>
                   <h3 className="text-lg font-bold leading-snug text-concrete-950">
@@ -644,7 +644,7 @@ export default async function HomePage() {
             <Button
               asChild
               size="lg"
-              className="h-12 rounded-full bg-white px-7 font-bold text-camel-green-800 hover:bg-concrete-100"
+              className="h-12 rounded-full bg-white px-7 font-bold text-camel-black hover:bg-concrete-100"
             >
               <a href={site.phoneHref}>
                 <PhoneIcon aria-hidden="true" />

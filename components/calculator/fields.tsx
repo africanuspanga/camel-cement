@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import type { CalculatorField, CalculatorSelect } from "@/lib/calculators";
 
 const inputBase =
-  "h-13 w-full rounded-xl border border-concrete-200 bg-white px-3.5 text-base text-concrete-950 shadow-none outline-none transition-[border-color,box-shadow] placeholder:text-concrete-400 focus:border-camel-green-700 focus:shadow-[0_0_0_4px_rgba(0,135,44,0.12)]";
+  "h-13 w-full rounded-xl border border-concrete-200 bg-white px-3.5 text-base text-concrete-950 shadow-none outline-none transition-[border-color,box-shadow] placeholder:text-concrete-400 focus:border-camel-black focus:shadow-[0_0_0_4px_rgba(0,135,44,0.12)]";
 
 export function NumberField({
   field,

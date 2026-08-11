@@ -44,16 +44,15 @@ export interface EstimatePdfData {
 }
 
 // Brand tokens mirrored from app/globals.css.
-const GREEN_950 = "#003a14";
-const GREEN_900 = "#004d1a";
-const GREEN_700 = "#00872c";
-const GREEN_100 = "#d7f0e0";
-const GREEN_50 = "#ecf8f0";
-const YELLOW_500 = "#ffac00";
-const YELLOW_50 = "#fff8e5";
-const INK = "#20231f";
-const MUTED = "#5c635a";
-const LINE = "#e2e6e0";
+const BLACK = "#231f20";
+const GREY_900 = "#2f3134";
+const GREY_300 = "#c6c8cc";
+const YELLOW_500 = "#fcaf17";
+const YELLOW_200 = "#ffdc8f";
+const YELLOW_50 = "#fff8e8";
+const INK = "#231f20";
+const MUTED = "#6f7178";
+const LINE = "#dfe0e3";
 
 const styles = StyleSheet.create({
   page: {
@@ -77,11 +76,11 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica-Bold",
     fontSize: 8,
     letterSpacing: 1.6,
-    color: GREEN_700,
+    color: BLACK,
   },
   headerMeta: { marginTop: 4, fontSize: 8.5, color: MUTED },
   brandBar: { flexDirection: "row", height: 4, marginTop: 14 },
-  brandBarGreen: { flex: 4, backgroundColor: GREEN_700 },
+  brandBarBlack: { flex: 4, backgroundColor: BLACK },
   brandBarYellow: { flex: 1, backgroundColor: YELLOW_500 },
 
   // Title
@@ -97,7 +96,7 @@ const styles = StyleSheet.create({
   hero: {
     marginTop: 16,
     borderRadius: 10,
-    backgroundColor: GREEN_900,
+    backgroundColor: GREY_900,
     paddingVertical: 16,
     paddingHorizontal: 20,
     flexDirection: "row",
@@ -124,7 +123,7 @@ const styles = StyleSheet.create({
     marginLeft: 5,
     marginBottom: 2,
   },
-  heroNote: { marginTop: 5, fontSize: 8.5, color: "#cfe4d6" },
+  heroNote: { marginTop: 5, fontSize: 8.5, color: GREY_300 },
   heroProduct: {
     maxWidth: 220,
     borderLeftWidth: 2,
@@ -135,7 +134,7 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica-Bold",
     fontSize: 7,
     letterSpacing: 1.2,
-    color: "#cfe4d6",
+    color: GREY_300,
   },
   heroProductName: {
     fontFamily: "Helvetica-Bold",
@@ -151,13 +150,13 @@ const styles = StyleSheet.create({
     fontFamily: "Helvetica-Bold",
     fontSize: 8,
     letterSpacing: 1.4,
-    color: GREEN_700,
+    color: BLACK,
     marginBottom: 6,
   },
   tableHead: {
     flexDirection: "row",
     justifyContent: "space-between",
-    backgroundColor: GREEN_50,
+    backgroundColor: YELLOW_50,
     borderRadius: 4,
     paddingVertical: 5,
     paddingHorizontal: 8,
@@ -165,7 +164,7 @@ const styles = StyleSheet.create({
   tableHeadText: {
     fontFamily: "Helvetica-Bold",
     fontSize: 8,
-    color: GREEN_950,
+    color: BLACK,
   },
   row: {
     flexDirection: "row",
@@ -189,15 +188,15 @@ const styles = StyleSheet.create({
   productBox: {
     marginTop: 16,
     borderRadius: 8,
-    backgroundColor: GREEN_50,
+    backgroundColor: YELLOW_50,
     borderWidth: 1,
-    borderColor: GREEN_100,
+    borderColor: YELLOW_200,
     padding: 12,
   },
   productName: {
     fontFamily: "Helvetica-Bold",
     fontSize: 10.5,
-    color: GREEN_950,
+    color: BLACK,
     marginTop: 3,
   },
   productReason: { marginTop: 3, fontSize: 8.5, color: MUTED, lineHeight: 1.5 },
@@ -209,7 +208,7 @@ const styles = StyleSheet.create({
     width: 3,
     height: 3,
     borderRadius: 1.5,
-    backgroundColor: GREEN_700,
+    backgroundColor: BLACK,
     marginTop: 3.5,
     marginRight: 6,
   },
@@ -237,7 +236,7 @@ const styles = StyleSheet.create({
   footerBrand: {
     fontFamily: "Helvetica-Bold",
     fontSize: 9,
-    color: GREEN_950,
+    color: BLACK,
   },
   footerLine: { marginTop: 3, fontSize: 8, color: MUTED },
 });
@@ -261,7 +260,7 @@ export function EstimateDocument({ data }: { data: EstimatePdfData }) {
           </View>
         </View>
         <View style={styles.brandBar}>
-          <View style={styles.brandBarGreen} />
+          <View style={styles.brandBarBlack} />
           <View style={styles.brandBarYellow} />
         </View>
 

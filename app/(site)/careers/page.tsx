@@ -177,7 +177,7 @@ export default async function CareersPage() {
               offers an environment where people are encouraged to develop their
               skills, work together, and achieve their potential.
             </p>
-            <p className="font-bold text-camel-green-700">
+            <p className="font-bold text-camel-black">
               Build your career. Build Tanzania. Build with Camel Cement.
             </p>
           </div>
@@ -196,9 +196,9 @@ export default async function CareersPage() {
             {whyWorkWithUs.map((item) => (
               <div
                 key={item.title}
-                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                   <item.icon className="size-5.5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold text-concrete-950">
@@ -227,7 +227,7 @@ export default async function CareersPage() {
                 key={value.title}
                 className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
               >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                   <value.icon className="size-5.5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold text-concrete-950">
@@ -252,7 +252,7 @@ export default async function CareersPage() {
           />
           {vacancies.length === 0 ? (
             <div className="flex flex-col items-center gap-4 rounded-[24px] border border-dashed border-concrete-300 bg-white px-8 py-16 text-center">
-              <div className="flex size-14 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
+              <div className="flex size-14 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
                 <BriefcaseIcon className="size-6" aria-hidden="true" />
               </div>
               <p className="max-w-xl text-balance font-bold text-concrete-950">
@@ -261,7 +261,7 @@ export default async function CareersPage() {
               </p>
               <a
                 href="#talent-community"
-                className="font-bold text-camel-green-700 hover:underline"
+                className="font-bold text-camel-black hover:underline"
               >
                 Join the talent community below
               </a>
@@ -283,7 +283,7 @@ export default async function CareersPage() {
                         {vacancy.title ?? "Open position"}
                       </h3>
                       {vacancy.employment_type ? (
-                        <Badge className="h-6 border-camel-green-200 bg-camel-green-50 px-2.5 font-bold text-camel-green-800">
+                        <Badge className="h-6 border-camel-yellow-200 bg-camel-yellow-50 px-2.5 font-bold text-camel-black">
                           {vacancy.employment_type}
                         </Badge>
                       ) : null}
@@ -292,7 +292,7 @@ export default async function CareersPage() {
                       {vacancy.department ? (
                         <span className="flex items-center gap-1.5">
                           <BriefcaseIcon
-                            className="size-4 text-camel-green-700"
+                            className="size-4 text-camel-black"
                             aria-hidden="true"
                           />
                           {vacancy.department}
@@ -301,7 +301,7 @@ export default async function CareersPage() {
                       {vacancy.location ? (
                         <span className="flex items-center gap-1.5">
                           <MapPinIcon
-                            className="size-4 text-camel-green-700"
+                            className="size-4 text-camel-black"
                             aria-hidden="true"
                           />
                           {vacancy.location}
@@ -316,7 +316,7 @@ export default async function CareersPage() {
                     {posted || closing ? (
                       <p className="mt-auto flex items-center gap-1.5 border-t border-concrete-100 pt-4 text-xs font-semibold text-concrete-600">
                         <CalendarIcon
-                          className="size-3.5 text-camel-green-700"
+                          className="size-3.5 text-camel-black"
                           aria-hidden="true"
                         />
                         {[
@@ -331,13 +331,13 @@ export default async function CareersPage() {
                       <div className="flex flex-wrap gap-3 pt-1">
                         <Link
                           href={href}
-                          className="inline-flex h-11 items-center rounded-full border border-concrete-300 px-5 text-sm font-bold text-concrete-800 transition-colors hover:border-camel-green-600 hover:text-camel-green-700"
+                          className="inline-flex h-11 items-center rounded-full border border-concrete-300 px-5 text-sm font-bold text-concrete-800 transition-colors hover:border-camel-black hover:text-camel-black"
                         >
                           View role
                         </Link>
                         <Link
                           href={`${href}#apply`}
-                          className="inline-flex h-11 items-center rounded-full bg-camel-green-700 px-5 text-sm font-bold text-white transition-colors hover:bg-camel-green-800"
+                          className="inline-flex h-11 items-center rounded-full bg-camel-black px-5 text-sm font-bold text-white transition-colors hover:bg-concrete-800"
                         >
                           Apply now
                         </Link>

@@ -65,7 +65,7 @@ const SETUP_STEPS = [
 function SetupRequired() {
   return (
     <div className="flex min-h-svh flex-col bg-concrete-100">
-      <div className="relative overflow-hidden bg-camel-green-900 px-6 pt-14 pb-24">
+      <div className="relative overflow-hidden bg-concrete-900 px-6 pt-14 pb-24">
         <div
           aria-hidden
           className="absolute inset-0 opacity-40"
@@ -107,17 +107,17 @@ function SetupRequired() {
               key={step.title}
               className="flex gap-4 rounded-2xl border border-concrete-200 bg-white p-5 shadow-card"
             >
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                 <step.icon className="size-5" aria-hidden />
               </div>
               <div className="min-w-0">
                 <p className="text-sm font-bold text-foreground">
-                  <span className="mr-1.5 text-camel-green-700 tabular-nums">
+                  <span className="mr-1.5 text-camel-black tabular-nums">
                     {index + 1}.
                   </span>
                   {step.title}
                 </p>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground [&_code]:rounded-md [&_code]:bg-concrete-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[12.5px] [&_code]:text-camel-green-800">
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground [&_code]:rounded-md [&_code]:bg-concrete-100 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[12.5px] [&_code]:text-camel-black">
                   {step.body}
                 </p>
               </div>

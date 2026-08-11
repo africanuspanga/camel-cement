@@ -20,7 +20,7 @@ function CalculatorFallback() {
         <div className="h-40 animate-pulse rounded-3xl bg-concrete-100" />
         <div className="h-96 animate-pulse rounded-3xl bg-concrete-100" />
       </div>
-      <div className="h-96 animate-pulse rounded-[24px] bg-camel-green-900/20" />
+      <div className="h-96 animate-pulse rounded-[24px] bg-concrete-900/20" />
     </div>
   );
 }

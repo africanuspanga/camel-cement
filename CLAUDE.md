@@ -2,7 +2,7 @@
 
 # Camel Cement — Project Handover
 
-Last updated: 9 August 2026.
+Last updated: 12 August 2026.
 
 This file is the single source of truth for where the project stands. Read it
 before starting work. Update it when you finish a meaningful chunk.
@@ -21,6 +21,52 @@ Tailwind v4, shadcn/ui, Supabase (Postgres + Auth + Storage), deployed on Vercel
 
 **Read `AGENTS.md` first** — this is not the Next.js you may remember. Check
 `node_modules/next/dist/docs/` before writing framework code.
+
+---
+
+## Brand palette — green is retired (August 2026)
+
+The site used to be green. It no longer is, anywhere, and **it must not go back**.
+
+Green is the **Amsons Group** mark's colour. Using it as Camel Cement's chrome
+made the subsidiary read as the holding company, which is exactly what the brand
+team objected to. Open `public/logo.png`: the Camel Cement lockup is a yellow
+camel, a near-black wordmark and a grey tagline — **no green at all**. The
+palette is now simply the logo's own colours.
+
+| Role | Token | Hex |
+|---|---|---|
+| Leads — surfaces, buttons, type, sidebar | `camel-black` | `#231f20` |
+| Accents — active states, hero CTA, the camel | `camel-yellow-500` | `#fcaf17` |
+| Structure — surfaces, borders, secondary text | `concrete-*` ramp | `#949599` at 500 |
+
+Roughly 60% grey / 30% black / 10% yellow. Source of truth is `app/globals.css`;
+the full rationale and every step of both ramps is in
+`docs/camel-cement-design.md` §4.
+
+**The one rule that will bite you:** `#fcaf17` is **1.9:1 on white**. It can never
+carry text on a light surface and never takes white text. Pair it with
+`camel-black` (8.7:1). If you need warm *text* on white, that is
+`camel-yellow-800` `#9a6600` (4.9:1) — nothing lighter passes. Likewise
+`concrete-500` is 3.0:1 on white: borders and icons only, never body copy. The
+lightest grey that passes AA as text on white is `concrete-600`.
+
+Green survives in exactly three places, all deliberate — do not "tidy" them away:
+
+1. **PowerCrete's product colour** (`--color-product-powercrete: #0b7a3b`). The
+   bag is green. All seven product colours come from the artwork and are product
+   identity, not site chrome.
+2. **`--color-success`** and `--color-error` red. Users read these as meaning,
+   not branding.
+3. **The WhatsApp button.** That is WhatsApp's brand asset, not ours.
+
+The `camel-green-*` scale was deleted outright rather than left unused, so it
+cannot be reintroduced by autocomplete. The change was global — the admin
+dashboard follows the same tokens, so there is no palette scoping to maintain.
+
+Fixed en route, since the sweep surfaced them: `text-camel-black` was used 21
+times but never defined (every yellow CTA had no text colour of its own), and
+`text-concrete-700` / `-900` referenced steps that did not exist.
 
 ---
 

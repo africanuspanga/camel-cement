@@ -82,7 +82,7 @@ export default async function UsersPage() {
                 <TableRow key={row.id} className="h-12">
                   <TableCell className="pl-5">
                     <span className="flex items-center gap-3">
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-camel-green-900 text-[11px] font-bold text-white">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-concrete-900 text-[11px] font-bold text-white">
                         {initials(row.full_name || row.email)}
                       </span>
                       <span className="min-w-0">

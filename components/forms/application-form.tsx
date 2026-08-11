@@ -52,7 +52,7 @@ const PHONE_PATTERN = /^\+?[0-9()\s-]+$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const fileInputClass =
-  "h-13 rounded-xl border-concrete-300 bg-white px-3.5 text-sm text-concrete-800 file:mr-3 file:h-full file:border-0 file:bg-transparent file:font-semibold file:text-camel-green-700 focus-visible:border-camel-green-700 focus-visible:ring-[4px] focus-visible:ring-camel-green-700/12 aria-invalid:border-red-600 aria-invalid:ring-red-600/15";
+  "h-13 rounded-xl border-concrete-300 bg-white px-3.5 text-sm text-concrete-800 file:mr-3 file:h-full file:border-0 file:bg-transparent file:font-semibold file:text-camel-black focus-visible:border-camel-black focus-visible:ring-[4px] focus-visible:ring-camel-black/12 aria-invalid:border-red-600 aria-invalid:ring-red-600/15";
 
 interface ApplicationFormState {
   fullName: string;
@@ -528,7 +528,7 @@ export function ApplicationForm({
       <Button
         type="submit"
         disabled={submitting}
-        className="h-12 w-full rounded-full bg-camel-green-700 px-7 font-bold text-white hover:bg-camel-green-800 sm:w-auto"
+        className="h-12 w-full rounded-full bg-camel-black px-7 font-bold text-white hover:bg-concrete-800 sm:w-auto"
       >
         {submitting ? (
           <>

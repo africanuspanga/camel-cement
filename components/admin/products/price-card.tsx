@@ -41,7 +41,7 @@ export function PriceCard({ currentPrice }: { currentPrice: number }) {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <BanknoteIcon
-            className="size-5 text-camel-green-700"
+            className="size-5 text-camel-black"
             aria-hidden="true"
           />
           Default bag price
@@ -80,7 +80,7 @@ export function PriceCard({ currentPrice }: { currentPrice: number }) {
           <Button
             type="submit"
             disabled={!changed || pending}
-            className="h-11 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+            className="h-11 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
           >
             {pending ? "Saving..." : "Save price"}
           </Button>

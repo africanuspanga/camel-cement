@@ -119,7 +119,7 @@ function VacancyList({
   return (
     <div className="space-y-4 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
       <div className="flex items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+        <span className="flex size-10 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
           <Icon className="size-5" aria-hidden={true} />
         </span>
         <h2 className="text-lg font-bold text-concrete-950">{heading}</h2>
@@ -128,7 +128,7 @@ function VacancyList({
         {items.map((item) => (
           <li key={item} className="flex items-start gap-2.5">
             <CheckIcon
-              className="mt-0.5 size-4.5 shrink-0 text-camel-green-700"
+              className="mt-0.5 size-4.5 shrink-0 text-camel-black"
               aria-hidden="true"
             />
             <span className="text-[15px] leading-relaxed text-concrete-800">
@@ -167,7 +167,7 @@ export default async function VacancyPage({
               <li>
                 <Link
                   href="/careers"
-                  className="transition-colors hover:text-camel-green-700"
+                  className="transition-colors hover:text-camel-black"
                 >
                   Careers
                 </Link>
@@ -189,7 +189,7 @@ export default async function VacancyPage({
               {vacancy.department ? (
                 <Badge className="h-7 gap-1.5 border-concrete-200 bg-white px-3 font-semibold text-concrete-800">
                   <BriefcaseIcon
-                    className="size-3.5 text-camel-green-700"
+                    className="size-3.5 text-camel-black"
                     aria-hidden="true"
                   />
                   {vacancy.department}
@@ -198,21 +198,21 @@ export default async function VacancyPage({
               {vacancy.location ? (
                 <Badge className="h-7 gap-1.5 border-concrete-200 bg-white px-3 font-semibold text-concrete-800">
                   <MapPinIcon
-                    className="size-3.5 text-camel-green-700"
+                    className="size-3.5 text-camel-black"
                     aria-hidden="true"
                   />
                   {vacancy.location}
                 </Badge>
               ) : null}
               {vacancy.employment_type ? (
-                <Badge className="h-7 border-camel-green-200 bg-camel-green-50 px-3 font-bold text-camel-green-800">
+                <Badge className="h-7 border-camel-yellow-200 bg-camel-yellow-50 px-3 font-bold text-camel-black">
                   {vacancy.employment_type}
                 </Badge>
               ) : null}
               {vacancy.experience_level ? (
                 <Badge className="h-7 gap-1.5 border-concrete-200 bg-white px-3 font-semibold text-concrete-800">
                   <GaugeIcon
-                    className="size-3.5 text-camel-green-700"
+                    className="size-3.5 text-camel-black"
                     aria-hidden="true"
                   />
                   {vacancy.experience_level}

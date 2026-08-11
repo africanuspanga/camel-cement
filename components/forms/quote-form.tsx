@@ -356,7 +356,7 @@ export function QuoteForm() {
       <Stepper step={step} />
 
       {prefillSource === "calculator" && items.length > 0 && step === 1 ? (
-        <p className="mt-6 rounded-xl border border-camel-green-200 bg-camel-green-50 px-4 py-3 text-sm font-medium text-camel-green-800">
+        <p className="mt-6 rounded-xl border border-camel-yellow-200 bg-camel-yellow-50 px-4 py-3 text-sm font-medium text-camel-black">
           Your calculator result has been added to the products step.
         </p>
       ) : null}
@@ -433,7 +433,7 @@ export function QuoteForm() {
             {step < 5 ? (
               <Button
                 type="submit"
-                className="h-12 rounded-full bg-camel-green-700 px-7 font-bold text-white hover:bg-camel-green-800"
+                className="h-12 rounded-full bg-camel-black px-7 font-bold text-white hover:bg-concrete-800"
               >
                 Continue
                 <ArrowRightIcon className="size-4" />
@@ -442,7 +442,7 @@ export function QuoteForm() {
               <Button
                 type="submit"
                 disabled={submitting}
-                className="h-12 rounded-full bg-camel-green-700 px-7 font-bold text-white hover:bg-camel-green-800"
+                className="h-12 rounded-full bg-camel-black px-7 font-bold text-white hover:bg-concrete-800"
               >
                 {submitting ? "Submitting..." : "Submit quotation request"}
               </Button>
@@ -475,9 +475,9 @@ function Stepper({ step }: { step: number }) {
                 aria-hidden="true"
                 className={cn(
                   "flex size-9 items-center justify-center rounded-full text-sm font-bold",
-                  state === "done" && "bg-camel-green-700 text-white",
+                  state === "done" && "bg-camel-black text-white",
                   state === "active" &&
-                    "border-2 border-camel-green-700 bg-camel-green-50 text-camel-green-800",
+                    "border-2 border-camel-black bg-camel-yellow-50 text-camel-black",
                   state === "future" && "bg-concrete-200 text-concrete-600"
                 )}
               >
@@ -487,7 +487,7 @@ function Stepper({ step }: { step: number }) {
                 className={cn(
                   "text-center text-xs font-semibold",
                   state === "active"
-                    ? "text-camel-green-800"
+                    ? "text-camel-black"
                     : "text-concrete-600"
                 )}
               >
@@ -538,10 +538,10 @@ function StepCustomer({
               <label
                 key={type}
                 className={cn(
-                  "flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors has-[:focus-visible]:ring-[4px] has-[:focus-visible]:ring-camel-green-700/25",
+                  "flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors has-[:focus-visible]:ring-[4px] has-[:focus-visible]:ring-camel-black/25",
                   selected
-                    ? "border-camel-green-700 bg-camel-green-700 text-white"
-                    : "border-concrete-300 bg-white text-concrete-800 hover:border-camel-green-600"
+                    ? "border-camel-black bg-camel-black text-white"
+                    : "border-concrete-300 bg-white text-concrete-800 hover:border-camel-black"
                 )}
               >
                 <input
@@ -660,7 +660,7 @@ function StepProducts({
                 <span className="font-bold text-concrete-950">
                   {product.friendlyName}
                 </span>
-                <Badge className="bg-camel-green-100 text-camel-green-800">
+                <Badge className="bg-camel-yellow-100 text-camel-black">
                   {product.grade}
                 </Badge>
               </div>
@@ -698,7 +698,7 @@ function StepProducts({
         Do you need help choosing a product?{" "}
         <Link
           href="/products/finder"
-          className="font-semibold text-camel-green-700 underline underline-offset-4 hover:text-camel-green-800"
+          className="font-semibold text-camel-black underline underline-offset-4 hover:text-camel-black"
         >
           Try the product finder
         </Link>
@@ -887,10 +887,10 @@ function StepFulfilment({
               <label
                 key={option.value}
                 className={cn(
-                  "flex min-h-11 cursor-pointer items-start gap-4 rounded-xl border p-4 transition-colors has-[:focus-visible]:ring-[4px] has-[:focus-visible]:ring-camel-green-700/25",
+                  "flex min-h-11 cursor-pointer items-start gap-4 rounded-xl border p-4 transition-colors has-[:focus-visible]:ring-[4px] has-[:focus-visible]:ring-camel-black/25",
                   selected
-                    ? "border-camel-green-700 bg-camel-green-50"
-                    : "border-concrete-300 bg-white hover:border-camel-green-600"
+                    ? "border-camel-black bg-camel-yellow-50"
+                    : "border-concrete-300 bg-white hover:border-camel-black"
                 )}
               >
                 <input
@@ -906,7 +906,7 @@ function StepFulfilment({
                   className={cn(
                     "mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full",
                     selected
-                      ? "bg-camel-green-700 text-white"
+                      ? "bg-camel-black text-white"
                       : "bg-concrete-100 text-concrete-700"
                   )}
                 >
@@ -974,7 +974,7 @@ function ReviewSection({
           type="button"
           variant="ghost"
           onClick={() => goToStep(stepNumber)}
-          className="h-11 rounded-full px-4 font-semibold text-camel-green-700 hover:bg-camel-green-50 hover:text-camel-green-800"
+          className="h-11 rounded-full px-4 font-semibold text-camel-black hover:bg-camel-yellow-50 hover:text-camel-black"
         >
           Edit
           <span className="sr-only"> {title.toLowerCase()} details</span>
@@ -1092,7 +1092,7 @@ function QuoteSuccess({
             <Button
               type="button"
               onClick={() => window.print()}
-              className="h-12 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+              className="h-12 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
             >
               Download request summary
             </Button>

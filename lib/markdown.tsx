@@ -146,7 +146,7 @@ export function Markdown({
             return (
               <ul
                 key={i}
-                className="my-5 list-disc space-y-2 pl-6 text-[17px] leading-relaxed text-concrete-800 marker:text-camel-green-700"
+                className="my-5 list-disc space-y-2 pl-6 text-[17px] leading-relaxed text-concrete-800 marker:text-camel-black"
               >
                 {block.items.map((item, j) => (
                   <li key={j}>{renderInline(item)}</li>
@@ -157,7 +157,7 @@ export function Markdown({
             return (
               <ol
                 key={i}
-                className="my-5 list-decimal space-y-2 pl-6 text-[17px] leading-relaxed text-concrete-800 marker:font-bold marker:text-camel-green-700"
+                className="my-5 list-decimal space-y-2 pl-6 text-[17px] leading-relaxed text-concrete-800 marker:font-bold marker:text-camel-black"
               >
                 {block.items.map((item, j) => (
                   <li key={j}>{renderInline(item)}</li>

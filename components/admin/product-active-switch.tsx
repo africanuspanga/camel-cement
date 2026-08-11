@@ -40,7 +40,7 @@ export function ProductActiveSwitch({
             }
           });
         }}
-        className="data-[state=checked]:bg-camel-green-700"
+        className="data-[state=checked]:bg-camel-black"
       />
       <span className="text-xs font-medium text-muted-foreground">
         {checked ? "Live" : "Hidden"}

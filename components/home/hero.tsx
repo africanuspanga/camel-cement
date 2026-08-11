@@ -5,7 +5,7 @@ import { ArrowRightIcon, MapPinIcon } from "lucide-react";
 
 export function HomeHero() {
   return (
-    <section className="relative isolate overflow-hidden bg-camel-green-950">
+    <section className="relative isolate overflow-hidden bg-camel-black">
       {/* Background video with deep green overlay for contrast */}
       <video
         autoPlay
@@ -20,7 +20,7 @@ export function HomeHero() {
       </video>
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-camel-green-950/80 via-camel-green-950/60 to-camel-green-950/85"
+        className="absolute inset-0 -z-10 bg-gradient-to-b from-camel-black/80 via-camel-black/60 to-camel-black/85"
       />
 
       {/* Faded vertical guide borders, echoing the hero-1 composition */}
@@ -103,7 +103,7 @@ export function HomeHero() {
           <Button
             asChild
             size="lg"
-            className="h-12 rounded-full bg-white px-6 font-bold text-camel-green-800 hover:bg-concrete-100"
+            className="h-12 rounded-full bg-white px-6 font-bold text-camel-black hover:bg-concrete-100"
           >
             <Link href="/products">
               Explore Our Products

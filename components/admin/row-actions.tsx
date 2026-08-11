@@ -150,7 +150,7 @@ export function RowActions({
             <div className="space-y-6 p-4">
               {sections.map((section) => (
                 <section key={section.title}>
-                  <h3 className="text-eyebrow text-camel-green-700">
+                  <h3 className="text-eyebrow text-camel-black">
                     {section.title}
                   </h3>
                   <dl className="mt-3 space-y-2.5">
@@ -173,7 +173,7 @@ export function RowActions({
 
               {message ? (
                 <section>
-                  <h3 className="text-eyebrow text-camel-green-700">Message</h3>
+                  <h3 className="text-eyebrow text-camel-black">Message</h3>
                   <p className="mt-3 rounded-xl bg-concrete-100 p-3.5 text-sm leading-relaxed whitespace-pre-wrap text-foreground">
                     {message}
                   </p>
@@ -182,7 +182,7 @@ export function RowActions({
 
               {timeline && timeline.length > 0 ? (
                 <section>
-                  <h3 className="text-eyebrow text-camel-green-700">
+                  <h3 className="text-eyebrow text-camel-black">
                     Status history
                   </h3>
                   <ol className="mt-3 space-y-0">
@@ -196,7 +196,7 @@ export function RowActions({
                         )}
                         <span
                           aria-hidden
-                          className="mt-1.5 size-[11px] shrink-0 rounded-full border-2 border-camel-green-700 bg-white"
+                          className="mt-1.5 size-[11px] shrink-0 rounded-full border-2 border-camel-black bg-white"
                         />
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
@@ -221,7 +221,7 @@ export function RowActions({
           <Separator />
           <div className="flex justify-end p-4">
             <Button
-              className="h-10 rounded-full bg-camel-green-700 px-5 hover:bg-camel-green-800"
+              className="h-10 rounded-full bg-camel-black px-5 hover:bg-concrete-800"
               onClick={() => {
                 setSheetOpen(false);
                 setStatus(currentStatus);
@@ -288,7 +288,7 @@ export function RowActions({
             <Button
               onClick={submit}
               disabled={pending || !status}
-              className="rounded-full bg-camel-green-700 hover:bg-camel-green-800"
+              className="rounded-full bg-camel-black hover:bg-concrete-800"
             >
               {pending ? "Saving…" : "Save status"}
             </Button>

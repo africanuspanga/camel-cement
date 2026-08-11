@@ -62,7 +62,7 @@ export default function FaqPage() {
             return (
               <div key={category.key} className="space-y-5">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                     <category.icon className="size-5.5" aria-hidden="true" />
                   </div>
                   <h2 className="text-h3 text-concrete-950">
@@ -76,7 +76,7 @@ export default function FaqPage() {
                 >
                   {items.map((faq) => (
                     <AccordionItem key={faq.question} value={faq.question}>
-                      <AccordionTrigger className="py-5 text-left font-bold text-concrete-950 hover:text-camel-green-700 hover:no-underline">
+                      <AccordionTrigger className="py-5 text-left font-bold text-concrete-950 hover:text-camel-black hover:no-underline">
                         {faq.question}
                       </AccordionTrigger>
                       <AccordionContent className="pb-5 text-[15px] leading-relaxed text-concrete-800">
@@ -114,7 +114,7 @@ export default function FaqPage() {
             <Button
               asChild
               size="lg"
-              className="h-12 rounded-full bg-white px-7 font-bold text-camel-green-800 hover:bg-concrete-100"
+              className="h-12 rounded-full bg-white px-7 font-bold text-camel-black hover:bg-concrete-100"
             >
               <a href={site.phoneHref}>Call {site.phone}</a>
             </Button>

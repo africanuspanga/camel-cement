@@ -126,7 +126,7 @@ export default async function ProductsPage() {
               <span
                 className={cn(
                   "absolute top-3 left-3 rounded-full px-2.5 py-1 text-xs font-bold text-white",
-                  PRODUCT_CLASSES[product.slug] ?? "bg-camel-green-800"
+                  PRODUCT_CLASSES[product.slug] ?? "bg-concrete-800"
                 )}
               >
                 {product.grade}

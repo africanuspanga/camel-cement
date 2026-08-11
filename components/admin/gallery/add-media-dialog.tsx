@@ -171,7 +171,7 @@ export function AddMediaDialog({ categories }: { categories: string[] }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="h-10 rounded-full bg-camel-green-700 px-4 font-semibold hover:bg-camel-green-800">
+        <Button className="h-10 rounded-full bg-camel-black px-4 font-semibold hover:bg-concrete-800">
           <PlusIcon className="size-4" aria-hidden />
           Add media
         </Button>
@@ -250,7 +250,7 @@ export function AddMediaDialog({ categories }: { categories: string[] }) {
                   uploadTitle.trim().length < 2 ||
                   uploadCategoryValue.length < 2
                 }
-                className="rounded-full bg-camel-green-700 hover:bg-camel-green-800"
+                className="rounded-full bg-camel-black hover:bg-concrete-800"
               >
                 {pending ? "Uploading…" : "Upload media"}
               </Button>
@@ -323,7 +323,7 @@ export function AddMediaDialog({ categories }: { categories: string[] }) {
                   linkSrc.trim().length < 2 ||
                   linkCategoryValue.length < 2
                 }
-                className="rounded-full bg-camel-green-700 hover:bg-camel-green-800"
+                className="rounded-full bg-camel-black hover:bg-concrete-800"
               >
                 {pending ? "Saving…" : "Add media"}
               </Button>

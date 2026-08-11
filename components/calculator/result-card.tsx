@@ -135,7 +135,7 @@ export function ResultCard({
 
   if (!result) {
     return (
-      <div className="rounded-[24px] bg-camel-green-900 p-7 text-white shadow-raised">
+      <div className="rounded-[24px] bg-concrete-900 p-7 text-white shadow-raised">
         <p className="text-eyebrow text-camel-yellow-500">
           Estimated requirement
         </p>
@@ -162,7 +162,7 @@ export function ResultCard({
   const quoteHref = `/request-quote?product=${recommendation.slug}&bags=${result.cementBags}&source=calculator`;
 
   return (
-    <div className="rounded-[24px] bg-camel-green-900 p-7 text-white shadow-raised">
+    <div className="rounded-[24px] bg-concrete-900 p-7 text-white shadow-raised">
       <p className="text-eyebrow text-camel-yellow-500">
         Estimated requirement
       </p>

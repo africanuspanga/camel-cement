@@ -62,7 +62,7 @@ export default async function DealersPage() {
           </div>
           <p className="flex items-center gap-2 text-sm text-concrete-600">
             <MapPinIcon
-              className="size-4 shrink-0 text-camel-green-700"
+              className="size-4 shrink-0 text-camel-black"
               aria-hidden="true"
             />
             Camel Cement factory, Mbagala Industrial Area, Kilwa Road, Dar es

@@ -13,7 +13,7 @@ export function NotFoundHero({ fullScreen = false }: { fullScreen?: boolean }) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-8 bg-camel-green-950 bg-gradient-to-b from-camel-green-900 to-camel-green-950 px-6 py-20 text-center",
+        "flex flex-col items-center justify-center gap-8 bg-camel-black bg-gradient-to-b from-concrete-900 to-camel-black px-6 py-20 text-center",
         fullScreen && "min-h-svh"
       )}
     >

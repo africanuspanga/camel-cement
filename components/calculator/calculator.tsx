@@ -321,15 +321,15 @@ export function Calculator() {
                   className={cn(
                     "flex flex-col items-start gap-2.5 rounded-2xl border bg-white p-4 text-left transition-all",
                     active
-                      ? "border-camel-green-700 bg-camel-green-50 shadow-[inset_0_0_0_1px_var(--color-camel-green-700)]"
-                      : "border-concrete-200 hover:border-camel-green-600 hover:shadow-card"
+                      ? "border-camel-black bg-camel-yellow-50 shadow-[inset_0_0_0_1px_var(--color-camel-black)]"
+                      : "border-concrete-200 hover:border-camel-black hover:shadow-card"
                   )}
                 >
                   <span
                     className={cn(
                       "flex size-9 items-center justify-center rounded-lg transition-colors",
                       active
-                        ? "bg-camel-green-700 text-white"
+                        ? "bg-camel-black text-white"
                         : "bg-concrete-100 text-concrete-600"
                     )}
                   >
@@ -367,8 +367,8 @@ export function Calculator() {
                     className={cn(
                       "rounded-full px-4 py-2 text-sm font-bold transition-colors",
                       system === choice.value
-                        ? "bg-camel-green-700 text-white"
-                        : "text-concrete-800 hover:text-camel-green-700"
+                        ? "bg-camel-black text-white"
+                        : "text-concrete-800 hover:text-camel-black"
                     )}
                   >
                     {choice.label}
@@ -410,7 +410,7 @@ export function Calculator() {
                 value={gradeChoice}
                 onChange={(event) => setGradeChoice(event.target.value)}
                 aria-describedby="calc-grade-help"
-                className="h-13 w-full appearance-none rounded-xl border border-concrete-200 bg-white px-3.5 pr-11 text-base text-concrete-950 outline-none transition-[border-color,box-shadow] focus:border-camel-green-700 focus:shadow-[0_0_0_4px_rgba(0,135,44,0.12)]"
+                className="h-13 w-full appearance-none rounded-xl border border-concrete-200 bg-white px-3.5 pr-11 text-base text-concrete-950 outline-none transition-[border-color,box-shadow] focus:border-camel-black focus:shadow-[0_0_0_4px_rgba(0,135,44,0.12)]"
               >
                 <option value="auto">
                   Recommend one for me ({autoProduct?.friendlyName ?? "auto"})
@@ -474,7 +474,7 @@ export function Calculator() {
 
       {/* Mobile: sticky live result bar so the estimate is never missed */}
       {result ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-camel-green-800 bg-camel-green-900 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-raised lg:hidden print:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-camel-black bg-concrete-900 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-raised lg:hidden print:hidden">
           {/* pr keeps the bar clear of the floating chat camel */}
           <div className="mx-auto flex max-w-lg items-center justify-between gap-3 pr-20 sm:pr-24">
             <div>
@@ -495,7 +495,7 @@ export function Calculator() {
                   .getElementById("calc-result")
                   ?.scrollIntoView({ behavior: "smooth", block: "start" })
               }
-              className="h-11 shrink-0 rounded-full bg-white px-5 text-sm font-bold text-camel-green-800 transition-colors hover:bg-concrete-100"
+              className="h-11 shrink-0 rounded-full bg-white px-5 text-sm font-bold text-camel-black transition-colors hover:bg-concrete-100"
             >
               View estimate
             </button>

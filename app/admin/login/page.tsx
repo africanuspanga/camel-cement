@@ -26,7 +26,7 @@ export default async function AdminLoginPage({
           priority
           className="h-auto w-64 sm:w-72 lg:w-96"
         />
-        <p className="text-xs font-semibold tracking-[0.18em] text-camel-green-700 uppercase">
+        <p className="text-xs font-semibold tracking-[0.18em] text-camel-black uppercase">
           We Build Stronger
         </p>
       </div>

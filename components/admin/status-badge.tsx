@@ -67,7 +67,7 @@ const STATUS_TONES: Record<string, Tone> = {
 const TONE_CLASSES: Record<Tone, string> = {
   info: "bg-sky-50 text-sky-800 ring-sky-600/15",
   warning: "bg-camel-yellow-50 text-amber-800 ring-amber-600/20",
-  success: "bg-camel-green-50 text-camel-green-800 ring-camel-green-700/15",
+  success: "bg-camel-yellow-50 text-camel-black ring-camel-black/15",
   danger: "bg-red-50 text-red-800 ring-red-600/15",
   neutral: "bg-concrete-100 text-concrete-800 ring-concrete-400/25",
 };
@@ -75,7 +75,7 @@ const TONE_CLASSES: Record<Tone, string> = {
 const TONE_DOTS: Record<Tone, string> = {
   info: "bg-sky-500",
   warning: "bg-amber-500",
-  success: "bg-camel-green-700",
+  success: "bg-camel-black",
   danger: "bg-red-500",
   neutral: "bg-concrete-400",
 };

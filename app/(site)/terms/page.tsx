@@ -148,7 +148,7 @@ export default function TermsPage() {
             See also the{" "}
             <Link
               href="/privacy"
-              className="font-bold text-camel-green-700 hover:underline"
+              className="font-bold text-camel-black hover:underline"
             >
               privacy policy
             </Link>

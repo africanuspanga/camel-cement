@@ -42,7 +42,7 @@ const footerColumns = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-4 border-camel-yellow-500 bg-camel-green-950 text-white">
+    <footer className="border-t-4 border-camel-yellow-500 bg-camel-black text-white">
       <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5 lg:gap-8 lg:py-20">
         <div className="space-y-4 lg:col-span-2 lg:pr-10">
           <Image
@@ -118,7 +118,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="bg-[#01230b]">
+      <div className="bg-camel-black-deep">
         <div className="container-site flex flex-col items-center justify-between gap-2 py-5 text-[13px] text-white/60 sm:flex-row">
           <p>
             © {new Date().getFullYear()} Camel Cement. A member of Amsons

@@ -185,7 +185,7 @@ export default async function AccountPage({
 
           {orders.length === 0 ? (
             <div className="flex flex-col items-center gap-4 rounded-[24px] border border-dashed border-concrete-300 bg-white px-8 py-16 text-center">
-              <div className="flex size-14 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
+              <div className="flex size-14 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
                 <ClipboardListIcon className="size-6" aria-hidden="true" />
               </div>
               <p className="max-w-md text-balance font-bold text-concrete-950">
@@ -194,7 +194,7 @@ export default async function AccountPage({
               </p>
               <Button
                 asChild
-                className="h-12 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+                className="h-12 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
               >
                 <Link href="/products">
                   Browse Products
@@ -215,7 +215,7 @@ export default async function AccountPage({
                         <p className="font-mono text-sm font-bold text-concrete-950">
                           {order.reference}
                         </p>
-                        <Badge className="h-6 border-camel-green-200 bg-camel-green-50 px-2.5 font-bold text-camel-green-800">
+                        <Badge className="h-6 border-camel-yellow-200 bg-camel-yellow-50 px-2.5 font-bold text-camel-black">
                           {statusLabel(order.status)}
                         </Badge>
                       </div>
@@ -231,7 +231,7 @@ export default async function AccountPage({
                             className="flex items-center gap-2 text-sm text-concrete-800"
                           >
                             <PackageIcon
-                              className="size-3.5 shrink-0 text-camel-green-700"
+                              className="size-3.5 shrink-0 text-camel-black"
                               aria-hidden="true"
                             />
                             {item.product_name} ·{" "}

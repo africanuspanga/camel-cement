@@ -17,7 +17,7 @@ export function ProductCard({
   priceTzs?: number;
 }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-card transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-raised">
+    <article className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-card transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-raised">
       {/* Product identity strip */}
       <div
         aria-hidden="true"
@@ -72,7 +72,7 @@ export function ProductCard({
             </div>
             <Link
               href={`/calculator?product=${product.slug}`}
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-camel-green-700 transition-colors hover:text-camel-green-800"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-camel-black transition-colors hover:text-camel-black"
             >
               <CalculatorIcon className="size-4" aria-hidden="true" />
               Calculate
@@ -87,7 +87,7 @@ export function ProductCard({
             <Button
               asChild
               variant="outline"
-              className="h-11 w-full rounded-full border-camel-green-700 font-bold text-camel-green-700 hover:bg-camel-green-50 hover:text-camel-green-800"
+              className="h-11 w-full rounded-full border-camel-black font-bold text-camel-black hover:bg-camel-yellow-50 hover:text-camel-black"
             >
               <Link href={`/products/${product.slug}`}>
                 View Details

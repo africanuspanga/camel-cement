@@ -103,7 +103,7 @@ export default async function ProjectsPage() {
                   />
                   <div className="flex flex-1 flex-col gap-3 p-6">
                     {project.category ? (
-                      <p className="text-eyebrow text-camel-green-700">
+                      <p className="text-eyebrow text-camel-black">
                         {project.category}
                       </p>
                     ) : null}
@@ -117,7 +117,7 @@ export default async function ProjectsPage() {
                     ) : null}
                     <p className="mt-auto flex items-center gap-2 pt-2 text-xs font-semibold text-concrete-600">
                       <MapPinIcon
-                        className="size-3.5 text-camel-green-700"
+                        className="size-3.5 text-camel-black"
                         aria-hidden="true"
                       />
                       {[project.location, project.completion_year]
@@ -144,7 +144,7 @@ export default async function ProjectsPage() {
             {applicationCategories.map((category) => (
               <div
                 key={category.title}
-                className="flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
                 <ComingSoonImage
                   label="Application photography coming soon"
@@ -152,7 +152,7 @@ export default async function ProjectsPage() {
                 />
                 <div className="flex flex-1 flex-col gap-3 p-6">
                   <div className="flex items-center gap-3">
-                    <div className="flex size-10 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                    <div className="flex size-10 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                       <category.icon className="size-5" aria-hidden="true" />
                     </div>
                     <h3 className="text-lg font-bold text-concrete-950">
@@ -162,7 +162,7 @@ export default async function ProjectsPage() {
                   <p className="text-[15px] leading-relaxed text-concrete-800">
                     {category.body}
                   </p>
-                  <p className="mt-auto pt-2 font-bold text-camel-green-700">
+                  <p className="mt-auto pt-2 font-bold text-camel-black">
                     {category.strapline}
                   </p>
                 </div>

@@ -89,9 +89,9 @@ export function DataToolbar({
                   })
                 }
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-camel-green-700 focus-visible:outline-none",
+                  "rounded-full px-3.5 py-1.5 text-[13px] font-semibold whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-camel-black focus-visible:outline-none",
                   isActive
-                    ? "bg-camel-green-900 text-white"
+                    ? "bg-concrete-900 text-white"
                     : "text-concrete-600 hover:bg-concrete-100 hover:text-foreground"
                 )}
               >
@@ -115,7 +115,7 @@ export function DataToolbar({
           onChange={(event) => setQuery(event.target.value)}
           placeholder={searchPlaceholder}
           aria-label={searchPlaceholder}
-          className="h-10 rounded-full border-concrete-200 bg-white pl-9 focus-visible:ring-camel-green-700/30"
+          className="h-10 rounded-full border-concrete-200 bg-white pl-9 focus-visible:ring-camel-black/30"
         />
       </div>
     </div>

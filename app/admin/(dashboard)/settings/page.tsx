@@ -48,7 +48,7 @@ function EnvRow({ label, present }: { label: string; present: boolean }) {
     <li className="flex items-center justify-between gap-4 py-2.5">
       <span className="flex items-center gap-2.5 text-sm font-medium">
         {present ? (
-          <CircleCheck className="size-4 text-camel-green-700" aria-hidden />
+          <CircleCheck className="size-4 text-camel-black" aria-hidden />
         ) : (
           <CircleAlert className="size-4 text-amber-500" aria-hidden />
         )}
@@ -142,7 +142,7 @@ export default async function SettingsPage() {
           <CardContent>
             {account ? (
               <div className="flex items-center gap-3">
-                <span className="flex size-11 items-center justify-center rounded-full bg-camel-green-900 text-sm font-bold text-white">
+                <span className="flex size-11 items-center justify-center rounded-full bg-concrete-900 text-sm font-bold text-white">
                   <UserRound className="size-5" aria-hidden />
                 </span>
                 <div className="min-w-0">
@@ -182,7 +182,7 @@ export default async function SettingsPage() {
               ].map(([label, path]) => (
                 <li key={path} className="flex items-center gap-2.5">
                   <BookOpen
-                    className="size-4 shrink-0 text-camel-green-700"
+                    className="size-4 shrink-0 text-camel-black"
                     aria-hidden
                   />
                   <span className="font-medium">{label}</span>

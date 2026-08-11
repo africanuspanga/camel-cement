@@ -98,9 +98,9 @@ export function TalentForm() {
     return (
       <div
         role="status"
-        className="flex flex-col items-center gap-4 rounded-[24px] border border-camel-green-200 bg-camel-green-50 px-8 py-14 text-center"
+        className="flex flex-col items-center gap-4 rounded-[24px] border border-camel-yellow-200 bg-camel-yellow-50 px-8 py-14 text-center"
       >
-        <div className="flex size-14 items-center justify-center rounded-full bg-white text-camel-green-700 shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
+        <div className="flex size-14 items-center justify-center rounded-full bg-white text-camel-black shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
           <CheckCircle2Icon className="size-6" aria-hidden="true" />
         </div>
         <p className="max-w-md text-balance text-lg font-bold text-concrete-950">
@@ -174,7 +174,7 @@ export function TalentForm() {
           ref={cvRef}
           accept=".pdf,.doc,.docx"
           aria-describedby="talent-cv-note"
-          className="h-13 rounded-xl border-concrete-300 bg-white px-3.5 text-sm text-concrete-800 file:mr-3 file:h-full file:border-0 file:bg-transparent file:font-semibold file:text-camel-green-700 focus-visible:border-camel-green-700 focus-visible:ring-[4px] focus-visible:ring-camel-green-700/12"
+          className="h-13 rounded-xl border-concrete-300 bg-white px-3.5 text-sm text-concrete-800 file:mr-3 file:h-full file:border-0 file:bg-transparent file:font-semibold file:text-camel-black focus-visible:border-camel-black focus-visible:ring-[4px] focus-visible:ring-camel-black/12"
         />
         <p id="talent-cv-note" className="text-xs font-semibold text-concrete-600">
           PDF, DOC or DOCX, maximum 5 MB.
@@ -213,7 +213,7 @@ export function TalentForm() {
       <Button
         type="submit"
         disabled={submitting}
-        className="h-12 w-full rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800 sm:w-auto"
+        className="h-12 w-full rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800 sm:w-auto"
       >
         {submitting ? (
           <>

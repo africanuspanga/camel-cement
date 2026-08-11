@@ -79,17 +79,17 @@ export default async function NewsPage({
       {featured ? (
         <Section surface="white" className="pb-0">
           <div className="container-site">
-            <p className="text-eyebrow mb-5 text-camel-green-700">
+            <p className="text-eyebrow mb-5 text-camel-black">
               Featured Story
             </p>
-            <article className="group relative grid overflow-hidden rounded-[24px] border border-concrete-200 bg-white shadow-card transition-all duration-[220ms] hover:border-camel-green-200 hover:shadow-raised lg:grid-cols-2">
+            <article className="group relative grid overflow-hidden rounded-[24px] border border-concrete-200 bg-white shadow-card transition-all duration-[220ms] hover:border-concrete-200 hover:shadow-raised lg:grid-cols-2">
               <ArticleImage
                 src={featured.image}
                 className="aspect-[16/10] lg:aspect-auto lg:h-full"
                 imgClassName="transition-transform duration-[220ms] group-hover:scale-[1.02]"
               />
               <div className="flex flex-col justify-center gap-4 p-7 md:p-10">
-                <p className="text-eyebrow text-camel-green-700">
+                <p className="text-eyebrow text-camel-black">
                   {featured.category}
                 </p>
                 <h2 className="text-h2 text-balance text-concrete-950">
@@ -107,7 +107,7 @@ export default async function NewsPage({
                   {featured.readingMinutes} min read ·{" "}
                   {formatDate(featured.publishedAt)}
                 </p>
-                <p className="flex items-center gap-1.5 pt-1 font-bold text-camel-green-700">
+                <p className="flex items-center gap-1.5 pt-1 font-bold text-camel-black">
                   Read More
                   <ArrowRightIcon
                     className="size-4 transition-transform duration-150 group-hover:translate-x-1"
@@ -130,8 +130,8 @@ export default async function NewsPage({
               className={cn(
                 "rounded-full border px-4 py-2 text-sm font-bold transition-colors",
                 !activeCategory
-                  ? "border-camel-green-700 bg-camel-green-700 text-white"
-                  : "border-concrete-200 bg-white text-concrete-800 hover:border-camel-green-200 hover:text-camel-green-700"
+                  ? "border-camel-black bg-camel-black text-white"
+                  : "border-concrete-200 bg-white text-concrete-800 hover:border-concrete-200 hover:text-camel-black"
               )}
             >
               All articles
@@ -143,8 +143,8 @@ export default async function NewsPage({
                 className={cn(
                   "rounded-full border px-4 py-2 text-sm font-bold transition-colors",
                   activeCategory === c
-                    ? "border-camel-green-700 bg-camel-green-700 text-white"
-                    : "border-concrete-200 bg-white text-concrete-800 hover:border-camel-green-200 hover:text-camel-green-700"
+                    ? "border-camel-black bg-camel-black text-white"
+                    : "border-concrete-200 bg-white text-concrete-800 hover:border-concrete-200 hover:text-camel-black"
                 )}
               >
                 {c}
@@ -154,7 +154,7 @@ export default async function NewsPage({
 
           {rest.length === 0 ? (
             <div className="flex flex-col items-center gap-4 rounded-[24px] border border-dashed border-concrete-300 bg-concrete-50 px-8 py-16 text-center">
-              <div className="flex size-14 items-center justify-center rounded-full bg-white text-camel-green-700 shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
+              <div className="flex size-14 items-center justify-center rounded-full bg-white text-camel-black shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
                 <NewspaperIcon className="size-6" aria-hidden="true" />
               </div>
               <p className="max-w-xl text-balance font-bold text-concrete-950">
@@ -163,7 +163,7 @@ export default async function NewsPage({
               </p>
               <Link
                 href="/news"
-                className="font-bold text-camel-green-700 hover:underline"
+                className="font-bold text-camel-black hover:underline"
               >
                 View all articles
               </Link>
@@ -173,7 +173,7 @@ export default async function NewsPage({
               {rest.map((article) => (
                 <article
                   key={article.slug}
-                  className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                  className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
                 >
                   <ArticleImage
                     src={article.image}
@@ -181,7 +181,7 @@ export default async function NewsPage({
                     imgClassName="transition-transform duration-[220ms] group-hover:scale-[1.025]"
                   />
                   <div className="flex flex-1 flex-col gap-3 p-6">
-                    <p className="text-eyebrow text-camel-green-700">
+                    <p className="text-eyebrow text-camel-black">
                       {article.category}
                     </p>
                     <h2 className="text-lg font-bold leading-snug text-concrete-950">

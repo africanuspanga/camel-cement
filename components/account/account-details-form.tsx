@@ -157,7 +157,7 @@ export function AccountDetailsForm({ initial }: { initial: CustomerDetails }) {
       <Button
         type="submit"
         disabled={pending}
-        className="h-12 rounded-full bg-camel-green-700 px-7 font-bold text-white hover:bg-camel-green-800"
+        className="h-12 rounded-full bg-camel-black px-7 font-bold text-white hover:bg-concrete-800"
       >
         {pending ? "Saving..." : "Save my details"}
       </Button>

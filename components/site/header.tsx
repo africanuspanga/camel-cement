@@ -37,7 +37,7 @@ export function SiteHeader() {
         {/* Announcement bar collapses away on scroll */}
         <div
           className={cn(
-            "overflow-hidden bg-camel-green-950/95 text-white backdrop-blur-sm transition-all duration-300",
+            "overflow-hidden bg-camel-black/95 text-white backdrop-blur-sm transition-all duration-300",
             scrolled ? "max-h-0" : "max-h-10"
           )}
         >
@@ -104,7 +104,7 @@ export function SiteHeader() {
                               ? "text-camel-yellow-500"
                               : "text-white/90 hover:bg-white/10 hover:text-white"
                             : mediaActive
-                              ? "text-camel-green-700"
+                              ? "text-camel-black"
                               : "text-concrete-800 hover:bg-concrete-100 hover:text-concrete-950"
                         )}
                       >
@@ -144,10 +144,10 @@ export function SiteHeader() {
                           <DropdownMenuItem
                             key={item.href}
                             asChild
-                            className="rounded-xl p-2.5 focus:bg-camel-green-50"
+                            className="rounded-xl p-2.5 focus:bg-camel-yellow-50"
                           >
                             <Link href={item.href} className="flex items-start gap-3.5">
-                              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
+                              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-camel-yellow-50 text-camel-black">
                                 <item.icon
                                   className="size-5"
                                   aria-hidden="true"
@@ -167,7 +167,7 @@ export function SiteHeader() {
                         <div className="mt-1.5 border-t border-concrete-100 px-2.5 py-2.5">
                           <Link
                             href="/news/african-company-of-the-year-2026"
-                            className="group/award flex items-center gap-2 text-[13px] font-semibold text-camel-green-700 hover:text-camel-green-800"
+                            className="group/award flex items-center gap-2 text-[13px] font-semibold text-camel-black hover:text-camel-black"
                           >
                             <span
                               aria-hidden="true"
@@ -197,7 +197,7 @@ export function SiteHeader() {
                           ? "text-camel-yellow-500"
                           : "text-white/90 hover:bg-white/10 hover:text-white"
                         : active
-                          ? "text-camel-green-700"
+                          ? "text-camel-black"
                           : "text-concrete-800 hover:bg-concrete-100 hover:text-concrete-950"
                     )}
                     aria-current={active ? "page" : undefined}
@@ -253,7 +253,7 @@ export function SiteHeader() {
                   "hidden h-11 rounded-full px-5 font-bold sm:inline-flex lg:hidden xl:inline-flex",
                   transparent
                     ? "bg-camel-yellow-500 text-camel-black hover:bg-camel-yellow-600"
-                    : "bg-camel-green-700 text-white hover:bg-camel-green-800"
+                    : "bg-camel-black text-white hover:bg-concrete-800"
                 )}
               >
                 <Link href="/request-quote">Request a Quote</Link>

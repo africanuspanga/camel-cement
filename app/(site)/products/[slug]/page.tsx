@@ -67,7 +67,7 @@ export async function generateMetadata({
 export const revalidate = 300;
 
 const tabTriggerClasses =
-  "h-auto flex-none rounded-full px-5 py-2.5 text-sm font-bold text-concrete-800 data-active:bg-camel-green-700 data-active:text-white data-active:shadow-none";
+  "h-auto flex-none rounded-full px-5 py-2.5 text-sm font-bold text-concrete-800 data-active:bg-camel-black data-active:text-white data-active:shadow-none";
 
 export default async function ProductDetailPage({
   params,
@@ -134,13 +134,13 @@ export default async function ProductDetailPage({
           <Breadcrumb>
             <BreadcrumbList className="text-concrete-600">
               <BreadcrumbItem>
-                <BreadcrumbLink asChild className="hover:text-camel-green-700">
+                <BreadcrumbLink asChild className="hover:text-camel-black">
                   <Link href="/">Home</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />
               <BreadcrumbItem>
-                <BreadcrumbLink asChild className="hover:text-camel-green-700">
+                <BreadcrumbLink asChild className="hover:text-camel-black">
                   <Link href="/products">Products</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
@@ -176,7 +176,7 @@ export default async function ProductDetailPage({
               <h1 className="text-h1 text-balance text-concrete-950">
                 Camel Cement {product.friendlyName}
               </h1>
-              <p className="text-h3 text-camel-green-700">
+              <p className="text-h3 text-camel-black">
                 {product.tagline}
               </p>
               <p className="max-w-2xl text-lead text-concrete-800">
@@ -222,7 +222,7 @@ export default async function ProductDetailPage({
                 <Button
                   asChild
                   size="lg"
-                  className="h-12 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+                  className="h-12 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
                 >
                   <Link href={`/request-quote?product=${product.slug}`}>
                     Request a Quote
@@ -232,7 +232,7 @@ export default async function ProductDetailPage({
                   asChild
                   size="lg"
                   variant="outline"
-                  className="h-12 rounded-full border-camel-green-700 px-6 font-bold text-camel-green-700 hover:bg-camel-green-50 hover:text-camel-green-800"
+                  className="h-12 rounded-full border-camel-black px-6 font-bold text-camel-black hover:bg-camel-yellow-50 hover:text-camel-black"
                 >
                   <Link href={`/calculator?product=${product.slug}`}>
                     <CalculatorIcon aria-hidden="true" />
@@ -274,7 +274,7 @@ export default async function ProductDetailPage({
                       className="flex items-start gap-3 text-[15px] leading-relaxed text-concrete-800"
                     >
                       <CheckCircle2Icon
-                        className="mt-0.5 size-5 shrink-0 text-camel-green-700"
+                        className="mt-0.5 size-5 shrink-0 text-camel-black"
                         aria-hidden="true"
                       />
                       {feature}
@@ -295,7 +295,7 @@ export default async function ProductDetailPage({
                       key={application}
                       className="flex items-center gap-3 rounded-[18px] border border-concrete-200 bg-concrete-50 px-4 py-3.5 text-[15px] font-medium text-concrete-950"
                     >
-                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
                         <CheckIcon className="size-3.5" aria-hidden="true" />
                       </span>
                       {application}
@@ -337,7 +337,7 @@ export default async function ProductDetailPage({
                   in our{" "}
                   <Link
                     href="/resources"
-                    className="font-bold text-camel-green-700 underline underline-offset-4 hover:text-camel-green-800"
+                    className="font-bold text-camel-black underline underline-offset-4 hover:text-camel-black"
                   >
                     resource centre
                   </Link>
@@ -349,7 +349,7 @@ export default async function ProductDetailPage({
             <TabsContent value="storage">
               <div className="grid gap-6 lg:grid-cols-2">
                 <div className="rounded-[24px] border border-concrete-200 bg-white p-8 shadow-card md:p-10">
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                     <WarehouseIcon className="size-5.5" aria-hidden="true" />
                   </div>
                   <h2 className="mt-4 text-h3 text-concrete-950">
@@ -404,16 +404,16 @@ export default async function ProductDetailPage({
               <Link
                 key={action.label}
                 href={action.href}
-                className="group flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-5 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="group flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-5 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
-                <div className="flex size-10 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                <div className="flex size-10 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                   <action.icon className="size-5" aria-hidden="true" />
                 </div>
                 <span className="text-[15px] font-bold leading-snug text-concrete-950">
                   {action.label}
                 </span>
                 <ArrowRightIcon
-                  className="mt-auto size-4 text-concrete-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-camel-green-700"
+                  className="mt-auto size-4 text-concrete-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-camel-black"
                   aria-hidden="true"
                 />
               </Link>
@@ -433,7 +433,7 @@ export default async function ProductDetailPage({
             <Button
               asChild
               variant="outline"
-              className="rounded-full border-camel-green-700 font-bold text-camel-green-700 hover:bg-camel-green-50 hover:text-camel-green-800"
+              className="rounded-full border-camel-black font-bold text-camel-black hover:bg-camel-yellow-50 hover:text-camel-black"
             >
               <Link href="/products#compare">
                 Compare All Grades

@@ -100,9 +100,9 @@ export default function SustainabilityPage() {
             {focusAreas.map((area) => (
               <div
                 key={area.title}
-                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                   <area.icon className="size-5.5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold text-concrete-950">
@@ -125,8 +125,8 @@ export default function SustainabilityPage() {
             heading="Community and Sustainability Updates"
             body="Official initiatives are documented with their date, location, focus area, beneficiaries and supporting media, then published here once approved."
           />
-          <div className="flex flex-col items-center gap-5 rounded-[24px] border border-dashed border-camel-green-200 bg-white px-8 py-16 text-center shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
-            <div className="flex size-14 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
+          <div className="flex flex-col items-center gap-5 rounded-[24px] border border-dashed border-concrete-200 bg-white px-8 py-16 text-center shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
+            <div className="flex size-14 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
               <NewspaperIcon className="size-6" aria-hidden="true" />
             </div>
             <p className="max-w-xl text-balance text-lg font-bold text-concrete-950">

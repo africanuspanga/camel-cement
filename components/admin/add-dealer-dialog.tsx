@@ -71,7 +71,7 @@ export function AddDealerDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="h-10 rounded-full bg-camel-green-700 px-4 font-semibold hover:bg-camel-green-800">
+        <Button className="h-10 rounded-full bg-camel-black px-4 font-semibold hover:bg-concrete-800">
           <Plus className="size-4" aria-hidden />
           Add dealer
         </Button>
@@ -178,7 +178,7 @@ export function AddDealerDialog() {
           <Button
             onClick={submit}
             disabled={pending || !form.name || !form.region || !form.phone}
-            className="rounded-full bg-camel-green-700 hover:bg-camel-green-800"
+            className="rounded-full bg-camel-black hover:bg-concrete-800"
           >
             {pending ? "Saving…" : "Add dealer"}
           </Button>

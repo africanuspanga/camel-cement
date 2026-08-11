@@ -485,7 +485,7 @@ export default async function AdminOverviewPage({
                       </div>
                       <StatusBadge status={item.status} />
                       <ArrowUpRight
-                        className="size-4 shrink-0 text-concrete-400 transition-colors group-hover:text-camel-green-700"
+                        className="size-4 shrink-0 text-concrete-400 transition-colors group-hover:text-camel-black"
                         aria-hidden
                       />
                     </Link>
@@ -528,7 +528,7 @@ export default async function AdminOverviewPage({
                       </div>
                       <StatusBadge status={item.status} />
                       <ArrowUpRight
-                        className="size-4 shrink-0 text-concrete-400 transition-colors group-hover:text-camel-green-700"
+                        className="size-4 shrink-0 text-concrete-400 transition-colors group-hover:text-camel-black"
                         aria-hidden
                       />
                     </Link>

@@ -79,7 +79,7 @@ export default async function ArticlePage({
               <li>
                 <Link
                   href="/news"
-                  className="transition-colors hover:text-camel-green-700"
+                  className="transition-colors hover:text-camel-black"
                 >
                   News and Insights
                 </Link>
@@ -105,21 +105,21 @@ export default async function ArticlePage({
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-concrete-200 pt-5 text-sm font-semibold text-concrete-600">
             <span className="flex items-center gap-1.5">
               <UserIcon
-                className="size-4 text-camel-green-700"
+                className="size-4 text-camel-black"
                 aria-hidden="true"
               />
               {article.author}
             </span>
             <span className="flex items-center gap-1.5">
               <CalendarIcon
-                className="size-4 text-camel-green-700"
+                className="size-4 text-camel-black"
                 aria-hidden="true"
               />
               {formatDate(article.publishedAt)}
             </span>
             <span className="flex items-center gap-1.5">
               <ClockIcon
-                className="size-4 text-camel-green-700"
+                className="size-4 text-camel-black"
                 aria-hidden="true"
               />
               {article.readingMinutes} min read
@@ -184,7 +184,7 @@ export default async function ArticlePage({
               {related.map((item) => (
                 <article
                   key={item.slug}
-                  className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                  className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
                 >
                   <ArticleImage
                     src={item.image}
@@ -192,7 +192,7 @@ export default async function ArticlePage({
                     imgClassName="transition-transform duration-[220ms] group-hover:scale-[1.025]"
                   />
                   <div className="flex flex-1 flex-col gap-3 p-6">
-                    <p className="text-eyebrow text-camel-green-700">
+                    <p className="text-eyebrow text-camel-black">
                       {item.category}
                     </p>
                     <h3 className="text-lg font-bold leading-snug text-concrete-950">

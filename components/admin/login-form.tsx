@@ -87,7 +87,7 @@ export function LoginForm() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@amsonsgroup.net"
-            className="h-13 rounded-xl border-concrete-300 px-4 text-[15px] focus-visible:border-camel-green-700 focus-visible:ring-camel-green-700/25 focus-visible:ring-[3px]"
+            className="h-13 rounded-xl border-concrete-300 px-4 text-[15px] focus-visible:border-camel-black focus-visible:ring-camel-black/25 focus-visible:ring-[3px]"
           />
         </div>
         <div className="space-y-2">
@@ -103,14 +103,14 @@ export function LoginForm() {
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="••••••••••"
-              className="h-13 rounded-xl border-concrete-300 px-4 pr-12 text-[15px] focus-visible:border-camel-green-700 focus-visible:ring-camel-green-700/25 focus-visible:ring-[3px]"
+              className="h-13 rounded-xl border-concrete-300 px-4 pr-12 text-[15px] focus-visible:border-camel-black focus-visible:ring-camel-black/25 focus-visible:ring-[3px]"
             />
             <button
               type="button"
               onClick={() => setShowPassword((visible) => !visible)}
               aria-label={showPassword ? "Hide password" : "Show password"}
               aria-pressed={showPassword}
-              className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-camel-green-700"
+              className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-camel-black"
             >
               {showPassword ? (
                 <EyeOff className="size-4.5" aria-hidden />
@@ -123,7 +123,7 @@ export function LoginForm() {
         <Button
           type="submit"
           disabled={pending || !email || !password}
-          className="h-12 w-full rounded-full bg-camel-green-700 text-[15px] font-semibold text-white hover:bg-camel-green-800 focus-visible:ring-camel-green-700/40"
+          className="h-12 w-full rounded-full bg-camel-black text-[15px] font-semibold text-white hover:bg-concrete-800 focus-visible:ring-camel-black/40"
         >
           {pending ? "Signing in…" : "Sign in"}
         </Button>

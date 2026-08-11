@@ -103,7 +103,7 @@ export function ImportDealersDialog() {
             <a
               href="/templates/dealers-template.csv"
               download
-              className="font-semibold text-camel-green-700 underline underline-offset-2 hover:text-camel-green-800"
+              className="font-semibold text-camel-black underline underline-offset-2 hover:text-camel-black"
             >
               Download the template
               <Download className="ml-1 inline size-3.5" aria-hidden />
@@ -134,9 +134,9 @@ export function ImportDealersDialog() {
             <Label htmlFor="dealer-import-file">Spreadsheet</Label>
             <label
               htmlFor="dealer-import-file"
-              className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-concrete-300 bg-concrete-50 px-4 py-3 transition-colors hover:border-camel-green-400"
+              className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-concrete-300 bg-concrete-50 px-4 py-3 transition-colors hover:border-concrete-300"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-camel-yellow-50 text-camel-black">
                 <FileUp className="size-4.5" aria-hidden />
               </span>
               <span className="min-w-0 text-sm">
@@ -182,7 +182,7 @@ export function ImportDealersDialog() {
                   setOpen(false);
                   reset();
                 }}
-                className="rounded-full bg-camel-green-700 hover:bg-camel-green-800"
+                className="rounded-full bg-camel-black hover:bg-concrete-800"
               >
                 Done
               </Button>
@@ -200,7 +200,7 @@ export function ImportDealersDialog() {
               <Button
                 onClick={submit}
                 disabled={pending || !file}
-                className="rounded-full bg-camel-green-700 hover:bg-camel-green-800"
+                className="rounded-full bg-camel-black hover:bg-concrete-800"
               >
                 {pending ? "Importing…" : "Import dealers"}
               </Button>

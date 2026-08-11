@@ -79,7 +79,7 @@ export function ProductPriceField({
           type="submit"
           size="sm"
           disabled={!changed || pending}
-          className="h-10 shrink-0 rounded-full bg-camel-green-700 px-4 text-xs font-bold text-white hover:bg-camel-green-800"
+          className="h-10 shrink-0 rounded-full bg-camel-black px-4 text-xs font-bold text-white hover:bg-concrete-800"
         >
           {pending ? "Saving" : "Save"}
         </Button>

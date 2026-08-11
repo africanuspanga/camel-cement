@@ -66,7 +66,7 @@ export function MobileNav({ onDark = false }: { onDark?: boolean }) {
         <div className="space-y-3 border-t border-concrete-200 px-6 py-5">
           <Button
             asChild
-            className="h-12 w-full rounded-full bg-camel-green-700 font-bold text-white hover:bg-camel-green-800"
+            className="h-12 w-full rounded-full bg-camel-black font-bold text-white hover:bg-concrete-800"
           >
             <Link href="/request-quote" onClick={() => setOpen(false)}>
               Request a Quote
@@ -75,7 +75,7 @@ export function MobileNav({ onDark = false }: { onDark?: boolean }) {
           <Button
             asChild
             variant="outline"
-            className="h-12 w-full rounded-full border-camel-green-700 font-bold text-camel-green-700"
+            className="h-12 w-full rounded-full border-camel-black font-bold text-camel-black"
           >
             <Link href="/dealers" onClick={() => setOpen(false)}>
               Find a Dealer

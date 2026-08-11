@@ -107,8 +107,8 @@ export default async function GalleryPage({
                   className={cn(
                     "inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold transition-colors",
                     activeCategory === null
-                      ? "bg-camel-green-700 text-white"
-                      : "border border-concrete-200 bg-white text-concrete-800 hover:border-camel-green-700 hover:text-camel-green-700"
+                      ? "bg-camel-black text-white"
+                      : "border border-concrete-200 bg-white text-concrete-800 hover:border-camel-black hover:text-camel-black"
                   )}
                 >
                   All
@@ -122,8 +122,8 @@ export default async function GalleryPage({
                     className={cn(
                       "inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold transition-colors",
                       activeCategory === option
-                        ? "bg-camel-green-700 text-white"
-                        : "border border-concrete-200 bg-white text-concrete-800 hover:border-camel-green-700 hover:text-camel-green-700"
+                        ? "bg-camel-black text-white"
+                        : "border border-concrete-200 bg-white text-concrete-800 hover:border-camel-black hover:text-camel-black"
                     )}
                   >
                     {option}

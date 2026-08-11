@@ -196,7 +196,7 @@ export default async function QualityPage() {
                 className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                     <item.icon className="size-5.5" aria-hidden="true" />
                   </div>
                   <span className="text-2xl font-bold tabular-nums text-concrete-200">
@@ -227,7 +227,7 @@ export default async function QualityPage() {
             {certifications.map((cert) => (
               <div
                 key={cert.name}
-                className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
                 <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-concrete-50 p-5">
                   <Image
@@ -262,10 +262,10 @@ export default async function QualityPage() {
             {qualitySteps.map((step, index) => (
               <div
                 key={step.title}
-                className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                     <step.icon className="size-5.5" aria-hidden="true" />
                   </div>
                   <span className="text-eyebrow text-concrete-400">
@@ -300,11 +300,11 @@ export default async function QualityPage() {
                       href={`/api/resources/${doc.id}/download`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-camel-green-50"
+                      className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-camel-yellow-50"
                     >
                       <span className="flex min-w-0 items-center gap-3 font-medium text-concrete-950">
                         <FileTextIcon
-                          className="size-5 shrink-0 text-camel-green-700"
+                          className="size-5 shrink-0 text-camel-black"
                           aria-hidden="true"
                         />
                         <span className="min-w-0">
@@ -316,7 +316,7 @@ export default async function QualityPage() {
                         </span>
                       </span>
                       <ArrowRightIcon
-                        className="size-4 shrink-0 text-concrete-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-camel-green-700"
+                        className="size-4 shrink-0 text-concrete-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-camel-black"
                         aria-hidden="true"
                       />
                     </a>
@@ -326,17 +326,17 @@ export default async function QualityPage() {
                   <li key={item}>
                     <Link
                       href="/resources"
-                      className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-camel-green-50"
+                      className="group flex items-center justify-between gap-4 p-5 transition-colors hover:bg-camel-yellow-50"
                     >
                       <span className="flex items-center gap-3 font-medium text-concrete-950">
                         <FileTextIcon
-                          className="size-5 text-camel-green-700"
+                          className="size-5 text-camel-black"
                           aria-hidden="true"
                         />
                         {item}
                       </span>
                       <ArrowRightIcon
-                        className="size-4 text-concrete-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-camel-green-700"
+                        className="size-4 text-concrete-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-camel-black"
                         aria-hidden="true"
                       />
                     </Link>

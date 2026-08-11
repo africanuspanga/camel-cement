@@ -84,7 +84,7 @@ export default function ContactPage() {
                   key={card.title}
                   className="min-w-0 rounded-2xl bg-white p-6 shadow-card"
                 >
-                  <span className="flex size-11 items-center justify-center rounded-full bg-camel-green-100 text-camel-green-800">
+                  <span className="flex size-11 items-center justify-center rounded-full bg-camel-yellow-100 text-camel-black">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <h2 className="mt-4 font-bold text-concrete-950">
@@ -99,7 +99,7 @@ export default function ContactPage() {
                           // overflowing it.
                           <a
                             href={line.href}
-                            className="inline-block break-words py-2 font-medium text-camel-green-700 underline-offset-4 hover:underline"
+                            className="inline-block break-words py-2 font-medium text-camel-black underline-offset-4 hover:underline"
                           >
                             {line.label}
                           </a>
@@ -127,7 +127,7 @@ export default function ContactPage() {
               </div>
               <Button
                 asChild
-                className="h-11 shrink-0 rounded-full bg-camel-green-700 px-5 font-bold text-white hover:bg-camel-green-800"
+                className="h-11 shrink-0 rounded-full bg-camel-black px-5 font-bold text-white hover:bg-concrete-800"
               >
                 <a
                   href={site.mapDirectionsUrl}
@@ -149,7 +149,7 @@ export default function ContactPage() {
           </div>
 
           {/* Social */}
-          <div className="mt-12 rounded-[24px] bg-camel-green-900 p-8 text-white shadow-card md:p-10">
+          <div className="mt-12 rounded-[24px] bg-concrete-900 p-8 text-white shadow-card md:p-10">
             <h2 className="text-h3 text-white">Follow Camel Cement</h2>
             <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-white/76">
               Product updates, project stories and company news from our team.

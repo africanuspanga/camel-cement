@@ -39,7 +39,7 @@ function Thumbnail({ item }: { item: AdminGalleryItem }) {
 
   if (!imageSrc) {
     return (
-      <div className="absolute inset-0 flex items-center justify-center bg-camel-green-900">
+      <div className="absolute inset-0 flex items-center justify-center bg-concrete-900">
         <FilmIcon className="size-6 text-camel-yellow-500" aria-hidden />
       </div>
     );
@@ -114,7 +114,7 @@ export function GalleryItemCard({ item }: { item: AdminGalleryItem }) {
           <p className="truncate text-sm font-semibold text-foreground">
             {item.title}
           </p>
-          <p className="mt-0.5 text-xs font-medium tracking-wide text-camel-green-700 uppercase">
+          <p className="mt-0.5 text-xs font-medium tracking-wide text-camel-black uppercase">
             {item.category}
           </p>
         </div>
@@ -125,7 +125,7 @@ export function GalleryItemCard({ item }: { item: AdminGalleryItem }) {
               disabled={pending || deleting}
               aria-label={`${item.title} visible in the public gallery`}
               onCheckedChange={togglePublished}
-              className="data-[state=checked]:bg-camel-green-700"
+              className="data-[state=checked]:bg-camel-black"
             />
             <span className="text-xs font-medium text-muted-foreground">
               {published ? "Live" : "Hidden"}

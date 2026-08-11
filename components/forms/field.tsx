@@ -7,13 +7,13 @@ import { Label } from "@/components/ui/label";
  */
 
 export const fieldInputClass =
-  "h-13 rounded-xl border-concrete-300 bg-white px-3.5 text-base text-concrete-950 focus-visible:border-camel-green-700 focus-visible:ring-[4px] focus-visible:ring-camel-green-700/12 aria-invalid:border-red-600 aria-invalid:ring-red-600/15";
+  "h-13 rounded-xl border-concrete-300 bg-white px-3.5 text-base text-concrete-950 focus-visible:border-camel-black focus-visible:ring-[4px] focus-visible:ring-camel-black/12 aria-invalid:border-red-600 aria-invalid:ring-red-600/15";
 
 export const fieldSelectTriggerClass =
-  "h-13 w-full rounded-xl border-concrete-300 bg-white px-3.5 text-base text-concrete-950 data-[size=default]:h-13 focus-visible:border-camel-green-700 focus-visible:ring-[4px] focus-visible:ring-camel-green-700/12 aria-invalid:border-red-600 aria-invalid:ring-red-600/15";
+  "h-13 w-full rounded-xl border-concrete-300 bg-white px-3.5 text-base text-concrete-950 data-[size=default]:h-13 focus-visible:border-camel-black focus-visible:ring-[4px] focus-visible:ring-camel-black/12 aria-invalid:border-red-600 aria-invalid:ring-red-600/15";
 
 export const fieldTextareaClass =
-  "min-h-33 rounded-xl border-concrete-300 bg-white px-3.5 py-3 text-base text-concrete-950 focus-visible:border-camel-green-700 focus-visible:ring-[4px] focus-visible:ring-camel-green-700/12 aria-invalid:border-red-600 aria-invalid:ring-red-600/15 resize-y";
+  "min-h-33 rounded-xl border-concrete-300 bg-white px-3.5 py-3 text-base text-concrete-950 focus-visible:border-camel-black focus-visible:ring-[4px] focus-visible:ring-camel-black/12 aria-invalid:border-red-600 aria-invalid:ring-red-600/15 resize-y";
 
 export function FieldLabel({
   htmlFor,

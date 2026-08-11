@@ -118,7 +118,7 @@ export function AdminHeader({
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label="Account menu"
-            className="flex size-9 items-center justify-center rounded-full bg-camel-green-900 text-xs font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-camel-green-700 focus-visible:ring-offset-2"
+            className="flex size-9 items-center justify-center rounded-full bg-concrete-900 text-xs font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-camel-black focus-visible:ring-offset-2"
           >
             {initials(userName || userEmail)}
           </DropdownMenuTrigger>

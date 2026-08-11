@@ -251,7 +251,7 @@ function OptionCards<T extends string>({
         <Label
           key={option.value}
           htmlFor={`${name}-${option.value}`}
-          className="flex cursor-pointer items-start gap-3.5 rounded-[18px] border border-concrete-200 bg-white p-5 text-[15px] font-semibold leading-snug text-concrete-950 transition-all duration-[140ms] hover:border-camel-green-200 hover:bg-camel-green-50/40 has-[[data-state=checked]]:border-camel-green-700 has-[[data-state=checked]]:bg-camel-green-50 has-[[data-state=checked]]:shadow-card"
+          className="flex cursor-pointer items-start gap-3.5 rounded-[18px] border border-concrete-200 bg-white p-5 text-[15px] font-semibold leading-snug text-concrete-950 transition-all duration-[140ms] hover:border-concrete-200 hover:bg-camel-yellow-50/40 has-[[data-state=checked]]:border-camel-black has-[[data-state=checked]]:bg-camel-yellow-50 has-[[data-state=checked]]:shadow-card"
         >
           <RadioGroupItem
             id={`${name}-${option.value}`}
@@ -321,7 +321,7 @@ export function ProductFinder({
     <div className="mx-auto max-w-3xl">
       {/* Progress */}
       <div className="space-y-3">
-        <p className="text-label text-camel-green-700">
+        <p className="text-label text-camel-black">
           Step {step + 1} of {TOTAL_STEPS}
         </p>
         <div
@@ -336,7 +336,7 @@ export function ProductFinder({
             <span
               key={i}
               className={`h-1.5 flex-1 rounded-full transition-colors duration-[220ms] ${
-                i <= step ? "bg-camel-green-700" : "bg-concrete-200"
+                i <= step ? "bg-camel-black" : "bg-concrete-200"
               }`}
             />
           ))}
@@ -427,7 +427,7 @@ export function ProductFinder({
             type="button"
             disabled={!canContinue}
             onClick={() => setStep((s) => Math.min(TOTAL_STEPS - 1, s + 1))}
-            className="h-12 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+            className="h-12 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
           >
             Continue
             <ArrowRightIcon aria-hidden="true" />
@@ -437,7 +437,7 @@ export function ProductFinder({
             type="button"
             disabled={!canContinue}
             onClick={() => setShowResult(true)}
-            className="h-12 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+            className="h-12 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
           >
             See My Recommendation
             <ArrowRightIcon aria-hidden="true" />
@@ -492,7 +492,7 @@ function FinderResult({
 
         <div className="space-y-8">
           <div className="space-y-3">
-            <p className="text-eyebrow text-camel-green-700">
+            <p className="text-eyebrow text-camel-black">
               Our Recommendation
             </p>
             <h2 className="text-h2 text-balance text-concrete-950">
@@ -514,7 +514,7 @@ function FinderResult({
                   className="flex items-start gap-3 text-[15px] leading-relaxed text-concrete-800"
                 >
                   <CheckCircle2Icon
-                    className="mt-0.5 size-5 shrink-0 text-camel-green-700"
+                    className="mt-0.5 size-5 shrink-0 text-camel-black"
                     aria-hidden="true"
                   />
                   {reason}
@@ -540,7 +540,7 @@ function FinderResult({
           <div className="flex flex-wrap gap-3 border-t border-concrete-200 pt-7">
             <Button
               asChild
-              className="h-12 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+              className="h-12 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
             >
               <Link href={`/products/${product.slug}`}>
                 View Product Details
@@ -559,7 +559,7 @@ function FinderResult({
             <Button
               asChild
               variant="outline"
-              className="h-12 rounded-full border-camel-green-700 px-6 font-bold text-camel-green-700 hover:bg-camel-green-50 hover:text-camel-green-800"
+              className="h-12 rounded-full border-camel-black px-6 font-bold text-camel-black hover:bg-camel-yellow-50 hover:text-camel-black"
             >
               <Link href={`/request-quote?product=${product.slug}`}>
                 Request a Quotation

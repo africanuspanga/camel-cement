@@ -398,10 +398,10 @@ export function ContactForm() {
                 <label
                   key={method}
                   className={cn(
-                    "flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors has-[:focus-visible]:ring-[4px] has-[:focus-visible]:ring-camel-green-700/25",
+                    "flex min-h-11 cursor-pointer items-center rounded-full border px-4 py-2.5 text-sm font-semibold transition-colors has-[:focus-visible]:ring-[4px] has-[:focus-visible]:ring-camel-black/25",
                     selected
-                      ? "border-camel-green-700 bg-camel-green-700 text-white"
-                      : "border-concrete-300 bg-white text-concrete-800 hover:border-camel-green-600"
+                      ? "border-camel-black bg-camel-black text-white"
+                      : "border-concrete-300 bg-white text-concrete-800 hover:border-camel-black"
                   )}
                 >
                   <input
@@ -447,7 +447,7 @@ export function ContactForm() {
         <Button
           type="submit"
           disabled={submitting}
-          className="h-12 rounded-full bg-camel-green-700 px-7 font-bold text-white hover:bg-camel-green-800"
+          className="h-12 rounded-full bg-camel-black px-7 font-bold text-white hover:bg-concrete-800"
         >
           {submitting ? "Sending..." : "Send enquiry"}
         </Button>

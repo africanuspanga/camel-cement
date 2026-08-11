@@ -201,9 +201,9 @@ export default async function ResourcesPage({
               <Link
                 key={tile.title}
                 href={tile.href}
-                className="group flex flex-col gap-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-camel-green-200 hover:shadow-card"
+                className="group flex flex-col gap-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                   <tile.icon className="size-5.5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold text-concrete-950">
@@ -212,7 +212,7 @@ export default async function ResourcesPage({
                 <p className="text-[15px] leading-relaxed text-concrete-800">
                   {tile.body}
                 </p>
-                <p className="mt-auto flex items-center gap-1.5 pt-2 text-sm font-bold text-camel-green-700">
+                <p className="mt-auto flex items-center gap-1.5 pt-2 text-sm font-bold text-camel-black">
                   {tile.cta}
                   <ArrowRightIcon
                     className="size-4 transition-transform duration-150 group-hover:translate-x-1"
@@ -259,8 +259,8 @@ export default async function ResourcesPage({
               className={cn(
                 "rounded-full border px-4 py-2 text-sm font-bold transition-colors",
                 !category
-                  ? "border-camel-green-700 bg-camel-green-700 text-white"
-                  : "border-concrete-200 bg-white text-concrete-800 hover:border-camel-green-200 hover:text-camel-green-700"
+                  ? "border-camel-black bg-camel-black text-white"
+                  : "border-concrete-200 bg-white text-concrete-800 hover:border-concrete-200 hover:text-camel-black"
               )}
             >
               All resources
@@ -272,8 +272,8 @@ export default async function ResourcesPage({
                 className={cn(
                   "rounded-full border px-4 py-2 text-sm font-bold transition-colors",
                   category === c
-                    ? "border-camel-green-700 bg-camel-green-700 text-white"
-                    : "border-concrete-200 bg-white text-concrete-800 hover:border-camel-green-200 hover:text-camel-green-700"
+                    ? "border-camel-black bg-camel-black text-white"
+                    : "border-concrete-200 bg-white text-concrete-800 hover:border-concrete-200 hover:text-camel-black"
                 )}
               >
                 {c}
@@ -284,7 +284,7 @@ export default async function ResourcesPage({
           {/* Results */}
           {resources.length === 0 ? (
             <div className="flex flex-col items-center gap-5 rounded-[24px] border border-dashed border-concrete-300 bg-concrete-50 px-8 py-16 text-center">
-              <div className="flex size-14 items-center justify-center rounded-full bg-white text-camel-green-700 shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
+              <div className="flex size-14 items-center justify-center rounded-full bg-white text-camel-black shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
                 <FolderOpenIcon className="size-6" aria-hidden="true" />
               </div>
               <p className="max-w-xl text-balance text-lg font-bold text-concrete-950">
@@ -293,7 +293,7 @@ export default async function ResourcesPage({
               </p>
               <Button
                 asChild
-                className="h-12 rounded-full bg-camel-green-700 px-6 font-bold text-white hover:bg-camel-green-800"
+                className="h-12 rounded-full bg-camel-black px-6 font-bold text-white hover:bg-concrete-800"
               >
                 <Link href="/contact">
                   Contact the Technical Team
@@ -312,7 +312,7 @@ export default async function ResourcesPage({
                     className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex size-11 items-center justify-center rounded-xl bg-camel-green-50 text-camel-green-700">
+                      <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
                         <Icon className="size-5.5" aria-hidden="true" />
                       </div>
                       {resource.category ? (
@@ -354,7 +354,7 @@ export default async function ResourcesPage({
                         <Button
                           asChild
                           size="sm"
-                          className="h-10 rounded-full bg-camel-green-700 px-5 font-bold text-white hover:bg-camel-green-800"
+                          className="h-10 rounded-full bg-camel-black px-5 font-bold text-white hover:bg-concrete-800"
                         >
                           <a
                             href={`/api/resources/${resource.id}/download`}

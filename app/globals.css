@@ -48,29 +48,46 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* ── Camel Cement brand scales ─────────────────────────────── */
-  --color-camel-green-50: #ecf8f0;
-  --color-camel-green-100: #d7f0e0;
-  --color-camel-green-200: #a9dfc0;
-  --color-camel-green-600: #008519;
-  --color-camel-green-700: #00872c;
-  --color-camel-green-800: #005e20;
-  --color-camel-green-900: #004d1a;
-  --color-camel-green-950: #003a14;
-  --color-camel-yellow-50: #fff8e5;
-  --color-camel-yellow-100: #ffe9ad;
-  --color-camel-yellow-200: #ffd978;
-  --color-camel-yellow-500: #ffac00;
-  --color-camel-yellow-600: #d99000;
-  --color-camel-yellow-700: #b97800;
-  --color-concrete-50: #f8f7f2;
-  --color-concrete-100: #f1f2ef;
-  --color-concrete-200: #e4e6e3;
-  --color-concrete-300: #d1d5d2;
-  --color-concrete-400: #aeb4af;
-  --color-concrete-600: #6b716c;
-  --color-concrete-800: #3f443f;
-  --color-concrete-950: #20231f;
+  /* ── Camel Cement brand scales ─────────────────────────────
+     The palette comes from the Camel Cement logo itself:
+       #fcaf17 yellow · #231f20 black · #949599 grey
+     Green belongs to the Amsons Group mark, not to Camel Cement,
+     and is no longer used as site chrome. It survives in exactly
+     two places: PowerCrete's product colour (it is the bag) and
+     the semantic success state, which users read as meaning
+     rather than as branding.
+
+     Black leads, yellow accents, grey carries the structure.
+     Yellow is only 1.9:1 on white, so it never carries text on a
+     light surface — pair it with --color-camel-black (8.7:1), or
+     reach for camel-yellow-800 when you need warm *text*.        */
+  --color-camel-black: #231f20;
+  /* One step below the brand black, for the footer's bottom strip and any
+     other place that needs to read as "deeper than black". */
+  --color-camel-black-deep: #171415;
+  --color-camel-yellow-50: #fff8e8;
+  --color-camel-yellow-100: #ffecc2;
+  --color-camel-yellow-200: #ffdc8f;
+  --color-camel-yellow-300: #fdc94f;
+  --color-camel-yellow-400: #fcbb2e;
+  --color-camel-yellow-500: #fcaf17;
+  --color-camel-yellow-600: #e09708;
+  --color-camel-yellow-700: #b87a04;
+  --color-camel-yellow-800: #9a6600;
+  /* Neutral ramp derived from the brand grey (500), closing on the
+     brand black (950), so both brand colours are steps in one family.
+     600 is the lightest step that passes AA as body text on white. */
+  --color-concrete-50: #f7f7f8;
+  --color-concrete-100: #eff0f1;
+  --color-concrete-200: #dfe0e3;
+  --color-concrete-300: #c6c8cc;
+  --color-concrete-400: #a8aab0;
+  --color-concrete-500: #949599;
+  --color-concrete-600: #6f7178;
+  --color-concrete-700: #5a5c62;
+  --color-concrete-800: #45474b;
+  --color-concrete-900: #2f3134;
+  --color-concrete-950: #231f20;
   --color-product-powercrete: #0b7a3b;
   --color-product-powercem: #dc2b26;
   --color-product-supaimara: #1c1a18;
@@ -78,48 +95,50 @@
   --color-product-ngamia: #21286b;
   --color-product-imaraplus: #a31739;
   --color-product-duramax: #6b2a6b;
+  /* Semantic states stay green/red: users read these as meaning,
+     not as branding. Not part of the brand palette. */
   --color-success: #00872c;
-  --color-warning: #b97800;
+  --color-warning: #9a6600;
   --color-error: #c62828;
   --color-info: #1769aa;
 }
 
 :root {
-  /* Surfaces: warm concrete canvas, white cards */
-  --background: #f8f7f2;
-  --foreground: #20231f;
+  /* Surfaces: cool concrete canvas, white cards */
+  --background: #f7f7f8;
+  --foreground: #231f20;
   --card: #ffffff;
-  --card-foreground: #20231f;
+  --card-foreground: #231f20;
   --popover: #ffffff;
-  --popover-foreground: #20231f;
-  /* Brand green as primary action color */
-  --primary: #00872c;
+  --popover-foreground: #231f20;
+  /* Brand black as primary action color, yellow as the accent */
+  --primary: #231f20;
   --primary-foreground: #ffffff;
-  --secondary: #f1f2ef;
-  --secondary-foreground: #20231f;
-  --muted: #f1f2ef;
-  --muted-foreground: #5f665f;
-  --accent: #ecf8f0;
-  --accent-foreground: #005e20;
+  --secondary: #eff0f1;
+  --secondary-foreground: #231f20;
+  --muted: #eff0f1;
+  --muted-foreground: #6f7178;
+  --accent: #fff8e8;
+  --accent-foreground: #231f20;
   --destructive: #c62828;
-  --border: #e4e6e3;
-  --input: #d1d5d2;
-  --ring: #00872c;
-  --chart-1: #00872c;
-  --chart-2: #ffac00;
-  --chart-3: #005e20;
-  --chart-4: #a9dfc0;
-  --chart-5: #6b716c;
+  --border: #dfe0e3;
+  --input: #c6c8cc;
+  --ring: #231f20;
+  --chart-1: #231f20;
+  --chart-2: #fcaf17;
+  --chart-3: #6f7178;
+  --chart-4: #c6c8cc;
+  --chart-5: #b87a04;
   --radius: 0.75rem;
-  /* Admin sidebar: deep green */
-  --sidebar: #004d1a;
+  /* Admin sidebar: brand black, yellow active state */
+  --sidebar: #231f20;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #ffac00;
-  --sidebar-primary-foreground: #171717;
-  --sidebar-accent: #005e20;
+  --sidebar-primary: #fcaf17;
+  --sidebar-primary-foreground: #231f20;
+  --sidebar-accent: #2f3134;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #005e20;
-  --sidebar-ring: #ffac00;
+  --sidebar-border: #45474b;
+  --sidebar-ring: #fcaf17;
 
   /* Motion tokens */
   --motion-fast: 140ms;
@@ -130,45 +149,46 @@
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
   /* Shadows */
-  --shadow-surface: 0 1px 2px rgba(20, 31, 23, 0.05);
-  --shadow-card: 0 8px 24px rgba(20, 31, 23, 0.08);
-  --shadow-raised: 0 16px 40px rgba(20, 31, 23, 0.12);
-  --shadow-modal: 0 28px 80px rgba(7, 25, 13, 0.22);
-  --shadow-ai: 0 10px 24px rgba(0, 77, 26, 0.24), 0 2px 8px rgba(0, 0, 0, 0.16);
+  --shadow-surface: 0 1px 2px rgba(35, 31, 32, 0.06);
+  --shadow-card: 0 8px 24px rgba(35, 31, 32, 0.09);
+  --shadow-raised: 0 16px 40px rgba(35, 31, 32, 0.13);
+  --shadow-modal: 0 28px 80px rgba(35, 31, 32, 0.24);
+  --shadow-ai: 0 10px 24px rgba(35, 31, 32, 0.28), 0 2px 8px rgba(0, 0, 0, 0.16);
 }
 
 .dark {
-  --background: #10140f;
-  --foreground: #f8f7f2;
-  --card: #181d17;
-  --card-foreground: #f8f7f2;
-  --popover: #181d17;
-  --popover-foreground: #f8f7f2;
-  --primary: #2aa04f;
-  --primary-foreground: #ffffff;
-  --secondary: #20261f;
-  --secondary-foreground: #f8f7f2;
-  --muted: #20261f;
-  --muted-foreground: #aeb4af;
-  --accent: #16301d;
-  --accent-foreground: #a9dfc0;
+  --background: #131315;
+  --foreground: #f7f7f8;
+  --card: #1b1c1f;
+  --card-foreground: #f7f7f8;
+  --popover: #1b1c1f;
+  --popover-foreground: #f7f7f8;
+  /* Primary inverts to yellow here — black on black cannot carry an action */
+  --primary: #fcaf17;
+  --primary-foreground: #231f20;
+  --secondary: #26282b;
+  --secondary-foreground: #f7f7f8;
+  --muted: #26282b;
+  --muted-foreground: #a8aab0;
+  --accent: #3a2c08;
+  --accent-foreground: #fdc94f;
   --destructive: #e05252;
   --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.15);
-  --ring: #2aa04f;
-  --chart-1: #2aa04f;
-  --chart-2: #ffac00;
-  --chart-3: #a9dfc0;
-  --chart-4: #005e20;
-  --chart-5: #6b716c;
-  --sidebar: #003a14;
+  --ring: #fcaf17;
+  --chart-1: #fcaf17;
+  --chart-2: #a8aab0;
+  --chart-3: #fdc94f;
+  --chart-4: #6f7178;
+  --chart-5: #dfe0e3;
+  --sidebar: #1b1c1f;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #ffac00;
-  --sidebar-primary-foreground: #171717;
-  --sidebar-accent: #004d1a;
+  --sidebar-primary: #fcaf17;
+  --sidebar-primary-foreground: #231f20;
+  --sidebar-accent: #2f3134;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #004d1a;
-  --sidebar-ring: #ffac00;
+  --sidebar-border: #45474b;
+  --sidebar-ring: #fcaf17;
 }
 
 @layer base {
@@ -184,8 +204,8 @@
     font-size: 17px;
   }
   ::selection {
-    background: #ffe9ad;
-    color: #20231f;
+    background: #ffecc2;
+    color: #231f20;
   }
   /* iOS Safari zooms into inputs below 16px; keep form text >= 16px on touch screens */
   @media (max-width: 767px) {
@@ -196,7 +216,7 @@
     }
   }
   :focus-visible {
-    outline: 3px solid rgba(255, 172, 0, 0.85);
+    outline: 3px solid rgba(252, 175, 23, 0.9);
     outline-offset: 3px;
   }
 }

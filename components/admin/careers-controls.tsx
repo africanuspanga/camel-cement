@@ -78,7 +78,7 @@ export function NewVacancyDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="h-10 rounded-full bg-camel-green-700 px-4 font-semibold hover:bg-camel-green-800">
+        <Button className="h-10 rounded-full bg-camel-black px-4 font-semibold hover:bg-concrete-800">
           <Plus className="size-4" aria-hidden />
           New vacancy
         </Button>
@@ -183,7 +183,7 @@ export function NewVacancyDialog() {
             disabled={
               pending || !form.title || !form.department || !form.location
             }
-            className="rounded-full bg-camel-green-700 hover:bg-camel-green-800"
+            className="rounded-full bg-camel-black hover:bg-concrete-800"
           >
             {pending ? "Saving…" : "Create vacancy"}
           </Button>
@@ -229,7 +229,7 @@ export function VacancyPublishSwitch({
             }
           });
         }}
-        className="data-[state=checked]:bg-camel-green-700"
+        className="data-[state=checked]:bg-camel-black"
       />
       <span className="text-xs font-medium text-muted-foreground">
         {checked ? "Live" : "Draft"}

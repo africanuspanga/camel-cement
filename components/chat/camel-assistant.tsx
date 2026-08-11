@@ -114,7 +114,7 @@ export function CamelAssistant() {
       >
         <span
           className={cn(
-            "rounded-full bg-camel-green-900 px-3.5 py-1.5 text-xs font-bold text-white shadow-card transition-opacity",
+            "rounded-full bg-concrete-900 px-3.5 py-1.5 text-xs font-bold text-white shadow-card transition-opacity",
             open && "opacity-0"
           )}
         >
@@ -139,7 +139,7 @@ export function CamelAssistant() {
           className="fixed inset-0 z-[59] flex flex-col overflow-hidden bg-white shadow-raised md:inset-auto md:bottom-24 md:right-7 md:h-[min(680px,78vh)] md:w-[400px] md:rounded-[20px] md:border md:border-concrete-200"
         >
           {/* Header */}
-          <div className="flex items-center gap-3 bg-camel-green-900 px-5 py-4 text-white">
+          <div className="flex items-center gap-3 bg-concrete-900 px-5 py-4 text-white">
             <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-camel-yellow-500">
               <Image
                 src="/camel-icon.png"
@@ -154,7 +154,7 @@ export function CamelAssistant() {
               <p className="flex items-center gap-1.5 text-xs text-white/76">
                 <span
                   aria-hidden="true"
-                  className="size-1.5 rounded-full bg-camel-green-200"
+                  className="size-1.5 rounded-full bg-camel-yellow-200"
                 />
                 Online 24/7
               </p>
@@ -182,10 +182,10 @@ export function CamelAssistant() {
                     key={action.label}
                     type="button"
                     onClick={() => send(action.label)}
-                    className="flex items-center gap-1.5 rounded-full border border-camel-green-200 bg-white px-3 py-2 text-[13px] font-semibold text-camel-green-800 transition-colors hover:bg-camel-green-50"
+                    className="flex items-center gap-1.5 rounded-full border border-concrete-200 bg-white px-3 py-2 text-[13px] font-semibold text-camel-black transition-colors hover:bg-camel-yellow-50"
                   >
                     <action.icon
-                      className="size-3.5 text-camel-green-700"
+                      className="size-3.5 text-camel-black"
                       aria-hidden="true"
                     />
                     {action.label}
@@ -196,7 +196,7 @@ export function CamelAssistant() {
             {messages.map((message, i) =>
               message.role === "user" ? (
                 <div key={i} className="flex justify-end">
-                  <p className="max-w-[85%] whitespace-pre-wrap rounded-[14px_14px_4px_14px] bg-camel-green-700 px-4 py-2.5 text-[15px] leading-relaxed text-white">
+                  <p className="max-w-[85%] whitespace-pre-wrap rounded-[14px_14px_4px_14px] bg-camel-black px-4 py-2.5 text-[15px] leading-relaxed text-white">
                     {message.content}
                   </p>
                 </div>
@@ -229,14 +229,14 @@ export function CamelAssistant() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask in English, Kiswahili or 中文..."
               aria-label="Message the Camel Build Assistant"
-              className="h-11 flex-1 rounded-full border border-concrete-300 bg-white px-4 text-[15px] outline-none transition-shadow focus:border-camel-green-700 focus:shadow-[0_0_0_4px_rgba(0,135,44,0.12)]"
+              className="h-11 flex-1 rounded-full border border-concrete-300 bg-white px-4 text-[15px] outline-none transition-shadow focus:border-camel-black focus:shadow-[0_0_0_4px_rgba(0,135,44,0.12)]"
             />
             <Button
               type="submit"
               size="icon"
               disabled={streaming || !input.trim()}
               aria-label="Send message"
-              className="size-11 shrink-0 rounded-full bg-camel-green-700 text-white hover:bg-camel-green-800"
+              className="size-11 shrink-0 rounded-full bg-camel-black text-white hover:bg-concrete-800"
             >
               <SendIcon className="size-4.5" aria-hidden="true" />
             </Button>

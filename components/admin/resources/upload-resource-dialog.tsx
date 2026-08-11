@@ -144,7 +144,7 @@ export function UploadResourceDialog() {
       }}
     >
       <DialogTrigger asChild>
-        <Button className="h-10 rounded-full bg-camel-green-700 px-4 font-semibold hover:bg-camel-green-800">
+        <Button className="h-10 rounded-full bg-camel-black px-4 font-semibold hover:bg-concrete-800">
           <Upload className="size-4" aria-hidden />
           Upload document
         </Button>
@@ -163,9 +163,9 @@ export function UploadResourceDialog() {
             <Label htmlFor="resource-file">File</Label>
             <label
               htmlFor="resource-file"
-              className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-concrete-300 bg-concrete-50 px-4 py-3 transition-colors hover:border-camel-green-400"
+              className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-concrete-300 bg-concrete-50 px-4 py-3 transition-colors hover:border-concrete-300"
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-camel-yellow-50 text-camel-black">
                 <FileUp className="size-4.5" aria-hidden />
               </span>
               <span className="min-w-0 text-sm">
@@ -319,7 +319,7 @@ export function UploadResourceDialog() {
           <Button
             onClick={submit}
             disabled={pending || !file || !form.title.trim() || !form.category}
-            className="rounded-full bg-camel-green-700 hover:bg-camel-green-800"
+            className="rounded-full bg-camel-black hover:bg-concrete-800"
           >
             {pending ? "Uploading…" : "Upload document"}
           </Button>
