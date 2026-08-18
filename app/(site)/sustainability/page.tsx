@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
+import { FeatureRows } from "@/components/site/feature-rows";
 import { ComingSoonImage } from "@/components/site/coming-soon-image";
 import { Button } from "@/components/ui/button";
 import {
@@ -83,7 +84,7 @@ export default function SustainabilityPage() {
           />
           <ComingSoonImage
             label="Operations photography coming soon"
-            className="aspect-[4/3] rounded-[24px]"
+            className="aspect-[4/3] rounded-2xl"
           />
         </div>
       </Section>
@@ -96,24 +97,7 @@ export default function SustainabilityPage() {
             heading="Where We Direct Our Effort"
             align="center"
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {focusAreas.map((area) => (
-              <div
-                key={area.title}
-                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
-              >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
-                  <area.icon className="size-5.5" aria-hidden="true" />
-                </div>
-                <h3 className="text-lg font-bold text-concrete-950">
-                  {area.title}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-concrete-800">
-                  {area.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FeatureRows items={focusAreas} columns={3} />
         </div>
       </Section>
 
@@ -125,8 +109,8 @@ export default function SustainabilityPage() {
             heading="Community and Sustainability Updates"
             body="Official initiatives are documented with their date, location, focus area, beneficiaries and supporting media, then published here once approved."
           />
-          <div className="flex flex-col items-center gap-5 rounded-[24px] border border-dashed border-concrete-200 bg-white px-8 py-16 text-center shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
-            <div className="flex size-14 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
+          <div className="flex flex-col items-center gap-5 rounded-2xl border border-dashed border-concrete-200 bg-white px-8 py-16 text-center shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
+            <div className="flex size-14 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
               <NewspaperIcon className="size-6" aria-hidden="true" />
             </div>
             <p className="max-w-xl text-balance text-lg font-bold text-concrete-950">
@@ -143,7 +127,7 @@ export default function SustainabilityPage() {
       </Section>
 
       {/* CTA */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark

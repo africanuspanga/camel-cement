@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
+import { FeatureRows } from "@/components/site/feature-rows";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRightIcon,
@@ -130,7 +131,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <div className="relative overflow-hidden rounded-[24px] shadow-card">
+          <div className="relative overflow-hidden rounded-2xl shadow-card">
             <Image
               src="/about-us.png"
               alt="Camel Cement team and manufacturing operations in Mbagala, Dar es Salaam"
@@ -175,7 +176,7 @@ export default function AboutPage() {
       {/* Vision and mission */}
       <Section surface="wash">
         <div className="container-site grid gap-6 lg:grid-cols-2">
-          <div className="flex flex-col gap-6 rounded-[24px] bg-concrete-900 p-8 text-white shadow-card md:p-10">
+          <div className="flex flex-col gap-6 rounded-2xl bg-concrete-900 p-8 text-white shadow-card md:p-10">
             <div className="flex items-center gap-3">
               <div className="flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-camel-yellow-500">
                 <CompassIcon className="size-5.5" aria-hidden="true" />
@@ -188,7 +189,7 @@ export default function AboutPage() {
               cares for all its stakeholders.
             </p>
           </div>
-          <div className="flex flex-col gap-6 rounded-[24px] bg-concrete-900 p-8 text-white shadow-card md:p-10">
+          <div className="flex flex-col gap-6 rounded-2xl bg-concrete-900 p-8 text-white shadow-card md:p-10">
             <div className="flex items-center gap-3">
               <div className="flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-camel-yellow-500">
                 <TargetIcon className="size-5.5" aria-hidden="true" />
@@ -212,24 +213,7 @@ export default function AboutPage() {
             heading="The Principles Behind Every Bag"
             align="center"
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {coreValues.map((value) => (
-              <div
-                key={value.title}
-                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
-              >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
-                  <value.icon className="size-5.5" aria-hidden="true" />
-                </div>
-                <h3 className="text-lg font-bold text-concrete-950">
-                  {value.title}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-concrete-800">
-                  {value.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FeatureRows items={coreValues} columns={3} />
         </div>
       </Section>
 
@@ -240,34 +224,12 @@ export default function AboutPage() {
             eyebrow="Why Camel Cement"
             heading="What Makes Us Different"
           />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {differentiators.map((item, index) => (
-              <div
-                key={item.title}
-                className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
-                    <item.icon className="size-5.5" aria-hidden="true" />
-                  </div>
-                  <span className="text-2xl font-bold tabular-nums text-concrete-200">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="text-lg font-bold text-concrete-950">
-                  {item.title}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-concrete-800">
-                  {item.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FeatureRows items={differentiators} columns={3} />
         </div>
       </Section>
 
       {/* Closing CTA */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark

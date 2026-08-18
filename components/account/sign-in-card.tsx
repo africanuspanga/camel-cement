@@ -48,8 +48,8 @@ export function SignInCard() {
 
   if (status === "sent") {
     return (
-      <div className="rounded-[24px] border border-concrete-200 bg-white p-8 text-center shadow-card">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
+      <div className="rounded-2xl border border-concrete-200 bg-white p-8 text-center shadow-card">
+        <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
           <CheckCircle2Icon className="size-7" aria-hidden="true" />
         </div>
         <h2 className="mt-5 text-h3 text-concrete-950">Check your email</h2>
@@ -73,9 +73,9 @@ export function SignInCard() {
   return (
     <form
       onSubmit={submit}
-      className="rounded-[24px] border border-concrete-200 bg-white p-8 shadow-card"
+      className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card"
     >
-      <div className="flex size-12 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
+      <div className="flex size-12 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
         <MailIcon className="size-6" aria-hidden="true" />
       </div>
       <h2 className="mt-5 text-h3 text-concrete-950">Sign in to your account</h2>

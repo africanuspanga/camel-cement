@@ -34,7 +34,7 @@ export const CHART_PALETTE = [
 function ChartEmptyOverlay({ message }: { message?: string }) {
   return (
     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 rounded-xl bg-white/72 backdrop-blur-[2px]">
-      <div className="flex size-10 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
+      <div className="flex size-10 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
         <BarChart3 className="size-5" aria-hidden />
       </div>
       <p className="text-sm font-semibold text-foreground">No data yet</p>

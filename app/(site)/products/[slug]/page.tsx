@@ -155,7 +155,7 @@ export default async function ProductDetailPage({
 
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="relative lg:col-span-5">
-              <div className="relative flex items-center justify-center rounded-[24px] bg-concrete-50 p-10 md:p-14">
+              <div className="relative flex items-center justify-center rounded-2xl bg-concrete-50 p-10 md:p-14">
                 <Badge
                   className="absolute left-6 top-6 rounded-full border-0 px-3.5 py-1.5 text-sm font-bold text-white"
                   style={{ backgroundColor: product.color }}
@@ -265,7 +265,7 @@ export default async function ProductDetailPage({
             </TabsList>
 
             <TabsContent value="overview">
-              <div className="rounded-[24px] border border-concrete-200 bg-white p-8 shadow-card md:p-10">
+              <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
                 <h2 className="text-h3 text-concrete-950">Key Features</h2>
                 <ul className="mt-6 grid gap-4 md:grid-cols-2">
                   {product.keyFeatures.map((feature) => (
@@ -285,7 +285,7 @@ export default async function ProductDetailPage({
             </TabsContent>
 
             <TabsContent value="applications">
-              <div className="rounded-[24px] border border-concrete-200 bg-white p-8 shadow-card md:p-10">
+              <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
                 <h2 className="text-h3 text-concrete-950">
                   Primary Applications
                 </h2>
@@ -293,9 +293,9 @@ export default async function ProductDetailPage({
                   {product.applications.map((application) => (
                     <li
                       key={application}
-                      className="flex items-center gap-3 rounded-[18px] border border-concrete-200 bg-concrete-50 px-4 py-3.5 text-[15px] font-medium text-concrete-950"
+                      className="flex items-center gap-3 rounded-lg border border-concrete-200 bg-concrete-50 px-4 py-3.5 text-[15px] font-medium text-concrete-950"
                     >
-                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
+                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
                         <CheckIcon className="size-3.5" aria-hidden="true" />
                       </span>
                       {application}
@@ -306,11 +306,11 @@ export default async function ProductDetailPage({
             </TabsContent>
 
             <TabsContent value="technical">
-              <div className="rounded-[24px] border border-concrete-200 bg-white p-8 shadow-card md:p-10">
+              <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
                 <h2 className="text-h3 text-concrete-950">
                   Technical Specifications
                 </h2>
-                <div className="mt-6 overflow-hidden rounded-[18px] border border-concrete-200">
+                <div className="mt-6 overflow-hidden rounded-lg border border-concrete-200">
                   <Table className="text-[15px]">
                     <TableBody>
                       {specRows.map((row) => (
@@ -348,8 +348,8 @@ export default async function ProductDetailPage({
 
             <TabsContent value="storage">
               <div className="grid gap-6 lg:grid-cols-2">
-                <div className="rounded-[24px] border border-concrete-200 bg-white p-8 shadow-card md:p-10">
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
+                <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
+                  <div className="flex size-11 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
                     <WarehouseIcon className="size-5.5" aria-hidden="true" />
                   </div>
                   <h2 className="mt-4 text-h3 text-concrete-950">
@@ -359,8 +359,8 @@ export default async function ProductDetailPage({
                     {product.storage}
                   </p>
                 </div>
-                <div className="rounded-[24px] border border-concrete-200 bg-white p-8 shadow-card md:p-10">
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-yellow-700">
+                <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
+                  <div className="flex size-11 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
                     <HardHatIcon className="size-5.5" aria-hidden="true" />
                   </div>
                   <h2 className="mt-4 text-h3 text-concrete-950">
@@ -381,7 +381,7 @@ export default async function ProductDetailPage({
       </Section>
 
       {/* Why choose band */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site">
           <SectionHeading
             onDark
@@ -404,9 +404,9 @@ export default async function ProductDetailPage({
               <Link
                 key={action.label}
                 href={action.href}
-                className="group flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-5 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                className="group flex flex-col gap-4 rounded-lg border border-concrete-200 bg-white p-5 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
-                <div className="flex size-10 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
+                <div className="flex size-10 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
                   <action.icon className="size-5" aria-hidden="true" />
                 </div>
                 <span className="text-[15px] font-bold leading-snug text-concrete-950">

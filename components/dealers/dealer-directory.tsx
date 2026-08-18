@@ -94,7 +94,7 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
   return (
     <div className="space-y-8">
       {/* Filters */}
-      <div className="grid gap-4 rounded-[18px] border border-concrete-200 bg-white p-4 shadow-[0_1px_2px_rgba(20,31,23,0.05)] sm:grid-cols-2 sm:p-6 lg:grid-cols-4">
+      <div className="grid gap-4 rounded-lg border border-concrete-200 bg-white p-4 shadow-[0_1px_2px_rgba(20,31,23,0.05)] sm:grid-cols-2 sm:p-6 lg:grid-cols-4">
         <div className="space-y-2 sm:col-span-2 lg:col-span-1">
           <Label htmlFor="dealer-search">Search</Label>
           <div className="relative">
@@ -171,9 +171,9 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
       {filteredDealers.length === 0 ? (
         <div
           role="status"
-          className="flex flex-col items-center gap-4 rounded-[24px] border border-dashed border-concrete-300 bg-white px-8 py-16 text-center"
+          className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-concrete-300 bg-white px-8 py-16 text-center"
         >
-          <div className="flex size-14 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
+          <div className="flex size-14 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
             <MapPinIcon className="size-6" aria-hidden="true" />
           </div>
           <p className="max-w-xl text-balance font-bold text-concrete-950">
@@ -195,7 +195,7 @@ export function DealerDirectory({ dealers }: { dealers: Dealer[] }) {
           {filteredDealers.map((dealer) => (
             <li
               key={dealer.id}
-              className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-5 shadow-[0_1px_2px_rgba(20,31,23,0.05)] sm:p-6"
+              className="flex flex-col gap-4 rounded-lg border border-concrete-200 bg-white p-5 shadow-[0_1px_2px_rgba(20,31,23,0.05)] sm:p-6"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-lg font-bold text-concrete-950">

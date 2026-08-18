@@ -117,9 +117,9 @@ function VacancyList({
 }) {
   if (items.length === 0) return null;
   return (
-    <div className="space-y-4 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
+    <div className="space-y-4 rounded-lg border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
       <div className="flex items-center gap-3">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
+        <span className="flex size-10 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
           <Icon className="size-5" aria-hidden={true} />
         </span>
         <h2 className="text-lg font-bold text-concrete-950">{heading}</h2>

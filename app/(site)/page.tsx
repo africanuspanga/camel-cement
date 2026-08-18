@@ -9,6 +9,7 @@ import { TestimonialsSection } from "@/components/home/testimonials";
 import { getProductPricesTzs } from "@/lib/cart/pricing-server";
 import { ProductCard } from "@/components/site/product-card";
 import { Section, SectionHeading } from "@/components/site/section";
+import { FeatureRows } from "@/components/site/feature-rows";
 import { ComingSoonImage } from "@/components/site/coming-soon-image";
 import { Button } from "@/components/ui/button";
 import { products } from "@/lib/products";
@@ -139,7 +140,7 @@ export default async function HomePage() {
       {/* Opening statement */}
       <Section surface="white">
         <div className="container-site max-w-3xl space-y-5 text-center">
-          <p className="text-eyebrow text-camel-black">
+          <p className="text-eyebrow text-camel-green-700">
             The Strength Behind Every Build
           </p>
           <h2 className="text-h2 text-balance text-concrete-950">
@@ -186,26 +187,11 @@ export default async function HomePage() {
               </Link>
             </Button>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {rangeBuckets.map((bucket) => (
-              <div
-                key={bucket.title}
-                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
-              >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
-                  <bucket.icon className="size-5.5" aria-hidden="true" />
-                </div>
-                <h3 className="text-lg font-bold text-concrete-950">
-                  {bucket.title}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-concrete-800">
-                  {bucket.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FeatureRows items={rangeBuckets} columns={3} numbered={false} />
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Seven products: three columns strands the last card beside an
+              empty two-thirds of a row, so the grid opens to four at xl. */}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((product, i) => (
               <ProductCard
                 key={product.slug}
@@ -227,7 +213,7 @@ export default async function HomePage() {
             body="Answer a few simple questions about what you are building, the work being carried out and the performance you need. We will guide you towards the most suitable Camel Cement grade and the next practical step."
           />
           <div className="flex flex-col items-start gap-5 rounded-3xl border border-concrete-200 bg-white p-8 shadow-card">
-            <div className="flex size-12 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
+            <div className="flex size-12 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
               <CompassIcon className="size-6" aria-hidden="true" />
             </div>
             <ul className="space-y-2.5 text-[15px] text-concrete-800">
@@ -257,7 +243,7 @@ export default async function HomePage() {
       </Section>
 
       {/* Calculator feature band */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site grid items-center gap-10 lg:grid-cols-2">
           <div className="space-y-5">
             <SectionHeading
@@ -331,31 +317,14 @@ export default async function HomePage() {
             heading="Why Customers Choose Camel Cement"
             align="center"
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {whyItems.map((item) => (
-              <div
-                key={item.title}
-                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
-              >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
-                  <item.icon className="size-5.5" aria-hidden="true" />
-                </div>
-                <h3 className="text-lg font-bold text-concrete-950">
-                  {item.title}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-concrete-800">
-                  {item.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FeatureRows items={whyItems} columns={4} />
         </div>
       </Section>
 
       {/* Manufacturing */}
       <Section surface="canvas">
         <div className="container-site grid items-center gap-10 lg:grid-cols-2">
-          <div className="relative order-2 overflow-hidden rounded-[24px] lg:order-1">
+          <div className="relative order-2 overflow-hidden rounded-2xl lg:order-1">
             <Image
               src="/cement-truck.png"
               alt="Camel Cement delivery truck at the Mbagala manufacturing facility"
@@ -377,7 +346,7 @@ export default async function HomePage() {
                   className="flex items-center gap-2.5 text-[15px] font-medium text-concrete-800"
                 >
                   <CheckCircle2Icon
-                    className="size-4.5 shrink-0 text-camel-black"
+                    className="size-4.5 shrink-0 text-camel-green-600"
                     aria-hidden="true"
                   />
                   {feature}
@@ -398,7 +367,7 @@ export default async function HomePage() {
       <Section surface="white">
         <div className="container-site space-y-10">
           <SectionHeading
-            eyebrow="Quality You Can Build On"
+            eyebrow="Standards and Certification"
             heading="Standards, Testing and Trusted Performance"
             body="Quality is central to the way Camel Cement manufactures, tests, packages and delivers its products. Our products comply with EN 197-1, supported by approved certification and recognition."
             align="center"
@@ -489,7 +458,7 @@ export default async function HomePage() {
               <Link
                 key={category.title}
                 href="/projects"
-                className="group overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                className="group overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
                 {galleryImages.length > 0 ? (
                   <div className="aspect-[16/9] overflow-hidden">
@@ -510,7 +479,7 @@ export default async function HomePage() {
                 <div className="flex items-center justify-between gap-3 p-5">
                   <div className="flex items-center gap-3">
                     <category.icon
-                      className="size-5 text-camel-black"
+                      className="size-5 text-camel-green-600"
                       aria-hidden="true"
                     />
                     <h3 className="font-bold text-concrete-950">
@@ -573,7 +542,7 @@ export default async function HomePage() {
             {latestArticles.map((article) => (
               <article
                 key={article.slug}
-                className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
                 {article.image ? (
                   <div className="aspect-[16/10] overflow-hidden">
@@ -592,7 +561,7 @@ export default async function HomePage() {
                   />
                 )}
                 <div className="flex flex-1 flex-col gap-3 p-6">
-                  <p className="text-eyebrow text-camel-black">
+                  <p className="text-eyebrow text-camel-green-700">
                     {article.category}
                   </p>
                   <h3 className="text-lg font-bold leading-snug text-concrete-950">
@@ -624,8 +593,8 @@ export default async function HomePage() {
       {/* Part of Amsons Group */}
       <AmsonsBand />
 
-      {/* Final CTA */}
-      <Section surface="deep">
+      {/* Final CTA — the page's one green anchor band. */}
+      <Section surface="green">
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark

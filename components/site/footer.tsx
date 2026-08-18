@@ -42,7 +42,7 @@ const footerColumns = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-4 border-camel-yellow-500 bg-camel-black text-white">
+    <footer className="border-t-4 border-camel-green-500 bg-camel-black text-white">
       <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5 lg:gap-8 lg:py-20">
         <div className="space-y-4 lg:col-span-2 lg:pr-10">
           <Image

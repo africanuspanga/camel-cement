@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
+import { FeatureRows } from "@/components/site/feature-rows";
 import { TalentForm } from "@/components/forms/talent-form";
 import { Badge } from "@/components/ui/badge";
 import { createClient } from "@/lib/supabase/server";
@@ -192,24 +193,7 @@ export default async function CareersPage() {
             heading="When Our People Grow, We Grow With Them"
             align="center"
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {whyWorkWithUs.map((item) => (
-              <div
-                key={item.title}
-                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
-              >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
-                  <item.icon className="size-5.5" aria-hidden="true" />
-                </div>
-                <h3 className="text-lg font-bold text-concrete-950">
-                  {item.title}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-concrete-800">
-                  {item.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FeatureRows items={whyWorkWithUs} columns={3} />
         </div>
       </Section>
 
@@ -221,24 +205,7 @@ export default async function CareersPage() {
             heading="The Values That Guide How We Work"
             body="Our culture is built on the values that guide how we work and grow together. Every employee has a role to play. We value collaboration, celebrate achievements, encourage new ideas, and create opportunities for people to grow."
           />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {cultureValues.map((value) => (
-              <div
-                key={value.title}
-                className="space-y-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
-              >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
-                  <value.icon className="size-5.5" aria-hidden="true" />
-                </div>
-                <h3 className="text-lg font-bold text-concrete-950">
-                  {value.title}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-concrete-800">
-                  {value.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <FeatureRows items={cultureValues} columns={3} />
         </div>
       </Section>
 
@@ -251,8 +218,8 @@ export default async function CareersPage() {
             body="Published opportunities appear here with their department, location, employment type and closing date."
           />
           {vacancies.length === 0 ? (
-            <div className="flex flex-col items-center gap-4 rounded-[24px] border border-dashed border-concrete-300 bg-white px-8 py-16 text-center">
-              <div className="flex size-14 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
+            <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-concrete-300 bg-white px-8 py-16 text-center">
+              <div className="flex size-14 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
                 <BriefcaseIcon className="size-6" aria-hidden="true" />
               </div>
               <p className="max-w-xl text-balance font-bold text-concrete-950">
@@ -276,7 +243,7 @@ export default async function CareersPage() {
                 return (
                   <li
                     key={vacancy.id}
-                    className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
+                    className="flex flex-col gap-4 rounded-lg border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-lg font-bold text-concrete-950">
@@ -352,7 +319,7 @@ export default async function CareersPage() {
       </Section>
 
       {/* Graduate and internship */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site grid items-center gap-10 lg:grid-cols-2">
           <SectionHeading
             onDark
@@ -399,7 +366,7 @@ export default async function CareersPage() {
             {employeeVoices.map((quote) => (
               <figure
                 key={quote.slice(0, 32)}
-                className="flex h-full flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
+                className="flex h-full flex-col gap-4 rounded-lg border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
               >
                 <QuoteIcon
                   className="size-7 text-camel-yellow-500"

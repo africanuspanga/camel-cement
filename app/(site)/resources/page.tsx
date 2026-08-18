@@ -201,9 +201,9 @@ export default async function ResourcesPage({
               <Link
                 key={tile.title}
                 href={tile.href}
-                className="group flex flex-col gap-3 rounded-[18px] border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                className="group flex flex-col gap-3 rounded-lg border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
-                <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
+                <div className="flex size-11 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
                   <tile.icon className="size-5.5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold text-concrete-950">
@@ -283,7 +283,7 @@ export default async function ResourcesPage({
 
           {/* Results */}
           {resources.length === 0 ? (
-            <div className="flex flex-col items-center gap-5 rounded-[24px] border border-dashed border-concrete-300 bg-concrete-50 px-8 py-16 text-center">
+            <div className="flex flex-col items-center gap-5 rounded-2xl border border-dashed border-concrete-300 bg-concrete-50 px-8 py-16 text-center">
               <div className="flex size-14 items-center justify-center rounded-full bg-white text-camel-black shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
                 <FolderOpenIcon className="size-6" aria-hidden="true" />
               </div>
@@ -309,10 +309,10 @@ export default async function ResourcesPage({
                 return (
                   <li
                     key={resource.id}
-                    className="flex flex-col gap-4 rounded-[18px] border border-concrete-200 bg-white p-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
+                    className="flex flex-col gap-4 rounded-lg border border-concrete-200 bg-white p-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
+                      <div className="flex size-11 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
                         <Icon className="size-5.5" aria-hidden="true" />
                       </div>
                       {resource.category ? (
@@ -385,7 +385,7 @@ export default async function ResourcesPage({
       </Section>
 
       {/* CTA */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark

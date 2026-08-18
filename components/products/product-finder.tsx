@@ -251,7 +251,7 @@ function OptionCards<T extends string>({
         <Label
           key={option.value}
           htmlFor={`${name}-${option.value}`}
-          className="flex cursor-pointer items-start gap-3.5 rounded-[18px] border border-concrete-200 bg-white p-5 text-[15px] font-semibold leading-snug text-concrete-950 transition-all duration-[140ms] hover:border-concrete-200 hover:bg-camel-yellow-50/40 has-[[data-state=checked]]:border-camel-black has-[[data-state=checked]]:bg-camel-yellow-50 has-[[data-state=checked]]:shadow-card"
+          className="flex cursor-pointer items-start gap-3.5 rounded-lg border border-concrete-200 bg-white p-5 text-[15px] font-semibold leading-snug text-concrete-950 transition-all duration-[140ms] hover:border-concrete-200 hover:bg-camel-yellow-50/40 has-[[data-state=checked]]:border-camel-black has-[[data-state=checked]]:bg-camel-yellow-50 has-[[data-state=checked]]:shadow-card"
         >
           <RadioGroupItem
             id={`${name}-${option.value}`}
@@ -466,7 +466,7 @@ function FinderResult({
   return (
     <div className="mx-auto max-w-5xl space-y-10">
       {hasSpecification && (
-        <div className="flex items-start gap-3.5 rounded-[18px] border border-camel-yellow-200 bg-camel-yellow-50 p-5">
+        <div className="flex items-start gap-3.5 rounded-lg border border-camel-yellow-200 bg-camel-yellow-50 p-5">
           <ClipboardCheckIcon
             className="mt-0.5 size-5 shrink-0 text-camel-yellow-700"
             aria-hidden="true"

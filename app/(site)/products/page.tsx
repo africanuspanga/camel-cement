@@ -77,7 +77,7 @@ export default async function ProductsPage() {
       {/* Product range */}
       <Section surface="white">
         <div className="container-site">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((product, i) => (
               <ProductCard
                 key={product.slug}
@@ -99,7 +99,7 @@ export default async function ProductsPage() {
             body="Use this comparison to understand the general role of each cement grade. Final product selection for structural work should follow the project specification and guidance from a qualified professional."
           />
 
-          <div className="overflow-hidden rounded-[24px] border border-concrete-200 bg-white shadow-card">
+          <div className="overflow-hidden rounded-2xl border border-concrete-200 bg-white shadow-card">
             <Table className="min-w-[1220px] text-[15px]">
               <TableHeader>
                 <TableRow className="border-concrete-200 hover:bg-transparent">
@@ -257,7 +257,7 @@ export default async function ProductsPage() {
       </Section>
 
       {/* Product finder CTA */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark

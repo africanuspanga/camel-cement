@@ -98,7 +98,7 @@ export function TalentForm() {
     return (
       <div
         role="status"
-        className="flex flex-col items-center gap-4 rounded-[24px] border border-camel-yellow-200 bg-camel-yellow-50 px-8 py-14 text-center"
+        className="flex flex-col items-center gap-4 rounded-2xl border border-camel-yellow-200 bg-camel-yellow-50 px-8 py-14 text-center"
       >
         <div className="flex size-14 items-center justify-center rounded-full bg-white text-camel-black shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
           <CheckCircle2Icon className="size-6" aria-hidden="true" />
@@ -117,7 +117,7 @@ export function TalentForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-[24px] border border-concrete-200 bg-white p-7 shadow-card md:p-9"
+      className="space-y-5 rounded-2xl border border-concrete-200 bg-white p-7 shadow-card md:p-9"
       noValidate
     >
       <div className="grid gap-5 sm:grid-cols-2">
