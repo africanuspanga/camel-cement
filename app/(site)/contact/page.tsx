@@ -117,7 +117,7 @@ export default function ContactPage() {
           </div>
 
           {/* Office map */}
-          <div className="mt-12 overflow-hidden rounded-[24px] border border-concrete-200 bg-white shadow-card">
+          <div className="mt-12 overflow-hidden rounded-2xl border border-concrete-200 bg-white shadow-card">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-concrete-200 p-6">
               <div className="min-w-0">
                 <h2 className="text-h3 text-concrete-950">Find Our Office</h2>
@@ -149,7 +149,7 @@ export default function ContactPage() {
           </div>
 
           {/* Social */}
-          <div className="mt-12 rounded-[24px] bg-concrete-900 p-8 text-white shadow-card md:p-10">
+          <div className="mt-12 rounded-2xl bg-concrete-900 p-8 text-white shadow-card md:p-10">
             <h2 className="text-h3 text-white">Follow Camel Cement</h2>
             <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-white/76">
               Product updates, project stories and company news from our team.

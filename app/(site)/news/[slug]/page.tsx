@@ -139,7 +139,7 @@ export default async function ArticlePage({
           <ArticleImage
             src={article.image}
             alt={article.title}
-            className="aspect-[16/9] rounded-[24px]"
+            className="aspect-[16/9] rounded-2xl"
           />
           <Markdown content={article.contentMd} />
           <ShareButtons
@@ -151,7 +151,7 @@ export default async function ArticlePage({
       </Section>
 
       {/* Final CTA */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark
@@ -184,7 +184,7 @@ export default async function ArticlePage({
               {related.map((item) => (
                 <article
                   key={item.slug}
-                  className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                  className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
                 >
                   <ArticleImage
                     src={item.image}

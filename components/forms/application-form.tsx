@@ -250,7 +250,7 @@ export function ApplicationForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative space-y-6 rounded-[24px] border border-concrete-200 bg-white p-7 shadow-card md:p-9"
+      className="relative space-y-6 rounded-2xl border border-concrete-200 bg-white p-7 shadow-card md:p-9"
     >
       <HoneypotField
         value={form.website}

@@ -47,7 +47,7 @@ export function HowItWorks() {
               className="rounded-3xl border border-concrete-200 bg-white p-6 shadow-card"
             >
               <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
+                <span className="flex size-10 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
                   <step.icon aria-hidden="true" className="size-5" />
                 </span>
                 <span className="text-sm font-bold text-concrete-400 tabular-nums">

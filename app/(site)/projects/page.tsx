@@ -95,7 +95,7 @@ export default async function ProjectsPage() {
               {publishedProjects.map((project) => (
                 <article
                   key={project.id}
-                  className="flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
+                  className="flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
                 >
                   <ComingSoonImage
                     label="Project photography coming soon"
@@ -144,7 +144,7 @@ export default async function ProjectsPage() {
             {applicationCategories.map((category) => (
               <div
                 key={category.title}
-                className="flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                className="flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
               >
                 <ComingSoonImage
                   label="Application photography coming soon"
@@ -152,7 +152,7 @@ export default async function ProjectsPage() {
                 />
                 <div className="flex flex-1 flex-col gap-3 p-6">
                   <div className="flex items-center gap-3">
-                    <div className="flex size-10 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
+                    <div className="flex size-10 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
                       <category.icon className="size-5" aria-hidden="true" />
                     </div>
                     <h3 className="text-lg font-bold text-concrete-950">
@@ -173,7 +173,7 @@ export default async function ProjectsPage() {
       </Section>
 
       {/* CTA */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark

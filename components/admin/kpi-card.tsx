@@ -67,7 +67,7 @@ export function KpiCard({
         </div>
         <div
           className={cn(
-            "flex shrink-0 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black",
+            "flex shrink-0 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700",
             compact ? "size-9" : "size-10"
           )}
         >

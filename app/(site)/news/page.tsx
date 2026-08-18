@@ -82,7 +82,7 @@ export default async function NewsPage({
             <p className="text-eyebrow mb-5 text-camel-black">
               Featured Story
             </p>
-            <article className="group relative grid overflow-hidden rounded-[24px] border border-concrete-200 bg-white shadow-card transition-all duration-[220ms] hover:border-concrete-200 hover:shadow-raised lg:grid-cols-2">
+            <article className="group relative grid overflow-hidden rounded-2xl border border-concrete-200 bg-white shadow-card transition-all duration-[220ms] hover:border-concrete-200 hover:shadow-raised lg:grid-cols-2">
               <ArticleImage
                 src={featured.image}
                 className="aspect-[16/10] lg:aspect-auto lg:h-full"
@@ -153,7 +153,7 @@ export default async function NewsPage({
           </div>
 
           {rest.length === 0 ? (
-            <div className="flex flex-col items-center gap-4 rounded-[24px] border border-dashed border-concrete-300 bg-concrete-50 px-8 py-16 text-center">
+            <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-concrete-300 bg-concrete-50 px-8 py-16 text-center">
               <div className="flex size-14 items-center justify-center rounded-full bg-white text-camel-black shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
                 <NewspaperIcon className="size-6" aria-hidden="true" />
               </div>
@@ -173,7 +173,7 @@ export default async function NewsPage({
               {rest.map((article) => (
                 <article
                   key={article.slug}
-                  className="group relative flex flex-col overflow-hidden rounded-[18px] border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                  className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
                 >
                   <ArticleImage
                     src={article.image}
@@ -208,7 +208,7 @@ export default async function NewsPage({
       </Section>
 
       {/* Stay connected */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <div className="max-w-2xl space-y-4">
             <p className="text-eyebrow text-camel-yellow-500">

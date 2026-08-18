@@ -50,7 +50,7 @@ export default async function DealersPage() {
       {/* Factory location map */}
       <Section surface="white" className="pb-0 md:pb-0 lg:pb-0">
         <div className="container-site space-y-4">
-          <div className="overflow-hidden rounded-[24px] border border-concrete-200 shadow-card">
+          <div className="overflow-hidden rounded-2xl border border-concrete-200 shadow-card">
             <iframe
               title="Camel Cement, Mbagala Industrial Area, Kilwa Road, Dar es Salaam"
               src="https://maps.google.com/maps?q=Camel%20Cement%20Mbagala%20Industrial%20Area%20Kilwa%20Road%20Dar%20es%20Salaam&z=13&output=embed"

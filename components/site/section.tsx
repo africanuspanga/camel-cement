@@ -1,14 +1,20 @@
 import { cn } from "@/lib/utils";
 
-type Surface = "canvas" | "white" | "deep" | "subtle" | "wash";
+type Surface = "canvas" | "white" | "deep" | "green" | "subtle" | "wash";
 
 const surfaceClasses: Record<Surface, string> = {
   canvas: "bg-concrete-50",
   white: "bg-white",
   deep: "bg-concrete-900 text-white",
+  /* The anchor band. Deep enough to read as near-black at a glance, green
+     enough to be unmistakable — the opposite of the flat mid-green field the
+     holding company uses. One per page, never more. */
+  green: "bg-camel-green-800 text-white",
   subtle: "bg-concrete-100",
   wash: "bg-camel-yellow-50",
 };
+
+const DARK_SURFACES: Surface[] = ["deep", "green"];
 
 export function Section({
   surface = "canvas",
@@ -35,6 +41,10 @@ export function Section({
   );
 }
 
+export function isDarkSurface(surface: Surface) {
+  return DARK_SURFACES.includes(surface);
+}
+
 export function Eyebrow({
   children,
   className,
@@ -48,7 +58,7 @@ export function Eyebrow({
     <p
       className={cn(
         "text-eyebrow",
-        onDark ? "text-camel-yellow-500" : "text-camel-black",
+        onDark ? "text-camel-green-300" : "text-camel-green-700",
         className
       )}
     >
@@ -89,7 +99,10 @@ export function SectionHeading({
         >
           <span
             aria-hidden="true"
-            className="h-1 w-8 rounded-full bg-camel-yellow-500"
+            className={cn(
+              "h-1 w-8 rounded-full",
+              onDark ? "bg-camel-green-300" : "bg-camel-green-500"
+            )}
           />
           <Eyebrow onDark={onDark}>{eyebrow}</Eyebrow>
         </div>

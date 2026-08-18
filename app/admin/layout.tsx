@@ -107,7 +107,7 @@ function SetupRequired() {
               key={step.title}
               className="flex gap-4 rounded-2xl border border-concrete-200 bg-white p-5 shadow-card"
             >
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
                 <step.icon className="size-5" aria-hidden />
               </div>
               <div className="min-w-0">

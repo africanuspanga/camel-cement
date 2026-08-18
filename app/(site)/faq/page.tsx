@@ -62,7 +62,7 @@ export default function FaqPage() {
             return (
               <div key={category.key} className="space-y-5">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-camel-yellow-50 text-camel-black">
+                  <div className="flex size-11 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
                     <category.icon className="size-5.5" aria-hidden="true" />
                   </div>
                   <h2 className="text-h3 text-concrete-950">
@@ -72,7 +72,7 @@ export default function FaqPage() {
                 <Accordion
                   type="single"
                   collapsible
-                  className="rounded-[18px] border border-concrete-200 bg-white px-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
+                  className="rounded-lg border border-concrete-200 bg-white px-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
                 >
                   {items.map((faq) => (
                     <AccordionItem key={faq.question} value={faq.question}>
@@ -92,7 +92,7 @@ export default function FaqPage() {
       </Section>
 
       {/* CTA */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site flex flex-col items-center gap-6 text-center">
           <SectionHeading
             onDark

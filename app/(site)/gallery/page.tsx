@@ -74,7 +74,7 @@ export default async function GalleryPage({
   return (
     <>
       {/* Hero */}
-      <Section surface="deep">
+      <Section surface="green">
         <div className="container-site">
           <div className="max-w-3xl space-y-5">
             <div className="flex items-center gap-2.5">

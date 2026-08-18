@@ -40,27 +40,57 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  /* One radius ladder for the whole site. Surfaces take lg (cards, panels,
+     inputs); media and large feature blocks take 2xl; pills stay full. Adding
+     a step outside this ladder is what produced eight competing corner radii
+     the first time round. */
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-4xl: 40px;
 
   /* ── Camel Cement brand scales ─────────────────────────────
-     The palette comes from the Camel Cement logo itself:
-       #fcaf17 yellow · #231f20 black · #949599 grey
-     Green belongs to the Amsons Group mark, not to Camel Cement,
-     and is no longer used as site chrome. It survives in exactly
-     two places: PowerCrete's product colour (it is the bag) and
-     the semantic success state, which users read as meaning
-     rather than as branding.
+     The four brand colours, as issued by the client (August 2026):
+       #06773d green · #fcaf17 yellow · #231f20 black · #949599 grey
 
-     Black leads, yellow accents, grey carries the structure.
-     Yellow is only 1.9:1 on white, so it never carries text on a
-     light surface — pair it with --color-camel-black (8.7:1), or
-     reach for camel-yellow-800 when you need warm *text*.        */
+     Black leads, grey carries the structure, yellow accents, and
+     green is the trust colour. Roughly 55% grey / 20% black /
+     15% green / 10% yellow.
+
+     GREEN IS A SUPPORTING COLOUR, NOT CHROME. Amsons Group — the
+     holding company — uses a green of a similar hue as its entire
+     surface: green header bar, green hero fields, green buttons.
+     Camel Cement must not read as Amsons, so the separation is
+     made by ROLE, not by shade:
+
+       ✓ ink for eyebrows, rules, ticks, standards and trust marks
+       ✓ deep anchor bands (green-800/900) once per page
+       ✓ hover and active states
+       ✗ never the header — that stays camel-black
+       ✗ never a full-bleed flat green hero panel
+       ✗ never the primary call to action — those stay yellow/black
+
+     Contrast, so the roles are enforceable rather than aspirational:
+       green-500 #06773d is 5.65:1 on white — safe as body text and
+         safe carrying white text, unlike the Amsons green (3.6:1,
+         which fails AA and can only ever be a fill).
+       green-800 #033d20 is 12.9:1 — the anchor-band surface.
+       yellow-500 is only 1.9:1 on white, so it never carries text on
+         a light surface — pair it with camel-black (8.7:1), or reach
+         for camel-yellow-800 when you need warm *text*.             */
+  --color-camel-green-50: #ecf6f0;
+  --color-camel-green-100: #d2e9dc;
+  --color-camel-green-200: #a5d4bb;
+  --color-camel-green-300: #6db894;
+  --color-camel-green-400: #2f9a68;
+  --color-camel-green-500: #06773d;
+  --color-camel-green-600: #056434;
+  --color-camel-green-700: #04512a;
+  --color-camel-green-800: #033d20;
+  --color-camel-green-900: #022a16;
   --color-camel-black: #231f20;
   /* One step below the brand black, for the footer's bottom strip and any
      other place that needs to read as "deeper than black". */
@@ -148,10 +178,12 @@
   --ease-enter: cubic-bezier(0, 0, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
-  /* Shadows */
-  --shadow-surface: 0 1px 2px rgba(35, 31, 32, 0.06);
-  --shadow-card: 0 8px 24px rgba(35, 31, 32, 0.09);
-  --shadow-raised: 0 16px 40px rgba(35, 31, 32, 0.13);
+  /* Shadows. Cement is a flat, crisp material and the brand reads stronger
+     that way: surfaces rest on a hairline, and elevation is reserved for
+     hover so that lifting a card actually means something. */
+  --shadow-surface: 0 1px 2px rgba(35, 31, 32, 0.05);
+  --shadow-card: 0 1px 2px rgba(35, 31, 32, 0.05);
+  --shadow-raised: 0 12px 28px rgba(35, 31, 32, 0.12);
   --shadow-modal: 0 28px 80px rgba(35, 31, 32, 0.24);
   --shadow-ai: 0 10px 24px rgba(35, 31, 32, 0.28), 0 2px 8px rgba(0, 0, 0, 0.16);
 }

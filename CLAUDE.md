@@ -26,22 +26,29 @@ Tailwind v4, shadcn/ui, Supabase (Postgres + Auth + Storage), deployed on Vercel
 
 ## Brand palette — green is retired (August 2026)
 
-The site used to be green. It no longer is, anywhere, and **it must not go back**.
+> **Superseded 18 August 2026 — read the next section.** Green is back, at the
+> client's instruction and in their own brand green. The heading is kept so the
+> reversal is visible rather than silent. What follows below still explains
+> *why* green as chrome was wrong, and that reasoning still holds.
 
-Green is the **Amsons Group** mark's colour. Using it as Camel Cement's chrome
-made the subsidiary read as the holding company, which is exactly what the brand
-team objected to. Open `public/logo.png`: the Camel Cement lockup is a yellow
-camel, a near-black wordmark and a grey tagline — **no green at all**. The
-palette is now simply the logo's own colours.
+The site used to be green as **chrome**. That was the problem, and it must not
+come back as chrome.
+
+Green is also the **Amsons Group** mark's colour. Using it as Camel Cement's
+chrome made the subsidiary read as the holding company, which is exactly what
+the brand team objected to. Open `public/logo.png`: the Camel Cement lockup is a
+yellow camel, a near-black wordmark and a grey tagline — no green in the
+lockup itself.
 
 | Role | Token | Hex |
 |---|---|---|
 | Leads — surfaces, buttons, type, sidebar | `camel-black` | `#231f20` |
 | Accents — active states, hero CTA, the camel | `camel-yellow-500` | `#fcaf17` |
 | Structure — surfaces, borders, secondary text | `concrete-*` ramp | `#949599` at 500 |
+| Trust — eyebrows, rules, ticks, anchor bands | `camel-green-500` | `#06773d` |
 
-Roughly 60% grey / 30% black / 10% yellow. Source of truth is `app/globals.css`;
-the full rationale and every step of both ramps is in
+Roughly 55% grey / 20% black / 15% green / 10% yellow. Source of truth is
+`app/globals.css`; the full rationale and every step of the ramps is in
 `docs/camel-cement-design.md` §4.
 
 **The one rule that will bite you:** `#fcaf17` is **1.9:1 on white**. It can never
@@ -51,7 +58,7 @@ carry text on a light surface and never takes white text. Pair it with
 `concrete-500` is 3.0:1 on white: borders and icons only, never body copy. The
 lightest grey that passes AA as text on white is `concrete-600`.
 
-Green survives in exactly three places, all deliberate — do not "tidy" them away:
+Also green, and unrelated to brand chrome — do not "tidy" these away:
 
 1. **PowerCrete's product colour** (`--color-product-powercrete: #0b7a3b`). The
    bag is green. All seven product colours come from the artwork and are product
@@ -60,13 +67,56 @@ Green survives in exactly three places, all deliberate — do not "tidy" them aw
    not branding.
 3. **The WhatsApp button.** That is WhatsApp's brand asset, not ours.
 
-The `camel-green-*` scale was deleted outright rather than left unused, so it
-cannot be reintroduced by autocomplete. The change was global — the admin
-dashboard follows the same tokens, so there is no palette scoping to maintain.
-
 Fixed en route, since the sweep surfaced them: `text-camel-black` was used 21
 times but never defined (every yellow CTA had no text colour of its own), and
 `text-concrete-700` / `-900` referenced steps that did not exist.
+
+---
+
+## Green, reinstated — 18 August 2026
+
+The marketing team reviewed the all-black-and-yellow site and asked for green
+back, "maybe 15%, but it cannot look like the Amsons website." They then issued
+their official colour sheet: **`#06773d` green · `#fcaf17` yellow · `#231f20`
+black · `#949599` grey**. So `camel-green-*` exists again, keyed on their green.
+
+Their green and the Amsons green sit close in hue. **The separation is therefore
+made by role, not by shade** — this is the rule to hold the line on:
+
+| | Amsons Group | Camel Cement |
+|---|---|---|
+| Header | dark green bar | **camel-black** |
+| Hero | full-bleed flat green field | black / photographic |
+| Primary CTA | green pill | **yellow or black pill** |
+| Green's job | the surface itself | ink, rules, ticks, one anchor band |
+| Contrast on white | ~3.6:1 — fill only, fails AA | **5.65:1 — real text** |
+
+Where green now lives: section eyebrows and their dash (`SectionHeading`), the
+rule above every `FeatureRows` item, tick marks, product application chips, icon
+chips, the footer's top rule, and **one `<Section surface="green">` anchor band
+per page** (`camel-green-800`, 12.9:1, white text, yellow CTA).
+
+Adding a second green band to a page, or greening the header, undoes the whole
+argument. Don't.
+
+---
+
+## The bug that mattered more than the palette
+
+`cn()` is `twMerge(clsx(...))`. tailwind-merge did not know the custom type
+utilities in `globals.css`, so it filed `text-h2` / `text-lead` / `text-eyebrow`
+/ `text-h3` / `text-label` under `text-color` and **dropped them whenever a real
+colour class appeared in the same call**.
+
+`SectionHeading` does exactly that. The result: all 46 section headings across
+the site rendered at **17px regular instead of 40px bold**, every eyebrow lost
+its uppercase and letterspacing, and every lead paragraph shrank to body size.
+The page had no hierarchy below the hero, which is why the cards read as
+overbearing — they were the only weight left on the page.
+
+`lib/utils.ts` now declares those utilities as their own tailwind-merge class
+group. **If you add a new `text-*` typography utility to `globals.css`, add it to
+that list too**, or it will vanish the same silent way.
 
 ---
 
@@ -226,6 +276,19 @@ These are in `docs/camel-cement-website-feedback.pdf`, the document to send them
 
 ## Conventions worth knowing
 
+- **Do not reintroduce the icon-chip card.** "White box + hairline + soft shadow
+  + pale rounded-square icon chip + bold title + grey paragraph, in a 3-or-4-up
+  grid" was used in 19 feature grids. The client's words were that it "smells
+  like AI generated" — and it is also the exact card the Amsons site uses, so it
+  caused both complaints at once. Feature grids now use
+  `components/site/feature-rows.tsx`: green rule, set number, heading, copy, no
+  box. Cards are reserved for things that are genuinely objects — products,
+  articles, dealers, certifications.
+- One corner-radius ladder, declared in `globals.css`. Surfaces `rounded-lg`
+  (16px), media and feature panels `rounded-2xl` (24px), pills `rounded-full`.
+  There were eight competing radii before; don't start a ninth with an arbitrary
+  `rounded-[Npx]`.
+- Cards rest flat (`--shadow-card` is a 1px hairline) and only lift on hover.
 - Never invent client data. Missing phone numbers, coordinates, certifications
   and project claims stay null with a note, rather than being filled with
   plausible-looking placeholders. The previous 26 fake dealers are the cautionary
@@ -248,4 +311,5 @@ npm run build
 npx dotenv -e .env.local -- npm run seed:content    # products, articles, FAQs
 npx dotenv -e .env.local -- npx tsx scripts/seed-dealers.ts
 npx tsx scripts/build-feedback-pdf.tsx              # regenerate the client PDF
+npx tsx scripts/build-design-report-pdf.tsx         # regenerate the design-update report
 ```

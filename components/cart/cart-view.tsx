@@ -92,7 +92,7 @@ function CartLine({
   const { addBags, setBags, remove } = useCart();
 
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[18px] border border-concrete-200 bg-white p-4 shadow-card sm:p-5">
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg border border-concrete-200 bg-white p-4 shadow-card sm:p-5">
       <div className="flex size-20 shrink-0 items-center justify-center rounded-xl bg-concrete-50 p-2">
         <ProductBagImage
           product={product}
@@ -183,8 +183,8 @@ function CartLine({
 
 function EmptyCart({ fromPrice }: { fromPrice: number }) {
   return (
-    <div className="mx-auto max-w-xl rounded-[24px] border border-concrete-200 bg-concrete-50 px-6 py-14 text-center md:py-16">
-      <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-black">
+    <div className="mx-auto max-w-xl rounded-2xl border border-concrete-200 bg-concrete-50 px-6 py-14 text-center md:py-16">
+      <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
         <ShoppingCartIcon className="size-7" aria-hidden="true" />
       </div>
       <h2 className="mt-5 text-h3 text-concrete-950">Your cart is empty</h2>
@@ -212,10 +212,10 @@ function CartSkeleton() {
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
       <div className="space-y-4">
-        <Skeleton className="h-28 w-full rounded-[18px] bg-concrete-100" />
-        <Skeleton className="h-28 w-full rounded-[18px] bg-concrete-100" />
+        <Skeleton className="h-28 w-full rounded-lg bg-concrete-100" />
+        <Skeleton className="h-28 w-full rounded-lg bg-concrete-100" />
       </div>
-      <Skeleton className="h-80 w-full rounded-[24px] bg-concrete-100" />
+      <Skeleton className="h-80 w-full rounded-2xl bg-concrete-100" />
     </div>
   );
 }
@@ -273,7 +273,7 @@ export function CartView({ prices }: { prices: Record<string, number> }) {
                     {suggestions.map((product) => (
                       <div
                         key={product.slug}
-                        className="flex items-center gap-3 rounded-[18px] border border-concrete-200 bg-white p-3 shadow-card"
+                        className="flex items-center gap-3 rounded-lg border border-concrete-200 bg-white p-3 shadow-card"
                       >
                         <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-concrete-50 p-1.5">
                           <ProductBagImage
@@ -305,7 +305,7 @@ export function CartView({ prices }: { prices: Record<string, number> }) {
             </div>
 
             {/* Order summary */}
-            <aside className="rounded-[24px] border border-concrete-200 bg-concrete-50 p-6 md:p-8 lg:sticky lg:top-24">
+            <aside className="rounded-2xl border border-concrete-200 bg-concrete-50 p-6 md:p-8 lg:sticky lg:top-24">
               <h2 className="text-h3 text-concrete-950">Order Summary</h2>
               <dl className="mt-6 space-y-3.5 text-[15px]">
                 <div className="flex items-center justify-between gap-4">
@@ -354,7 +354,7 @@ export function CartView({ prices }: { prices: Record<string, number> }) {
 
       {/* Payments coming soon */}
       <Dialog open={payOpen} onOpenChange={setPayOpen}>
-        <DialogContent className="gap-5 rounded-[24px] p-6 sm:max-w-md">
+        <DialogContent className="gap-5 rounded-2xl p-6 sm:max-w-md">
           <DialogHeader className="items-start gap-3">
             <div className="flex size-12 items-center justify-center rounded-full bg-camel-yellow-50 text-camel-yellow-700">
               <CreditCardIcon className="size-6" aria-hidden="true" />
