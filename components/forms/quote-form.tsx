@@ -43,6 +43,7 @@ import {
   projectTypes,
   quoteRequestSchema,
 } from "@/lib/validation/forms";
+import { trackEvent } from "@/lib/analytics";
 
 const STEP_LABELS = [
   "Customer",
@@ -328,6 +329,7 @@ export function QuoteForm() {
         return;
       }
       setResult({ reference: json.reference, persisted: json.persisted });
+      trackEvent("generate_lead", { form: "quote" });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       toast.error(

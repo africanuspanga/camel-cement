@@ -5,9 +5,10 @@ import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { ApplicationForm } from "@/components/forms/application-form";
 import { Badge } from "@/components/ui/badge";
 import { Markdown } from "@/lib/markdown";
-import { JsonLd } from "@/lib/seo";
+import { JsonLd, absoluteUrl } from "@/lib/seo";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import {
   BriefcaseIcon,
   CalendarIcon,
@@ -52,7 +53,7 @@ function formatDate(value?: string | null): string | null {
 }
 
 async function getVacancy(slug: string): Promise<Vacancy | null> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   if (!supabase) return null;
   const { data, error } = await supabase
     .from("vacancies")
@@ -72,13 +73,27 @@ export async function generateMetadata({
   const { slug } = await params;
   const vacancy = await getVacancy(slug);
   if (!vacancy) return {};
-  return {
+  return pageMetadata({
     title: `${vacancy.title} | Careers`,
     description: `Apply for the ${vacancy.title} role at Camel Cement${
       vacancy.location ? ` in ${vacancy.location}` : ""
     }. Submit your CV and application online.`,
-  };
+    path: `/careers/${vacancy.slug}`,
+  });
 }
+
+/** Prerender every published vacancy; new ones render on first visit. */
+export async function generateStaticParams() {
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+  const { data } = await supabase
+    .from("vacancies")
+    .select("slug")
+    .eq("published", true);
+  return (data ?? []).map((row) => ({ slug: row.slug as string }));
+}
+
+export const revalidate = 300;
 
 function jobPostingJsonLd(vacancy: Vacancy): object {
   return {
@@ -90,16 +105,21 @@ function jobPostingJsonLd(vacancy: Vacancy): object {
     datePosted: vacancy.posted_at ?? undefined,
     validThrough: vacancy.closes_at ?? undefined,
     employmentType: vacancy.employment_type ?? undefined,
+    url: absoluteUrl(`/careers/${vacancy.slug}`),
+    directApply: true,
     hiringOrganization: {
       "@type": "Organization",
       name: site.name,
-      sameAs: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+      sameAs: site.url,
+      logo: absoluteUrl("/logo.png"),
     },
     jobLocation: {
       "@type": "Place",
       address: {
         "@type": "PostalAddress",
+        streetAddress: "Plot No. 62-64, Mbagala Industrial Area, Kilwa Road",
         addressLocality: "Dar es Salaam",
+        addressRegion: "Dar es Salaam",
         addressCountry: "TZ",
       },
     },

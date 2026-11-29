@@ -6,6 +6,9 @@ import { site } from "@/lib/site";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
+/** Roughly 3,000 tokens of conversation; far beyond any real customer chat. */
+const MAX_CONVERSATION_CHARS = 12_000;
+
 const bodySchema = z.object({
   messages: z
     .array(
@@ -15,7 +18,15 @@ const bodySchema = z.object({
       })
     )
     .min(1)
-    .max(40),
+    .max(40)
+    // Cap the whole conversation, not just each message: 40 × 4,000 chars
+    // would let one request send ~160k characters to the paid model.
+    .refine(
+      (messages) =>
+        messages.reduce((total, message) => total + message.content.length, 0) <=
+        MAX_CONVERSATION_CHARS,
+      "Conversation too long."
+    ),
 });
 
 // Simple in-memory rate limit: 20 requests per 5 minutes per IP.

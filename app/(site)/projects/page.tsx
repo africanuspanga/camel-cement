@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { ComingSoonImage } from "@/components/site/coming-soon-image";
 import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import {
   ArrowRightIcon,
   Building2Icon,
@@ -12,11 +13,16 @@ import {
   RouteIcon,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Our Projects | Camel Cement",
   description:
     "From homes and businesses to major developments and infrastructure, Camel Cement supports construction projects that help shape communities.",
-};
+  path: "/projects",
+});
+
+// Prerendered and served from the CDN; admin edits refresh it immediately
+// (lib/admin/revalidate.ts). The 5-minute window is only a safety net.
+export const revalidate = 300;
 
 const applicationCategories = [
   {
@@ -50,7 +56,7 @@ interface PublishedProject {
 }
 
 async function getPublishedProjects(): Promise<PublishedProject[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("projects")

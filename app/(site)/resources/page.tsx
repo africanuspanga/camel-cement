@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { Button } from "@/components/ui/button";
@@ -6,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { getProduct } from "@/lib/products";
 import { formatFileSize } from "@/lib/resources";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { cn } from "@/lib/utils";
 import {
   ArrowRightIcon,
@@ -26,11 +27,12 @@ import {
   SearchIcon,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Camel Cement Technical Resources and Downloads",
   description:
     "Download Camel Cement brochures, technical datasheets, certificates, safety guidance, construction guides and company documents.",
-};
+  path: "/resources",
+});
 
 const resourceCategories = [
   "Product brochures",
@@ -124,7 +126,7 @@ function formatDate(value?: string | null): string | null {
 }
 
 async function getResources(): Promise<ResourceRow[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("resources")

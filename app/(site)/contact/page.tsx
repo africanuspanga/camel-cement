@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Section, Eyebrow } from "@/components/site/section";
 import { ContactForm } from "@/components/forms/contact-form";
 import { site } from "@/lib/site";
@@ -12,11 +13,12 @@ import {
 } from "lucide-react";
 import { SocialLinks } from "@/components/site/social-icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Camel Cement Tanzania",
   description:
     "Contact Camel Cement for sales, quotations, product guidance, dealer information, technical support, careers and general enquiries.",
-};
+  path: "/contact",
+});
 
 const contactCards = [
   {

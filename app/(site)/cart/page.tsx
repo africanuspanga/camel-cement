@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Section, Eyebrow } from "@/components/site/section";
 import { CartView } from "@/components/cart/cart-view";
 import { getProductPricesTzs } from "@/lib/cart/pricing-server";
 import { formatTzs } from "@/lib/cart/pricing";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Your Cart | Camel Cement",
   description:
     "Review your Camel Cement order — bag quantities, estimated weight and subtotal — then submit it as an order request to our sales team.",
-};
+  path: "/cart",
+  noIndex: true,
+});
+
+// Prerendered and served from the CDN; admin edits refresh it immediately
+// (lib/admin/revalidate.ts). The 5-minute window is only a safety net.
+export const revalidate = 300;
 
 export default async function CartPage() {
   const prices = await getProductPricesTzs();

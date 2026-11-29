@@ -2,7 +2,7 @@ import Image from "next/image";
 import { StarIcon } from "lucide-react";
 
 import { Section, SectionHeading } from "@/components/site/section";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { fallbackTestimonials, type Testimonial } from "@/lib/testimonials";
 
 /**
@@ -103,7 +103,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
 }
 
 async function getTestimonials(): Promise<Testimonial[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   if (!supabase) return fallbackTestimonials;
 
   const { data, error } = await supabase

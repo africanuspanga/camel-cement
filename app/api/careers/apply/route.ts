@@ -9,7 +9,9 @@ import {
 
 export const runtime = "nodejs";
 
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MB
+// Vercel rejects request bodies over 4.5 MB before this route runs, so the
+// CV and supporting file must fit in 4 MB together (checked in the form too).
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // 4 MB
 
 const ALLOWED_EXTENSIONS = [".pdf", ".doc", ".docx"];
 const ALLOWED_MIME_TYPES = [
@@ -51,7 +53,7 @@ function validateUpload(
     return { ok: true, file: null };
   }
   if (file.size > MAX_UPLOAD_BYTES) {
-    return { ok: false, error: "Files must be 5 MB or smaller." };
+    return { ok: false, error: "Files must be 4 MB or smaller." };
   }
   const name = file.name.toLowerCase();
   const extensionOk = ALLOWED_EXTENSIONS.some((ext) => name.endsWith(ext));
@@ -156,6 +158,18 @@ export async function POST(request: Request) {
     if (!supportingCheck.ok) {
       return NextResponse.json(
         { ok: false, persisted: false, error: supportingCheck.error },
+        { status: 400 }
+      );
+    }
+    const totalBytes =
+      (cvCheck.file?.size ?? 0) + (supportingCheck.file?.size ?? 0);
+    if (totalBytes > MAX_UPLOAD_BYTES) {
+      return NextResponse.json(
+        {
+          ok: false,
+          persisted: false,
+          error: "Your files must be 4 MB or smaller in total.",
+        },
         { status: 400 }
       );
     }

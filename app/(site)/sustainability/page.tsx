@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { FeatureRows } from "@/components/site/feature-rows";
@@ -15,11 +16,12 @@ import {
   UsersIcon,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Sustainability and CSR | Camel Cement Tanzania",
   description:
     "Explore Camel Cement's commitment to responsible operations, safety, resource efficiency, people, communities and continuous improvement.",
-};
+  path: "/sustainability",
+});
 
 const focusAreas = [
   {

@@ -84,7 +84,7 @@ const galleryItems = [
   { title: "Camel Cement Ngamia 42.5N", kind: "image", src: "/products/ngamia-42-5n.png", category: "Products", display_order: 12 },
   { title: "Camel Cement ImaraPlus 42.5R", kind: "image", src: "/products/imaraplus-42-5r.png", category: "Products", display_order: 13 },
   { title: "Camel Cement Duramax 42.5R", kind: "image", src: "/products/duramax-42-5r.png", category: "Products", display_order: 14 },
-  { title: "Camel Cement brand film", kind: "video", src: "/videos/hero-background.mp4", poster: "/gallery/gallery-2.jpg", category: "Brand", display_order: 12 },
+  { title: "Camel Cement brand film", kind: "video", src: "/videos/hero-v2.mp4", poster: "/gallery/gallery-2.jpg", category: "Brand", display_order: 12 },
 ];
 
 const inThirtyDays = new Date(Date.now() + 30 * 24 * 3600 * 1000)

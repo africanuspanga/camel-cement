@@ -1,6 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import {
+  revalidateCareersPages,
+  revalidateDealerPages,
+  revalidatePricedPages,
+} from "@/lib/admin/revalidate";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -243,7 +248,7 @@ export async function toggleProductActive(
     { active }
   );
 
-  revalidatePath("/admin/products");
+  revalidatePricedPages();
   return { ok: true };
 }
 
@@ -299,7 +304,7 @@ export async function addDealer(input: {
     region: parsed.data.region,
   });
 
-  revalidatePath("/admin/dealers");
+  revalidateDealerPages();
   return { ok: true };
 }
 
@@ -385,7 +390,7 @@ export async function createVacancy(input: {
     title: parsed.data.title,
   });
 
-  revalidatePath("/admin/careers");
+  revalidateCareersPages();
   return { ok: true };
 }
 
@@ -411,7 +416,7 @@ export async function setVacancyPublished(
     { published }
   );
 
-  revalidatePath("/admin/careers");
+  revalidateCareersPages();
   return { ok: true };
 }
 
@@ -482,6 +487,8 @@ export async function upsertSiteSetting(
   });
 
   revalidatePath("/admin/settings");
+  // Settings feed public pages (e.g. the bag price), so refresh those too.
+  revalidatePricedPages();
   return { ok: true };
 }
 

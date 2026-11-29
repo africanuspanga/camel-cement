@@ -35,7 +35,7 @@ const footerColumns = [
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Use", href: "/terms" },
       { label: "Cookie Preferences", href: "/privacy#cookies" },
-      { label: "Amsons Group", href: "https://amsonsgroup.net" },
+      { label: "Amsons Group", href: site.groupUrl },
     ],
   },
 ];
@@ -65,15 +65,17 @@ export function SiteFooter() {
 
         {footerColumns.map((column) => (
           <nav key={column.title} aria-label={column.title}>
-            <h3 className="text-label mb-4 uppercase tracking-wider text-white/60">
+            <h2 className="text-label mb-4 uppercase tracking-wider text-white/60">
               {column.title}
-            </h3>
-            <ul className="space-y-2.5">
+            </h2>
+            {/* Padding instead of list spacing: same 31px rhythm as before,
+                but the whole row is tappable (was a 21px target). */}
+            <ul>
               {column.links.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-[15px] text-white/85 transition-colors hover:text-camel-yellow-500"
+                    className="inline-block py-[5px] text-[15px] text-white/85 transition-colors hover:text-camel-yellow-500"
                   >
                     {link.label}
                   </Link>

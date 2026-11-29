@@ -24,11 +24,15 @@ export function ProductCard({
   product,
   priority = false,
   priceTzs = PRICE_PER_BAG_TZS,
+  headingLevel = "h3",
 }: {
   product: Product;
   priority?: boolean;
   priceTzs?: number;
+  /** "h2" where the grid sits straight under the page h1 (e.g. /products). */
+  headingLevel?: "h2" | "h3";
 }) {
+  const Heading = headingLevel;
   const { shown, extra } = applicationChips(product.bestFor);
 
   return (
@@ -69,14 +73,14 @@ export function ProductCard({
         <p className="text-[0.6875rem] font-bold uppercase tracking-[0.09em] text-concrete-600">
           {product.eyebrow}
         </p>
-        <h3 className="text-h3 text-concrete-950">
+        <Heading className="text-h3 text-concrete-950">
           <Link
             href={`/products/${product.slug}`}
             className="after:absolute after:inset-0"
           >
             {product.friendlyName}
           </Link>
-        </h3>
+        </Heading>
         <p className="text-sm leading-relaxed text-concrete-800">
           {product.description}
         </p>
@@ -108,13 +112,14 @@ export function ProductCard({
           </div>
           {/* One primary action. "View Details" and "Calculate" step back to
               text links — two competing pills is what made the card read as a
-              template rather than a shopfront. */}
+              template rather than a shopfront. The links carry py-2.5 with a
+              matching negative margin: ~41px tap targets, unchanged layout. */}
           <AddToCartButton slug={product.slug} size="sm" className="h-11 w-full" />
           <div className="flex items-center justify-between gap-3">
             <Button
               asChild
               variant="link"
-              className="h-auto p-0 text-sm font-bold text-camel-green-700 hover:text-camel-green-800"
+              className="-my-2.5 h-auto p-0 py-2.5 text-sm font-bold text-camel-green-700 hover:text-camel-green-800"
             >
               <Link href={`/products/${product.slug}`}>
                 View Details
@@ -126,7 +131,7 @@ export function ProductCard({
             </Button>
             <Link
               href={`/calculator?product=${product.slug}`}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-concrete-700 transition-colors hover:text-camel-black"
+              className="-my-2.5 inline-flex items-center gap-1.5 py-2.5 text-sm font-semibold text-concrete-700 transition-colors hover:text-camel-black"
             >
               <CalculatorIcon className="size-4" aria-hidden="true" />
               Calculate

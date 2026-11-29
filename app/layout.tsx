@@ -3,7 +3,10 @@ import { Manrope, Inter } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
-import { JsonLd, organizationJsonLd } from "@/lib/seo";
+import { ContactClickTracker } from "@/components/site/contact-click-tracker";
+import { JsonLd, siteJsonLd } from "@/lib/seo";
+import { DEFAULT_SHARE_IMAGE } from "@/lib/metadata";
+import { site } from "@/lib/site";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -18,19 +21,25 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-  ),
+  // Always the production origin, so canonicals and share URLs never point
+  // at a preview deployment, localhost or the redirecting non-www host.
+  metadataBase: new URL(site.url),
   title: {
     default: "Camel Cement Tanzania | We Build Stronger",
     template: "%s | Camel Cement",
   },
   description:
     "Discover Camel Cement products for homes, commercial construction and infrastructure. Compare cement grades, calculate materials, find a dealer and request a quote.",
+  // Fallbacks for pages that don't use pageMetadata() (e.g. the 404 page).
   openGraph: {
-    siteName: "Camel Cement",
+    siteName: site.name,
     locale: "en_TZ",
     type: "website",
+    images: [DEFAULT_SHARE_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [DEFAULT_SHARE_IMAGE.url],
   },
 };
 
@@ -47,9 +56,12 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         {children}
         <Toaster position="bottom-right" />
-        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={siteJsonLd()} />
         {process.env.NEXT_PUBLIC_GA_ID ? (
-          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+          <>
+            <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+            <ContactClickTracker />
+          </>
         ) : null}
       </body>
     </html>

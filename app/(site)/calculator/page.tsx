@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Suspense } from "react";
 import { Section, Eyebrow } from "@/components/site/section";
 import { Calculator } from "@/components/calculator/calculator";
@@ -7,11 +8,12 @@ import {
   CalculatorCta,
 } from "@/components/calculator/how-it-works";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Cement Calculator Tanzania | Estimate Cement for Your Project",
   description:
     "Estimate cement requirements for slabs, foundations, columns, beams, blockwork, plastering, screed and general concrete using Camel Cement's material calculator.",
-};
+  path: "/calculator",
+});
 
 function CalculatorFallback() {
   return (

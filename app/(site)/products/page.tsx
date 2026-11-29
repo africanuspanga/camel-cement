@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { ProductCard } from "@/components/site/product-card";
 import { getProductPricesTzs } from "@/lib/cart/pricing-server";
@@ -22,11 +23,16 @@ import {
   InfoIcon,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Camel Cement Products | PowerCrete, PowerCem, SupaImara, DuraStone, Ngamia, ImaraPlus, Duramax",
   description:
     "Compare the seven Camel Cement products and choose the right one for masonry, structural concrete, precast work, roads, bridges, plastering and more.",
-};
+  path: "/products",
+});
+
+// Prerendered and served from the CDN; admin edits refresh it immediately
+// (lib/admin/revalidate.ts). The 5-minute window is only a safety net.
+export const revalidate = 300;
 
 const stickyCellClasses =
   "sticky left-0 z-10 w-44 min-w-44 bg-white whitespace-normal align-top";
@@ -84,6 +90,7 @@ export default async function ProductsPage() {
                 product={product}
                 priority={i < 2}
                 priceTzs={prices[product.slug]}
+                headingLevel="h2"
               />
             ))}
           </div>

@@ -2,22 +2,13 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ArrowRightIcon, MapPinIcon } from "lucide-react";
+import { HeroVideo } from "@/components/home/hero-video";
 
 export function HomeHero() {
   return (
     <section className="relative isolate overflow-hidden bg-camel-black">
-      {/* Background video with deep green overlay for contrast */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
-      >
-        <source src="/videos/hero-background.mp4" type="video/mp4" />
-      </video>
+      {/* Poster + background video, with a dark overlay for contrast */}
+      <HeroVideo />
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-b from-camel-black/80 via-camel-black/60 to-camel-black/85"

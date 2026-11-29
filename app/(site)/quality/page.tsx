@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Image from "next/image";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { FeatureRows } from "@/components/site/feature-rows";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRightIcon,
@@ -21,11 +22,16 @@ import {
   WarehouseIcon,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Camel Cement Quality Assurance and Standards",
   description:
     "Learn how Camel Cement supports dependable performance through standards compliance, quality-focused manufacturing, testing, packaging and approved certifications.",
-};
+  path: "/quality",
+});
+
+// Prerendered and served from the CDN; admin edits refresh it immediately
+// (lib/admin/revalidate.ts). The 5-minute window is only a safety net.
+export const revalidate = 300;
 
 const certifications = [
   {
@@ -130,7 +136,7 @@ const downloads = [
 ];
 
 async function getQualityDocuments() {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   if (!supabase) return [];
   const { data } = await supabase
     .from("resources")
