@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 
 import { GalleryGrid, type GalleryItem } from "@/components/gallery/gallery-grid";
 import { Eyebrow, Section } from "@/components/site/section";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Media Gallery | Camel Cement",
   description:
     "Photos and videos from Camel Cement projects, our Mbagala factory, delivery operations and product range across Tanzania.",
-};
+  path: "/gallery",
+});
 
 /**
  * Static fallback mirroring scripts/seed-extras.ts so the page still renders
@@ -31,7 +33,7 @@ const FALLBACK_ITEMS: GalleryItem[] = [
   { title: "Camel Cement Ngamia 42.5N", kind: "image", src: "/products/ngamia-42-5n.png", category: "Products" },
   { title: "Camel Cement ImaraPlus 42.5R", kind: "image", src: "/products/imaraplus-42-5r.png", category: "Products" },
   { title: "Camel Cement Duramax 42.5R", kind: "image", src: "/products/duramax-42-5r.png", category: "Products" },
-  { title: "Camel Cement brand film", kind: "video", src: "/videos/hero-background.mp4", category: "Brand" },
+  { title: "Camel Cement brand film", kind: "video", src: "/videos/hero-v2.mp4", category: "Brand" },
 ].map((item, index) => ({
   ...item,
   id: `fallback-${index + 1}`,
@@ -40,7 +42,7 @@ const FALLBACK_ITEMS: GalleryItem[] = [
 }));
 
 async function getGalleryItems(): Promise<GalleryItem[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   if (!supabase) return FALLBACK_ITEMS;
 
   const { data, error } = await supabase

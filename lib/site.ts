@@ -1,7 +1,14 @@
 export const site = {
   name: "Camel Cement",
+  /**
+   * Canonical production origin (https + www; camelcement.com 308-redirects
+   * here). Every canonical, sitemap, robots and structured-data URL is built
+   * from this, so search engines only ever see one host.
+   */
+  url: "https://www.camelcement.com",
   tagline: "We Build Stronger",
   group: "Amsons Group",
+  groupUrl: "https://amsonsgroup.net",
   legalEntity: "Amsons Industries (T) Ltd",
   brandRelationship: "A member of Amsons Group",
   positioning: "Building Stronger. Together.",

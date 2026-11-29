@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { SignInCard } from "@/components/account/sign-in-card";
@@ -19,11 +20,13 @@ import {
   PackageIcon,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "My Account | Camel Cement",
   description:
     "Save your delivery details, review past Camel Cement orders and reorder in one tap.",
-};
+  path: "/account",
+  noIndex: true,
+});
 
 export const dynamic = "force-dynamic";
 

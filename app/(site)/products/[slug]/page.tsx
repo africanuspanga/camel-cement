@@ -28,7 +28,8 @@ import {
   getProduct,
   products,
 } from "@/lib/products";
-import { JsonLd, productJsonLd } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
+import { pageMetadata } from "@/lib/metadata";
 import { AddToCartButton } from "@/components/cart/add-to-cart";
 import { formatTzs } from "@/lib/cart/pricing";
 import { getProductPricesTzs, priceFor } from "@/lib/cart/pricing-server";
@@ -57,13 +58,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) return {};
-  return {
+  return pageMetadata({
     title: product.seoTitle,
     description: product.seoDescription,
-  };
+    path: `/products/${product.slug}`,
+    image: {
+      url: `/og/products/${product.slug}.jpg`,
+      width: 1200,
+      height: 630,
+      alt: `Camel Cement ${product.friendlyName} ${product.grade} cement bag`,
+    },
+  });
 }
 
-// Price is fetched at render; regenerate periodically so admin price edits show
+// Prerendered and served from the CDN. Admin price edits refresh it at once
+// (revalidatePricedPages); the 5-minute window is only a safety net.
 export const revalidate = 300;
 
 const tabTriggerClasses =
@@ -127,6 +136,13 @@ export default async function ProductDetailPage({
   return (
     <>
       <JsonLd data={productJsonLd(product, priceTzs)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Products", path: "/products" },
+          { name: product.friendlyName, path: `/products/${product.slug}` },
+        ])}
+      />
 
       {/* Hero */}
       <Section surface="white" className="pt-8 md:pt-12 lg:pt-14">
@@ -249,7 +265,13 @@ export default async function ProductDetailPage({
       <Section surface="canvas">
         <div className="container-site">
           <Tabs defaultValue="overview" className="gap-8">
-            <TabsList className="h-auto w-full flex-wrap justify-start gap-1.5 rounded-full border border-concrete-200 bg-white p-1.5 sm:w-fit">
+            {/*
+              The base list is `group-data-horizontal/tabs:h-8`. A plain h-auto
+              can't override a variant-prefixed class (tailwind-merge treats
+              them as different), so on narrow phones the wrapped tabs spilled
+              over the panel. The override must carry the same variant.
+            */}
+            <TabsList className="w-full flex-wrap justify-start gap-1.5 rounded-2xl border border-concrete-200 bg-white p-1.5 group-data-horizontal/tabs:h-auto sm:w-fit sm:rounded-full">
               <TabsTrigger value="overview" className={tabTriggerClasses}>
                 Overview
               </TabsTrigger>
@@ -264,7 +286,7 @@ export default async function ProductDetailPage({
               </TabsTrigger>
             </TabsList>
 
-            <TabsContent value="overview">
+            <TabsContent value="overview" forceMount className="data-[state=inactive]:hidden">
               <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
                 <h2 className="text-h3 text-concrete-950">Key Features</h2>
                 <ul className="mt-6 grid gap-4 md:grid-cols-2">
@@ -284,7 +306,7 @@ export default async function ProductDetailPage({
               </div>
             </TabsContent>
 
-            <TabsContent value="applications">
+            <TabsContent value="applications" forceMount className="data-[state=inactive]:hidden">
               <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
                 <h2 className="text-h3 text-concrete-950">
                   Primary Applications
@@ -305,7 +327,7 @@ export default async function ProductDetailPage({
               </div>
             </TabsContent>
 
-            <TabsContent value="technical">
+            <TabsContent value="technical" forceMount className="data-[state=inactive]:hidden">
               <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
                 <h2 className="text-h3 text-concrete-950">
                   Technical Specifications
@@ -346,7 +368,7 @@ export default async function ProductDetailPage({
               </div>
             </TabsContent>
 
-            <TabsContent value="storage">
+            <TabsContent value="storage" forceMount className="data-[state=inactive]:hidden">
               <div className="grid gap-6 lg:grid-cols-2">
                 <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
                   <div className="flex size-11 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">

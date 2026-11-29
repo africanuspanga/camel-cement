@@ -19,6 +19,7 @@ export type ActionResult = { ok: boolean; error?: string };
 
 function revalidateResources() {
   revalidatePath("/resources");
+  revalidatePath("/quality");
   revalidatePath("/admin/resources");
 }
 

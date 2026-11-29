@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { PRICE_PER_BAG_TZS } from "@/lib/cart/pricing";
 import { products } from "@/lib/products";
 
@@ -8,11 +8,11 @@ export type ProductPrices = Record<string, number>;
 
 /**
  * Live bag price from site_settings (key: cement_price_tzs), admin-editable.
- * Cached per request; falls back to the default when Supabase is unavailable.
+ * Deduplicated per render; falls back to the default when Supabase is unavailable.
  */
 export const getBagPriceTzs = cache(async (): Promise<number> => {
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     if (!supabase) return PRICE_PER_BAG_TZS;
     const { data } = await supabase
       .from("site_settings")
@@ -41,7 +41,7 @@ export const getProductPricesTzs = cache(async (): Promise<ProductPrices> => {
   );
 
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
     if (!supabase) return prices;
     const { data, error } = await supabase
       .from("products")

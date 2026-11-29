@@ -1,49 +1,72 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
 import { articles } from "@/lib/articles";
+import { site } from "@/lib/site";
+import { createPublicClient } from "@/lib/supabase/public";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// Vacancies come from the database; createVacancy/setVacancyPublished also
+// refresh this file immediately (lib/admin/revalidate.ts).
+export const revalidate = 3600;
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = [
-    "",
-    "/about",
-    "/products",
-    "/products/finder",
-    "/calculator",
-    "/quality",
-    "/sustainability",
-    "/projects",
-    "/dealers",
-    "/resources",
-    "/news",
-    "/careers",
-    "/contact",
-    "/request-quote",
-    "/order",
-    "/faq",
-    "/privacy",
-    "/terms",
-  ].map((path) => ({
-    url: `${BASE}${path}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: path === "" ? 1 : 0.7,
+/**
+ * Only pages meant to be found in search. Cart and account are noindex, so
+ * they are left out. `lastModified` is only set where we know a real date:
+ * a date that changes on every build teaches Google to ignore it.
+ */
+const STATIC_PATHS = [
+  "/",
+  "/about",
+  "/products",
+  "/products/finder",
+  "/calculator",
+  "/quality",
+  "/sustainability",
+  "/projects",
+  "/dealers",
+  "/resources",
+  "/news",
+  "/gallery",
+  "/careers",
+  "/contact",
+  "/request-quote",
+  "/order",
+  "/faq",
+  "/privacy",
+  "/terms",
+];
+
+async function vacancyEntries(): Promise<MetadataRoute.Sitemap> {
+  const supabase = createPublicClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("vacancies")
+    .select("slug, posted_at")
+    .eq("published", true);
+  if (error || !data) return [];
+  return data.map((row) => ({
+    url: `${site.url}/careers/${row.slug}`,
+    ...(row.posted_at ? { lastModified: new Date(row.posted_at) } : {}),
+  }));
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const staticEntries = STATIC_PATHS.map((path) => ({
+    url: path === "/" ? site.url : `${site.url}${path}`,
   }));
 
-  const productRoutes = products.map((product) => ({
-    url: `${BASE}/products/${product.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.9,
+  const productEntries = products.map((product) => ({
+    url: `${site.url}/products/${product.slug}`,
   }));
 
-  const articleRoutes = articles.map((article) => ({
-    url: `${BASE}/news/${article.slug}`,
+  const articleEntries = articles.map((article) => ({
+    url: `${site.url}/news/${article.slug}`,
     lastModified: new Date(article.publishedAt),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...articleRoutes];
+  return [
+    ...staticEntries,
+    ...productEntries,
+    ...articleEntries,
+    ...(await vacancyEntries()),
+  ];
 }

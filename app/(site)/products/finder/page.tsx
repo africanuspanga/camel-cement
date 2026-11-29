@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { ProductFinder } from "@/components/products/product-finder";
 import { getProductPricesTzs } from "@/lib/cart/pricing-server";
 import { Section, Eyebrow } from "@/components/site/section";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Find My Cement | Camel Cement Product Finder",
   description:
     "Answer a few simple questions about what you are building, the work being carried out and the performance you need. We will guide you towards the most suitable Camel Cement grade and the next practical step.",
-};
+  path: "/products/finder",
+});
+
+// Prerendered and served from the CDN; admin edits refresh it immediately
+// (lib/admin/revalidate.ts). The 5-minute window is only a safety net.
+export const revalidate = 300;
 
 export default async function ProductFinderPage() {
   const prices = await getProductPricesTzs();

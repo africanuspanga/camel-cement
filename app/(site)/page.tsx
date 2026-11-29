@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { existsSync } from "fs";
 import { join } from "path";
 import Link from "next/link";
@@ -35,11 +36,16 @@ import {
   WarehouseIcon,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Camel Cement Tanzania | We Build Stronger",
   description:
     "Discover Camel Cement products for homes, commercial construction and infrastructure. Compare cement grades, calculate materials, find a dealer and request a quote.",
-};
+  path: "/",
+});
+
+// Prerendered and served from the CDN; admin edits refresh it immediately
+// (lib/admin/revalidate.ts). The 5-minute window is only a safety net.
+export const revalidate = 300;
 
 const whyItems = [
   {

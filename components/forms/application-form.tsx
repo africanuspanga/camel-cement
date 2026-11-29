@@ -28,6 +28,7 @@ import {
 import { SuccessScreen } from "@/components/forms/success-screen";
 import { regions } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 const WORK_EXPERIENCE_OPTIONS = [
   "0-2 years",
@@ -44,7 +45,9 @@ const EDUCATION_OPTIONS = [
   "Other",
 ];
 
-const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
+// Both files travel in one request, and Vercel rejects request bodies over
+// 4.5 MB before our code runs. So the limit is 4 MB for the two together.
+const MAX_TOTAL_BYTES = 4 * 1024 * 1024; // 4 MB
 const ACCEPTED_EXTENSIONS = [".pdf", ".doc", ".docx"];
 const ACCEPT_ATTRIBUTE = ".pdf,.doc,.docx";
 
@@ -90,8 +93,8 @@ function checkFile(file: File | null, required: boolean): string | undefined {
   if (!ACCEPTED_EXTENSIONS.some((ext) => name.endsWith(ext))) {
     return "Only PDF, DOC or DOCX files are accepted";
   }
-  if (file.size > MAX_FILE_BYTES) {
-    return "The file must be 5 MB or smaller";
+  if (file.size > MAX_TOTAL_BYTES) {
+    return "The file must be 4 MB or smaller";
   }
   return undefined;
 }
@@ -165,6 +168,15 @@ export function ApplicationForm({
     );
     if (supportingError) next.supporting = supportingError;
 
+    const totalBytes =
+      (cvRef.current?.files?.[0]?.size ?? 0) +
+      (supportingRef.current?.files?.[0]?.size ?? 0);
+    if (!cvError && !supportingError && totalBytes > MAX_TOTAL_BYTES) {
+      next.supporting = `Your files add up to ${(totalBytes / (1024 * 1024)).toFixed(
+        1
+      )} MB. Together they must be 4 MB or smaller.`;
+    }
+
     if (!form.consent) next.consent = "Please confirm consent before applying";
     return next;
   }
@@ -210,6 +222,7 @@ export function ApplicationForm({
         return;
       }
       setResult({ reference: json.reference, persisted: json.persisted });
+      trackEvent("generate_lead", { form: "job_application" });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       toast.error("Network error. Please check your connection and try again.");
@@ -466,7 +479,7 @@ export function ApplicationForm({
           className={fileInputClass}
         />
         <p id="apply-cv-note" className="text-xs font-semibold text-concrete-600">
-          PDF, DOC or DOCX, maximum 5 MB.
+          PDF, DOC or DOCX, maximum 4 MB.
         </p>
         <FieldError id="apply-cv-error">{errors.cv}</FieldError>
       </FieldGroup>
@@ -492,7 +505,7 @@ export function ApplicationForm({
           id="apply-supporting-note"
           className="text-xs font-semibold text-concrete-600"
         >
-          Certificates or a portfolio. PDF, DOC or DOCX, maximum 5 MB.
+          Certificates or a portfolio. PDF, DOC or DOCX. Both files together up to 4 MB.
         </p>
         <FieldError id="apply-supporting-error">{errors.supporting}</FieldError>
       </FieldGroup>

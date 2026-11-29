@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Section, Eyebrow } from "@/components/site/section";
 import { LEGAL_LAST_UPDATED, site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy | Camel Cement",
   description:
     "How Camel Cement collects, uses, stores and protects information submitted through the website, forms, quotations, orders, career applications and the Camel Build Assistant.",
-};
+  path: "/privacy",
+});
 
 const sections: { id?: string; heading: string; paragraphs: string[] }[] = [
   {

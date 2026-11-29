@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import {
   DealerDirectory,
   type Dealer,
 } from "@/components/dealers/dealer-directory";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { MapPinIcon } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Find Camel Cement Dealers in Tanzania",
   description:
     "Search for Camel Cement sales contacts and authorised dealers by region, district and location across Tanzania.",
-};
+  path: "/dealers",
+});
+
+// Prerendered and served from the CDN; admin edits refresh it immediately
+// (lib/admin/revalidate.ts). The 5-minute window is only a safety net.
+export const revalidate = 300;
 
 async function getDealers(): Promise<Dealer[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("dealers")

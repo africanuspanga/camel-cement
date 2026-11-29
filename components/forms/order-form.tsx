@@ -39,6 +39,7 @@ import { products, getProduct } from "@/lib/products";
 import { regions } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { orderSchema } from "@/lib/validation/forms";
+import { trackEvent } from "@/lib/analytics";
 
 const BAG_WEIGHT_KG = 50;
 
@@ -266,6 +267,7 @@ function OrderFormInner({ prefill }: { prefill: RememberedDetails | null }) {
         siteAddress: form.siteAddress,
       });
       setResult({ reference: json.reference, persisted: json.persisted });
+      trackEvent("generate_lead", { form: "order", bags: totalBags });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       toast.error(

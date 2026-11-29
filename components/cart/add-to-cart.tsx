@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/lib/cart/cart-context";
 import { getProduct } from "@/lib/products";
 import { cn } from "@/lib/utils";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * Yellow "Add to Cart" pill. `size="sm"` is the compact variant for product
@@ -25,6 +26,9 @@ export function AddToCartButton({
   const handleClick = () => {
     addBags(slug, 1);
     const product = getProduct(slug);
+    trackEvent("add_to_cart", {
+      items: [{ item_id: slug, item_name: product?.friendlyName ?? slug, quantity: 1 }],
+    });
     toast.success("Added to cart", {
       description: product
         ? `Camel Cement ${product.grade} ${product.friendlyName} · 1 × 50 kg bag`

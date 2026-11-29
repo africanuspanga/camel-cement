@@ -6,7 +6,8 @@ import { ArticleImage } from "@/components/site/article-image";
 import { ShareButtons } from "@/components/site/share-buttons";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/lib/markdown";
-import { JsonLd, articleJsonLd } from "@/lib/seo";
+import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { pageMetadata } from "@/lib/metadata";
 import { articles, getArticle } from "@/lib/articles";
 import {
   ArrowRightIcon,
@@ -28,17 +29,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return {};
-  return {
+  return pageMetadata({
     title: article.seoTitle,
     description: article.seoDescription,
-    openGraph: {
-      title: article.seoTitle,
-      description: article.seoDescription,
-      type: "article",
-      publishedTime: article.publishedAt,
-      images: article.image ? [{ url: article.image }] : undefined,
-    },
-  };
+    path: `/news/${article.slug}`,
+    // Compressed 1200×630 copies: WhatsApp drops large preview images.
+    image: article.image
+      ? {
+          url: `/og/news/${article.slug}.jpg`,
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        }
+      : undefined,
+    article: { publishedTime: article.publishedAt, section: article.category },
+  });
 }
 
 function formatDate(value: string): string {
@@ -70,6 +75,13 @@ export default async function ArticlePage({
   return (
     <>
       <JsonLd data={articleJsonLd(article)} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "News", path: "/news" },
+          { name: article.title, path: `/news/${article.slug}` },
+        ])}
+      />
 
       {/* Article header */}
       <Section surface="canvas" className="border-b border-concrete-200">

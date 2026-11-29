@@ -1,29 +1,27 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { faqs } from "@/lib/faqs";
 import { site } from "@/lib/site";
+import { JsonLd, faqJsonLd } from "@/lib/seo";
 import {
   ArrowRightIcon,
   CalculatorIcon,
+  ChevronDownIcon,
   MessageCircleQuestionIcon,
   PackageIcon,
   ShoppingCartIcon,
   WarehouseIcon,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Frequently Asked Questions | Camel Cement",
   description:
     "Answers to common questions about Camel Cement products, grades, ordering, quotations, the material calculator and correct cement storage.",
-};
+  path: "/faq",
+});
 
 const categoryOrder = [
   { key: "Products", label: "Product Questions", icon: PackageIcon },
@@ -35,6 +33,8 @@ const categoryOrder = [
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={faqJsonLd(faqs)} />
+
       {/* Hero */}
       <Section surface="canvas" className="border-b border-concrete-200">
         <div className="container-site">
@@ -69,22 +69,31 @@ export default function FaqPage() {
                     {category.label}
                   </h2>
                 </div>
-                <Accordion
-                  type="single"
-                  collapsible
-                  className="rounded-lg border border-concrete-200 bg-white px-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
-                >
+                {/*
+                  Native <details>: every answer is in the HTML, so Google and
+                  AI crawlers can read it (a Radix accordion unmounts closed
+                  answers). `name` keeps one answer open per group, as before.
+                */}
+                <div className="rounded-lg border border-concrete-200 bg-white px-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)]">
                   {items.map((faq) => (
-                    <AccordionItem key={faq.question} value={faq.question}>
-                      <AccordionTrigger className="py-5 text-left font-bold text-concrete-950 hover:text-camel-black hover:no-underline">
+                    <details
+                      key={faq.question}
+                      name={`faq-${category.key}`}
+                      className="group/faq not-last:border-b not-last:border-concrete-200"
+                    >
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-lg py-5 text-left font-bold text-concrete-950 outline-none transition-colors hover:text-camel-black focus-visible:ring-3 focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden">
                         {faq.question}
-                      </AccordionTrigger>
-                      <AccordionContent className="pb-5 text-[15px] leading-relaxed text-concrete-800">
+                        <ChevronDownIcon
+                          aria-hidden="true"
+                          className="mt-1 size-4 shrink-0 text-concrete-600 transition-transform duration-200 group-open/faq:rotate-180 motion-reduce:transition-none"
+                        />
+                      </summary>
+                      <p className="pb-5 text-[15px] leading-relaxed text-concrete-800">
                         {faq.answer}
-                      </AccordionContent>
-                    </AccordionItem>
+                      </p>
+                    </details>
                   ))}
-                </Accordion>
+                </div>
               </div>
             );
           })}

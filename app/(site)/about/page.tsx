@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import Image from "next/image";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
@@ -18,11 +19,12 @@ import {
   UsersIcon,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Camel Cement | Building Tanzania Stronger",
   description:
     "Learn about Camel Cement, our Mbagala manufacturing facility, vision, mission, values and commitment to dependable cement solutions in Tanzania.",
-};
+  path: "/about",
+});
 
 const storyParagraphs = [
   "For years, Camel Cement has been part of Tanzania's construction journey, providing quality cement solutions that support the homes, businesses, communities, and infrastructure that shape our nation.",

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Section, Eyebrow } from "@/components/site/section";
 import { OrderForm } from "@/components/forms/order-form";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Order Camel Cement | Prepare Your Cement Order",
   description:
     "Select Camel Cement products and quantities, provide the delivery or collection details and submit the order for price and availability confirmation.",
-};
+  path: "/order",
+});
 
 /** Signed-in customers get their saved defaults prefilled server-side. */
 async function getSavedDetails() {

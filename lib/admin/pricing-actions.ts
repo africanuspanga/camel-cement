@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from "zod";
-import { revalidatePath } from "next/cache";
+import { revalidatePricedPages } from "@/lib/admin/revalidate";
 import { requireStaff, writeAudit } from "@/lib/admin/staff";
 
 const priceSchema = z
@@ -10,16 +10,6 @@ const priceSchema = z
   .min(500, "Price looks too low")
   .max(1_000_000, "Price looks too high");
 
-/** Revalidates every public surface that renders a price. */
-function revalidatePricedPages() {
-  revalidatePath("/");
-  revalidatePath("/products");
-  revalidatePath("/products/[slug]", "page");
-  revalidatePath("/products/finder");
-  revalidatePath("/cart");
-  revalidatePath("/order");
-  revalidatePath("/admin/products");
-}
 
 /**
  * Sets the retail bag price for a single product. Pass null to clear it and

@@ -2,14 +2,14 @@
 
 # Camel Cement — Project Handover
 
-Last updated: 18 August 2026.
+Last updated: 29 November 2026.
 
 This file is the single source of truth for where the project stands. Read it
 before starting work. Update it when you finish a meaningful chunk.
 
 **Starting a new session?** Read *Last session* immediately below first. It is
-the current state of play, it names the work left unfinished, and it explains a
-brand reversal (green) that earlier rounds of this document argued against.
+the current state of play and names the work left unfinished. The design round
+under it explains a brand reversal (green) that earlier rounds argued against.
 
 ---
 
@@ -28,7 +28,71 @@ Tailwind v4, shadcn/ui, Supabase (Postgres + Auth + Storage), deployed on Vercel
 
 ---
 
-## Last session — 18 August 2026 (design round 2)
+## Last session — 29 November 2026 (pre-launch technical round)
+
+Branch **`prelaunch-checklist`**, uncommitted when the session ended (commit and
+push only on request). Design round 2 *was* merged to `main` and is live. The full
+audit, item by item, is in **`docs/prelaunch-checklist-2026-11.md`**, the record
+of the "Pre-Launch Checklists" pack (01–08). Read that file for what is open.
+
+### What changed, and the rules it creates
+
+- **Public pages are prerendered now.** They used to render on every request
+  because public data was read through the cookie-aware client. Public reads now
+  go through **`createPublicClient()` in `lib/supabase/public.ts`** (anonymous, no
+  cookies). **Never** use it for user-specific data. `/order` and `/account` keep
+  `lib/supabase/server.ts`. Run `npm run build` and check the route table:
+  home, products, quality, projects, dealers and careers should be `○` or `●` with
+  a 5-minute revalidate, not `ƒ`.
+- **Every admin write that changes a public page must refresh it.** Use the
+  helpers in **`lib/admin/revalidate.ts`** (`revalidatePricedPages`,
+  `revalidateCareersPages`, `revalidateDealerPages`) or `revalidatePath`. Miss one
+  and the change only shows up after 5 minutes.
+- **Page metadata goes through `pageMetadata()` in `lib/metadata.ts`.** It builds
+  the canonical URL, the title (adding "| Camel Cement" only if missing), Open
+  Graph, the Twitter card and the share image together. Next merges metadata
+  shallowly, so a page that hand-writes `openGraph` silently drops the share image.
+- **The canonical origin is `site.url` (`https://www.camelcement.com`)**, fixed
+  in code. `NEXT_PUBLIC_SITE_URL` is no longer read; the Vercel value was wrong
+  (`http://camelcement.com`) and had broken the sitemap and robots.txt.
+- **Content inside tabs and accordions must stay in the HTML.** Radix unmounts
+  closed panels, which hides them from Google and AI crawlers. The product tabs
+  use `forceMount` plus `data-[state=inactive]:hidden`; the FAQ uses native
+  `<details>`.
+- **tailwind-merge does not dedupe across variants.** `h-auto` cannot override
+  the shadcn base `group-data-horizontal/tabs:h-8`; the override must carry the
+  same variant. That bug broke the product tabs on phones.
+- Share images live in `public/og/` (default, `products/<slug>.jpg`,
+  `news/<slug>.jpg`). New products and articles need one. Keep each under 250 KB
+  (WhatsApp). Icons come from the file convention (`app/icon.png`,
+  `app/apple-icon.png`, `app/favicon.ico`) plus `app/manifest.ts`.
+- **Hero video:** `public/videos/hero-v2.{webm,mp4}` plus `hero-poster.jpg`,
+  rendered by `components/home/hero-video.tsx`. `/videos/*` is cached for a year,
+  so **give a replacement a new filename**. The old `hero-background.mp4`
+  308-redirects to `hero-v2.mp4` because a gallery row still uses that URL.
+- **GA4 events** go through `trackEvent()` in `lib/analytics.ts`; contact links
+  are tracked by `components/site/contact-click-tracker.tsx`.
+- Next.js is on 16.4.6. Security headers are set in `next.config.ts`. `/llms.txt`
+  is generated from `lib/products.ts` and `lib/articles.ts`.
+- Job applications are capped at 4 MB for both files together, because Vercel
+  rejects request bodies over 4.5 MB.
+
+### Open, needing the client or a dashboard
+
+Details are in the checklist doc. In short:
+- Fix the 4 broken gallery rows in Admin → Gallery.
+- Verify Google Search Console and Bing Webmaster Tools, and submit the sitemap.
+- Mark the GA4 Key events.
+- Decide on cookie consent.
+- Set an OpenAI budget and Vercel Firewall rate limits.
+- Move the admin uploads to direct-to-storage uploads (needs a supervised test).
+- Replace `xlsx`.
+- Pin the function region next to the Supabase region.
+- Run PageSpeed on the live site after deploy.
+
+---
+
+## Previous session — 18 August 2026 (design round 2)
 
 Branch **`design-round-2`**, commit `4a8060f`, pushed to GitHub. **Not merged to
 `main`** — merging fires a production deploy and that was left as the client's
@@ -221,7 +285,7 @@ Everything below is done, builds clean, and was verified in a browser.
 ### Product range — rebuilt twice, now SEVEN products
 
 The range moved from 4 grades → 5 (adding OPC) → **7 branded products** when the
-client supplied new bag artwork (`public/new bags/`).
+client supplied new bag artwork (`design-assets/bag-artwork/`, moved out of `public/` so it is not deployed).
 
 | Product | Grade | Cement type (from the bag) |
 |---|---|---|

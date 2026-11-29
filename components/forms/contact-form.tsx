@@ -32,6 +32,7 @@ import {
   enquiryTypes,
   preferredContactMethods,
 } from "@/lib/validation/forms";
+import { trackEvent } from "@/lib/analytics";
 
 interface ContactFormState {
   enquiryType: string;
@@ -143,6 +144,7 @@ export function ContactForm() {
         return;
       }
       setResult({ reference: json.reference, persisted: json.persisted });
+      trackEvent("generate_lead", { form: "contact" });
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       toast.error(

@@ -42,7 +42,7 @@ export const CERTIFICATION_STANDARD = "TZS 727-1 / EAS 18-1 (TBS)";
 /**
  * The seven-product range from the new bag designs supplied in August 2026.
  * Names, cement types, strength classes and bag weights are transcribed
- * directly from the artwork in `public/new bags`. Application lists carry over
+ * directly from the artwork in `design-assets/bag-artwork`. Application lists carry over
  * the grade-level guidance the client approved in the website review; the
  * per-product marketing angles still need their sign-off.
  */

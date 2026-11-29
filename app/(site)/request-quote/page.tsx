@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { Suspense } from "react";
 import { Section, Eyebrow } from "@/components/site/section";
 import { QuoteForm } from "@/components/forms/quote-form";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Request a Camel Cement Quotation",
   description:
     "Request a quotation for Camel Cement products. Submit the product, quantity, project location, delivery preference and required date.",
-};
+  path: "/request-quote",
+});
 
 export default function RequestQuotePage() {
   return (

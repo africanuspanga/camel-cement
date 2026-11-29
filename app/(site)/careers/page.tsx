@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { FeatureRows } from "@/components/site/feature-rows";
 import { TalentForm } from "@/components/forms/talent-form";
 import { Badge } from "@/components/ui/badge";
-import { createClient } from "@/lib/supabase/server";
+import { createPublicClient } from "@/lib/supabase/public";
 import { Button } from "@/components/ui/button";
 import {
   AwardIcon,
@@ -24,11 +25,16 @@ import {
   UsersIcon,
 } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Careers at Camel Cement Tanzania",
   description:
     "Explore career opportunities at Camel Cement and apply to join a team committed to safety, quality, teamwork, innovation and building Tanzania.",
-};
+  path: "/careers",
+});
+
+// Prerendered and served from the CDN; admin edits refresh it immediately
+// (lib/admin/revalidate.ts). The 5-minute window is only a safety net.
+export const revalidate = 300;
 
 const whyWorkWithUs = [
   {
@@ -143,7 +149,7 @@ function formatDate(value?: string | null): string | null {
 }
 
 async function getVacancies(): Promise<Vacancy[]> {
-  const supabase = await createClient();
+  const supabase = createPublicClient();
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("vacancies")

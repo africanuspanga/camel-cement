@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Section, Eyebrow } from "@/components/site/section";
 import { LEGAL_LAST_UPDATED, site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Use | Camel Cement",
   description:
     "The terms governing use of the Camel Cement website and digital services, including product guidance, calculator estimates, quotations and order requests.",
-};
+  path: "/terms",
+});
 
 const sections: { heading: string; paragraphs: string[] }[] = [
   {

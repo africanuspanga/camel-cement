@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Section, Eyebrow } from "@/components/site/section";
 import { ArticleImage } from "@/components/site/article-image";
@@ -8,11 +9,12 @@ import { articles } from "@/lib/articles";
 import { cn } from "@/lib/utils";
 import { ArrowRightIcon, NewspaperIcon } from "lucide-react";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Camel Cement News and Updates",
   description:
     "The latest news, stories, achievements, events and updates from Camel Cement, plus practical construction guidance.",
-};
+  path: "/news",
+});
 
 /**
  * Categories requested in the client's website review. Any category already

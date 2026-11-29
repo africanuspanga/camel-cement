@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2Icon, Loader2Icon } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 
 interface TalentFormState {
   fullName: string;
@@ -82,6 +83,7 @@ export function TalentForm() {
         return;
       }
       setSubmitted(true);
+      trackEvent("generate_lead", { form: "talent_profile" });
       toast.success(
         "Thank you. Your profile has been received by the recruitment team."
       );
