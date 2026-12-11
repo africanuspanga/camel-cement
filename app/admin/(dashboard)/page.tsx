@@ -32,13 +32,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { humaniseStatus, relativeTime } from "@/lib/admin/format";
+import { formatNumber, humaniseStatus, relativeTime } from "@/lib/admin/format";
 import {
   countSince,
   countWithTrend,
   sinceIso,
   type ServerSupabase,
 } from "@/lib/admin/queries";
+import { loadTraffic } from "@/lib/admin/traffic";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -328,9 +329,9 @@ export default async function AdminOverviewPage({
     }
   }
 
-  const data = supabase
-    ? await loadDashboard(supabase, days)
-    : EMPTY_DASHBOARD(days);
+  const [data, traffic] = supabase
+    ? await Promise.all([loadDashboard(supabase, days), loadTraffic(supabase, days)])
+    : [EMPTY_DASHBOARD(days), null];
 
   const todayLabel = new Intl.DateTimeFormat("en-GB", {
     weekday: "long",
@@ -385,6 +386,43 @@ export default async function AdminOverviewPage({
           icon={Calculator}
         />
       </div>
+
+      {/* ── Website traffic ── */}
+      <Card className="gap-0 rounded-2xl border-concrete-200 bg-white p-5 shadow-none">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-base font-semibold text-foreground">Website traffic</h2>
+          <Link
+            href={days === 30 ? "/admin/analytics" : `/admin/analytics?range=${days}`}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-camel-black underline-offset-4 hover:underline"
+          >
+            Open analytics
+            <ArrowUpRight className="size-4" aria-hidden />
+          </Link>
+        </div>
+        {traffic?.status === "ok" ? (
+          <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
+            {[
+              ["Visitors", formatNumber(traffic.current.visitors)],
+              ["Page views", formatNumber(traffic.current.pageviews)],
+              ["Contact actions", formatNumber(traffic.current.contactActions)],
+              ["On the site now", formatNumber(traffic.live)],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-xs text-muted-foreground">{label}</dt>
+                <dd className="mt-1 text-2xl font-semibold tabular-nums text-foreground">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p className="mt-2 text-sm text-muted-foreground">
+            {traffic?.status === "not-installed"
+              ? "Visit counting is waiting for database update 0005. See Analytics for details."
+              : "Traffic figures are not available right now."}
+          </p>
+        )}
+      </Card>
 
       {/* ── Secondary KPIs ── */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

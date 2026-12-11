@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
+import { LinkRows } from "@/components/site/link-rows";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -11,13 +12,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { cn } from "@/lib/utils";
 import {
   ArrowRightIcon,
-  BookOpenIcon,
-  CalculatorIcon,
-  CircleHelpIcon,
   DownloadIcon,
-  FileStackIcon,
-  LayersIcon,
-  MapPinIcon,
   FileArchiveIcon,
   FileIcon,
   FileSpreadsheetIcon,
@@ -48,42 +43,36 @@ const resourceCategories = [
 /** The six-tile resource hub requested in the client's website review. */
 const hubTiles = [
   {
-    icon: CalculatorIcon,
     title: "Material Calculator",
     body: "Estimate the cement and materials you may need for your project.",
     cta: "Calculate Materials",
     href: "/calculator",
   },
   {
-    icon: LayersIcon,
     title: "Product Information",
     body: "Explore our cement grades and learn more about their applications and performance.",
     cta: "Explore Products",
     href: "/products",
   },
   {
-    icon: FileStackIcon,
     title: "Technical Documents",
     body: "Access product information, technical data, and other useful documents.",
     cta: "View Documents",
     href: "#library",
   },
   {
-    icon: BookOpenIcon,
     title: "Building Guides",
     body: "Explore helpful information and practical guidance for different construction needs.",
     cta: "Explore Guides",
     href: "/news",
   },
   {
-    icon: CircleHelpIcon,
     title: "Frequently Asked Questions",
     body: "Find answers to common questions about our products, applications, ordering, and more.",
     cta: "View FAQs",
     href: "/faq",
   },
   {
-    icon: MapPinIcon,
     title: "Find a Dealer",
     body: "Looking for Camel Cement near you? Find a dealer in your area.",
     cta: "Find a Dealer",
@@ -198,32 +187,7 @@ export default async function ResourcesPage({
             heading="Find the Right Information for Your Project"
             align="center"
           />
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {hubTiles.map((tile) => (
-              <Link
-                key={tile.title}
-                href={tile.href}
-                className="group flex flex-col gap-3 rounded-lg border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
-              >
-                <div className="flex size-11 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
-                  <tile.icon className="size-5.5" aria-hidden="true" />
-                </div>
-                <h3 className="text-lg font-bold text-concrete-950">
-                  {tile.title}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-concrete-800">
-                  {tile.body}
-                </p>
-                <p className="mt-auto flex items-center gap-1.5 pt-2 text-sm font-bold text-camel-black">
-                  {tile.cta}
-                  <ArrowRightIcon
-                    className="size-4 transition-transform duration-150 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </p>
-              </Link>
-            ))}
-          </div>
+          <LinkRows items={hubTiles} />
         </div>
       </Section>
 

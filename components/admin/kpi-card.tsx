@@ -24,8 +24,10 @@ const trendIcons: Record<KpiTrend, LucideIcon> = {
 };
 
 /**
- * Dashboard KPI card: label, large tabular value, trend pill, icon chip.
+ * Dashboard KPI card: label, large tabular value, trend pill.
  * Deltas render "—" until comparison data exists — never fake trends.
+ * The icon is a small muted glyph beside the label, not a tinted chip
+ * (the chip card is the pattern the client called "AI generated").
  */
 export function KpiCard({
   label,
@@ -37,11 +39,11 @@ export function KpiCard({
   compact = false,
 }: {
   label: string;
-  value: number;
+  value: number | string;
   delta?: string;
   trend?: KpiTrend;
   hint?: string;
-  icon: LucideIcon;
+  icon?: LucideIcon;
   compact?: boolean;
 }) {
   const TrendIcon = trendIcons[trend];
@@ -49,30 +51,25 @@ export function KpiCard({
   return (
     <Card
       className={cn(
-        "gap-0 rounded-2xl border-concrete-200 bg-white p-5 shadow-none transition-shadow hover:shadow-card",
+        "gap-0 rounded-2xl border-concrete-200 bg-white p-5 shadow-none",
         compact && "p-4"
       )}
     >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-label text-muted-foreground">{label}</p>
-          <p
-            className={cn(
-              "mt-2 font-semibold text-foreground tabular-nums",
-              compact ? "text-2xl" : "text-[32px] leading-none"
-            )}
-          >
-            {formatNumber(value)}
-          </p>
-        </div>
-        <div
+      <div className="min-w-0">
+        <p className="flex items-center gap-1.5 text-label text-muted-foreground">
+          {Icon ? (
+            <Icon className="size-3.5 shrink-0 text-concrete-500" aria-hidden />
+          ) : null}
+          {label}
+        </p>
+        <p
           className={cn(
-            "flex shrink-0 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700",
-            compact ? "size-9" : "size-10"
+            "mt-2 font-semibold text-foreground tabular-nums",
+            compact ? "text-2xl" : "text-[32px] leading-none"
           )}
         >
-          <Icon className={compact ? "size-4" : "size-5"} aria-hidden />
-        </div>
+          {typeof value === "number" ? formatNumber(value) : value}
+        </p>
       </div>
       {!compact && (
         <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">

@@ -7,13 +7,7 @@ import { ComingSoonImage } from "@/components/site/coming-soon-image";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRightIcon,
-  HandHeartIcon,
-  HandshakeIcon,
-  HeartPulseIcon,
-  LeafIcon,
   NewspaperIcon,
-  RecycleIcon,
-  UsersIcon,
 } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -25,32 +19,26 @@ export const metadata: Metadata = pageMetadata({
 
 const focusAreas = [
   {
-    icon: HeartPulseIcon,
     title: "Health and Safety",
     body: "We promote disciplined work practices, employee awareness and a culture in which safety remains a shared responsibility.",
   },
   {
-    icon: RecycleIcon,
     title: "Resource Efficiency",
     body: "We seek practical improvements in the use of energy, materials, water and operational resources.",
   },
   {
-    icon: LeafIcon,
     title: "Environmental Responsibility",
     body: "We support responsible housekeeping, dust control, waste management and continuous improvement in environmental performance.",
   },
   {
-    icon: UsersIcon,
     title: "People and Skills",
     body: "We value skilled employees, teamwork, professional development and opportunities for people to grow through meaningful work.",
   },
   {
-    icon: HandHeartIcon,
     title: "Community Engagement",
     body: "We believe strong businesses should contribute positively to the communities connected to their operations.",
   },
   {
-    icon: HandshakeIcon,
     title: "Responsible Partnerships",
     body: "We encourage responsible conduct across suppliers, service providers, dealers and other business relationships.",
   },

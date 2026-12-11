@@ -7,17 +7,17 @@ import type { Product } from "@/lib/products";
 import { ArrowRightIcon, CalculatorIcon } from "lucide-react";
 
 /**
- * `bestFor` is authored as a sentence ("Columns, walls, paving slabs and
- * plastering"). Buyers scan for the one application that matches their job, so
- * the card breaks it into chips rather than making them read a line of prose.
+ * "ORDINARY PORTLAND CEMENT" → "Ordinary Portland cement". Display only.
+ * Portland is a place name (the stone it resembles), so it keeps its capital.
  */
-function applicationChips(bestFor: string, limit = 3) {
-  const parts = bestFor
-    .replace(/\.$/, "")
-    .split(/,\s*|\s+and\s+/)
-    .map((part) => part.trim())
-    .filter(Boolean);
-  return { shown: parts.slice(0, limit), extra: Math.max(0, parts.length - limit) };
+function sentenceCase(value: string) {
+  const lower = value.toLowerCase().replace(/\bportland\b/g, "Portland");
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}
+
+/** "Road stabilisation, paving…" → "road stabilisation, paving…", to follow "Best for". */
+function lowerFirst(value: string) {
+  return value.charAt(0).toLowerCase() + value.slice(1);
 }
 
 export function ProductCard({
@@ -33,18 +33,18 @@ export function ProductCard({
   headingLevel?: "h2" | "h3";
 }) {
   const Heading = headingLevel;
-  const { shown, extra } = applicationChips(product.bestFor);
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-card transition-all duration-[220ms] hover:-translate-y-[3px] hover:shadow-raised">
+    <article className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-card transition-shadow duration-200 hover:shadow-raised">
       {/* The bag sits in its own colour, taken from the artwork. This replaces
           the identity strip that used to run along the top of the card: seven
           products now read as seven products rather than seven white boxes
-          separated by a hairline. */}
+          separated by a hairline. A flat tint, not a gradient: a pastel wash
+          fading to white is the look every generated landing page has. */}
       <div
         className="flex flex-col px-6 pb-6 pt-4"
         style={{
-          background: `linear-gradient(155deg, color-mix(in oklab, ${product.color} 16%, white), color-mix(in oklab, ${product.color} 4%, white))`,
+          backgroundColor: `color-mix(in oklab, ${product.color} 9%, white)`,
         }}
       >
         {/* Strength class, set large. It is the first thing an engineer or a
@@ -64,14 +64,14 @@ export function ProductCard({
             width={280}
             height={280}
             priority={priority}
-            className="h-40 w-auto object-contain drop-shadow-[0_16px_18px_rgba(20,31,23,0.18)] transition-transform duration-[220ms] group-hover:scale-[1.03] md:h-48"
+            className="h-40 w-auto object-contain drop-shadow-[0_16px_18px_rgba(20,31,23,0.18)] md:h-48"
           />
         </div>
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-6">
-        <p className="text-[0.6875rem] font-bold uppercase tracking-[0.09em] text-concrete-600">
-          {product.eyebrow}
+        <p className="text-sm font-medium text-concrete-600">
+          {sentenceCase(product.eyebrow)}
         </p>
         <Heading className="text-h3 text-concrete-950">
           <Link
@@ -85,25 +85,17 @@ export function ProductCard({
           {product.description}
         </p>
 
-        <ul className="flex flex-wrap gap-1.5" aria-label="Best for">
-          {shown.map((use) => (
-            <li
-              key={use}
-              className="rounded-full bg-camel-green-50 px-2.5 py-1 text-xs font-semibold capitalize text-camel-green-700"
-            >
-              {use}
-            </li>
-          ))}
-          {extra > 0 ? (
-            <li className="rounded-full bg-concrete-100 px-2.5 py-1 text-xs font-semibold text-concrete-700">
-              +{extra} more
-            </li>
-          ) : null}
-        </ul>
+        {/* The full application line, run in after a green label. Chips with
+            a "+3 more" overflow pill hid most of it, and long applications
+            (Ngamia's) broke out of the pill shape. */}
+        <p className="text-sm leading-relaxed text-concrete-700">
+          <span className="font-semibold text-camel-green-700">Best for</span>{" "}
+          {lowerFirst(product.bestFor)}
+        </p>
 
         <div className="relative z-10 mt-auto space-y-3.5 border-t border-concrete-100 pt-4">
           <div className="flex items-end justify-between gap-3">
-            <p className="text-xl font-extrabold tabular-nums leading-none text-concrete-950">
+            <p className="text-xl font-bold tabular-nums leading-none text-concrete-950">
               {formatTzs(priceTzs)}
               <span className="ml-1.5 text-xs font-medium text-concrete-600">
                 per {product.bagSize}

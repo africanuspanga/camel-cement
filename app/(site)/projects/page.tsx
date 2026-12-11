@@ -7,10 +7,7 @@ import { Button } from "@/components/ui/button";
 import { createPublicClient } from "@/lib/supabase/public";
 import {
   ArrowRightIcon,
-  Building2Icon,
-  HomeIcon,
   MapPinIcon,
-  RouteIcon,
 } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -26,19 +23,16 @@ export const revalidate = 300;
 
 const applicationCategories = [
   {
-    icon: HomeIcon,
     title: "Residential",
     body: "Supporting the construction of homes, apartments, and residential communities.",
     strapline: "Build a place to call home.",
   },
   {
-    icon: Building2Icon,
     title: "Commercial",
     body: "Helping build offices, shops, factories, and commercial spaces where businesses grow.",
     strapline: "Build spaces for opportunity.",
   },
   {
-    icon: RouteIcon,
     title: "Infrastructure",
     body: "Supporting the roads, public facilities, and essential structures that connect and strengthen communities.",
     strapline: "Build the foundations of progress.",
@@ -150,21 +144,16 @@ export default async function ProjectsPage() {
             {applicationCategories.map((category) => (
               <div
                 key={category.title}
-                className="flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                className="flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
               >
                 <ComingSoonImage
                   label="Application photography coming soon"
                   className="aspect-[16/9] rounded-none border-0"
                 />
                 <div className="flex flex-1 flex-col gap-3 p-6">
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-10 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
-                      <category.icon className="size-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="text-lg font-bold text-concrete-950">
-                      {category.title}
-                    </h3>
-                  </div>
+                  <h3 className="text-lg font-bold text-concrete-950">
+                    {category.title}
+                  </h3>
                   <p className="text-[15px] leading-relaxed text-concrete-800">
                     {category.body}
                   </p>

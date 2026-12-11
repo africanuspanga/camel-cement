@@ -10,8 +10,24 @@ export interface Article {
   author: string;
   contentMd: string;
   image?: string;
+  /** Extra photos shown under the article text (event stories). */
+  gallery?: { src: string; alt: string }[];
   finalCta: { label: string; href: string };
 }
+
+const customerAppreciationContent = `# Camel Cement Customer Appreciation Cocktail
+
+Behind every project built with Camel Cement is a customer who chose to build with us. Yesterday, we had the opportunity to thank some of those customers in person.
+
+At our Camel Cement Customer Appreciation Cocktail, we came together with customers and partners and presented awards in recognition of their contribution to our growth.
+
+We also unveiled our new cement bags and introduced seven brands to the Camel Cement family SUPAIMARA, IMARAPLUS, POWERCEM, POWERCRETE, DURAMAX, DURASTONE and NGAMIA.
+
+To everyone who joined us and to every customer who continues to choose Camel Cement, asanteni sana. From the dealers who bring our cement closer to builders across Tanzania to the teams who use it on site, we’re grateful for the trust you place in us, bag after bag, project after project.
+
+We look forward to what we’ll build together next.
+
+Camel Cement We Build Stronger.`;
 
 const awardArticleContent = `# Awards Are Not Won by Chance
 
@@ -1064,6 +1080,33 @@ Good concrete needs good materials and good site practice. Proper curing is the 
 
 export const articles: Article[] = [
   {
+    slug: "camel-cement-customer-appreciation-cocktail",
+    image: "/blog-images/customer-appreciation-unveiling.jpg",
+    title: "Camel Cement Customer Appreciation Cocktail",
+    excerpt:
+      "At our Camel Cement Customer Appreciation Cocktail, we came together with customers and partners and presented awards in recognition of their contribution to our growth.",
+    category: "Events & Activities",
+    seoTitle: "Camel Cement Customer Appreciation Cocktail",
+    seoDescription:
+      "Camel Cement thanked its customers and partners with awards at its Customer Appreciation Cocktail and unveiled new bags for its seven cement brands.",
+    readingMinutes: 1,
+    // The event was on 1 December; the story says "yesterday", so it is dated the 2nd.
+    publishedAt: "2026-12-02",
+    author: "Camel Cement",
+    contentMd: customerAppreciationContent,
+    gallery: [
+      {
+        src: "/blog-images/customer-appreciation-guests.jpg",
+        alt: "Hosts and guests on stage at the Camel Cement Customer Appreciation Cocktail",
+      },
+      {
+        src: "/blog-images/customer-appreciation-gift.jpg",
+        alt: "A guest receives a Camel Cement gift bag at the Customer Appreciation Cocktail",
+      },
+    ],
+    finalCta: { label: "Explore Camel Cement Products", href: "/products" },
+  },
+  {
     slug: "african-company-of-the-year-2026",
     image: "/blog-images/award-2026.jpg",
     title: "Camel Cement Wins African Company of the Year 2026",
@@ -1081,7 +1124,7 @@ export const articles: Article[] = [
   },
   {
     slug: "how-to-choose-the-right-cement",
-    image: "/blog-images/how-to-choose.png",
+    image: "/blog-images/new-range-seven-bags.jpg",
     title: "How to Choose the Right Cement for Your Construction Project",
     excerpt:
       "Different construction activities require different cement characteristics. This guide explains how strength class, early strength development and project type can help you make a better choice.",
@@ -1097,7 +1140,7 @@ export const articles: Article[] = [
   },
   {
     slug: "42-5-and-32-5-cement-grades-explained",
-    image: "/blog-images/grades-explained.png",
+    image: "/blog-images/new-range-grades.jpg",
     title: "42.5 and 32.5 Cement Grades Explained",
     excerpt:
       "The numbers and letters printed on a cement bag communicate important performance information. Learn what 32.5, 42.5, N and R mean.",
@@ -1129,7 +1172,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cement-storage-mistakes",
-    image: "/blog-images/storage-mistakes.png",
+    image: "/blog-images/new-range-storage.jpg",
     title: "Seven Cement Storage Mistakes That Can Affect Quality",
     excerpt:
       "Cement can lose performance when exposed to moisture or stored incorrectly. Avoid these common storage mistakes on construction sites and in shops.",

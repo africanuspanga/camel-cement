@@ -154,6 +154,18 @@ export default async function ArticlePage({
             className="aspect-[16/9] rounded-2xl"
           />
           <Markdown content={article.contentMd} />
+          {article.gallery?.length ? (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {article.gallery.map((photo) => (
+                <ArticleImage
+                  key={photo.src}
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="aspect-[3/2] rounded-2xl"
+                />
+              ))}
+            </div>
+          ) : null}
           <ShareButtons
             title={article.title}
             path={`/news/${article.slug}`}
@@ -196,7 +208,7 @@ export default async function ArticlePage({
               {related.map((item) => (
                 <article
                   key={item.slug}
-                  className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                  className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-shadow duration-200 hover:shadow-card"
                 >
                   <ArticleImage
                     src={item.image}

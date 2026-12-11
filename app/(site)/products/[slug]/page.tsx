@@ -4,6 +4,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ProductCard } from "@/components/site/product-card";
 import { ProductBagImage } from "@/components/site/product-bag-image";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
+import { LinkRows } from "@/components/site/link-rows";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -37,13 +38,6 @@ import {
   ArrowRightIcon,
   CalculatorIcon,
   CheckCircle2Icon,
-  CheckIcon,
-  FileDownIcon,
-  HardHatIcon,
-  HeadsetIcon,
-  MapPinIcon,
-  ScaleIcon,
-  WarehouseIcon,
 } from "lucide-react";
 
 export function generateStaticParams() {
@@ -107,28 +101,24 @@ export default async function ProductDetailPage({
 
   const relatedActions = [
     {
-      icon: FileDownIcon,
-      label: "Download technical datasheet",
+      title: "Download technical datasheet",
       href: "/resources",
     },
     ...(compareProduct
       ? [
           {
-            icon: ScaleIcon,
-            label: `Compare with Grade ${compareProduct.grade}`,
+            title: `Compare with Grade ${compareProduct.grade}`,
             href: "/products#compare",
           },
         ]
       : []),
     {
-      icon: CalculatorIcon,
-      label: "Calculate project requirements",
+      title: "Calculate project requirements",
       href: `/calculator?product=${product.slug}`,
     },
-    { icon: MapPinIcon, label: "Find a dealer", href: "/dealers" },
+    { title: "Find a dealer", href: "/dealers" },
     {
-      icon: HeadsetIcon,
-      label: "Request technical support",
+      title: "Request technical support",
       href: "/contact",
     },
   ];
@@ -311,15 +301,16 @@ export default async function ProductDetailPage({
                 <h2 className="text-h3 text-concrete-950">
                   Primary Applications
                 </h2>
-                <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {product.applications.map((application) => (
                     <li
                       key={application}
-                      className="flex items-center gap-3 rounded-lg border border-concrete-200 bg-concrete-50 px-4 py-3.5 text-[15px] font-medium text-concrete-950"
+                      className="flex items-start gap-3 text-[15px] leading-relaxed text-concrete-800"
                     >
-                      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
-                        <CheckIcon className="size-3.5" aria-hidden="true" />
-                      </span>
+                      <CheckCircle2Icon
+                        className="mt-0.5 size-5 shrink-0 text-camel-black"
+                        aria-hidden="true"
+                      />
                       {application}
                     </li>
                   ))}
@@ -371,10 +362,7 @@ export default async function ProductDetailPage({
             <TabsContent value="storage" forceMount className="data-[state=inactive]:hidden">
               <div className="grid gap-6 lg:grid-cols-2">
                 <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
-                  <div className="flex size-11 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
-                    <WarehouseIcon className="size-5.5" aria-hidden="true" />
-                  </div>
-                  <h2 className="mt-4 text-h3 text-concrete-950">
+                  <h2 className="text-h3 text-concrete-950">
                     Storage Guidance
                   </h2>
                   <p className="mt-4 text-[15px] leading-relaxed text-concrete-800">
@@ -382,10 +370,7 @@ export default async function ProductDetailPage({
                   </p>
                 </div>
                 <div className="rounded-2xl border border-concrete-200 bg-white p-8 shadow-card md:p-10">
-                  <div className="flex size-11 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
-                    <HardHatIcon className="size-5.5" aria-hidden="true" />
-                  </div>
-                  <h2 className="mt-4 text-h3 text-concrete-950">
+                  <h2 className="text-h3 text-concrete-950">
                     Safety on Site
                   </h2>
                   <p className="mt-4 text-[15px] leading-relaxed text-concrete-800">
@@ -421,26 +406,7 @@ export default async function ProductDetailPage({
             eyebrow="Next Steps"
             heading="Put This Product to Work"
           />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {relatedActions.map((action) => (
-              <Link
-                key={action.label}
-                href={action.href}
-                className="group flex flex-col gap-4 rounded-lg border border-concrete-200 bg-white p-5 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
-              >
-                <div className="flex size-10 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
-                  <action.icon className="size-5" aria-hidden="true" />
-                </div>
-                <span className="text-[15px] font-bold leading-snug text-concrete-950">
-                  {action.label}
-                </span>
-                <ArrowRightIcon
-                  className="mt-auto size-4 text-concrete-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-camel-black"
-                  aria-hidden="true"
-                />
-              </Link>
-            ))}
-          </div>
+          <LinkRows items={relatedActions} columns={5} />
         </div>
       </Section>
 

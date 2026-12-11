@@ -7,16 +7,6 @@ import { FeatureRows } from "@/components/site/feature-rows";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRightIcon,
-  Building2Icon,
-  CompassIcon,
-  FactoryIcon,
-  HeartHandshakeIcon,
-  LayersIcon,
-  LightbulbIcon,
-  MonitorSmartphoneIcon,
-  ShieldCheckIcon,
-  TargetIcon,
-  UsersIcon,
 } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -34,27 +24,22 @@ const storyParagraphs = [
 
 const coreValues = [
   {
-    icon: ShieldCheckIcon,
     title: "Quality",
     body: "We are committed to delivering products that meet the needs of our customers and support reliable construction.",
   },
   {
-    icon: HeartHandshakeIcon,
     title: "Reliability",
     body: "Our customers count on us to deliver products and service they can depend on.",
   },
   {
-    icon: LightbulbIcon,
     title: "Innovation",
     body: "We continue to explore better ways to serve our customers and support the future of construction.",
   },
   {
-    icon: CompassIcon,
     title: "Customer Focus",
     body: "We listen, understand, and work to provide solutions that meet the needs of the people and projects we serve.",
   },
   {
-    icon: UsersIcon,
     title: "Building Together",
     body: "We believe progress is stronger when we work together with our customers, dealers, partners, employees, and communities.",
   },
@@ -62,27 +47,22 @@ const coreValues = [
 
 const differentiators = [
   {
-    icon: LayersIcon,
     title: "A Product for Every Major Need",
     body: "Four cement grades cover rapid strength, structural performance, general building work and stabilisation-focused applications.",
   },
   {
-    icon: FactoryIcon,
     title: "A Strategic Manufacturing Base",
     body: "Our Mbagala plant provides direct access to Dar es Salaam and major routes serving the national market.",
   },
   {
-    icon: CompassIcon,
     title: "Modern Technology",
     body: "Our production approach is built around capable equipment, skilled teams and disciplined operations.",
   },
   {
-    icon: MonitorSmartphoneIcon,
     title: "Customer Accessibility",
     body: "Our digital platform provides product information, calculation tools, dealer discovery, quotations, documents and assistance at any time.",
   },
   {
-    icon: Building2Icon,
     title: "Group Strength",
     body: "Amsons Group provides a strong foundation for long-term growth, reliability and continuous investment.",
   },
@@ -135,10 +115,10 @@ export default function AboutPage() {
           </div>
           <div className="relative overflow-hidden rounded-2xl shadow-card">
             <Image
-              src="/about-us.png"
-              alt="Camel Cement team and manufacturing operations in Mbagala, Dar es Salaam"
-              width={840}
-              height={640}
+              src="/about-new-range-unveiling.jpg"
+              alt="The new Camel Cement bags unveiled at the Customer Appreciation Cocktail, December 2026"
+              width={1680}
+              height={1260}
               className="size-full object-cover"
               priority
             />
@@ -179,12 +159,7 @@ export default function AboutPage() {
       <Section surface="wash">
         <div className="container-site grid gap-6 lg:grid-cols-2">
           <div className="flex flex-col gap-6 rounded-2xl bg-concrete-900 p-8 text-white shadow-card md:p-10">
-            <div className="flex items-center gap-3">
-              <div className="flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-camel-yellow-500">
-                <CompassIcon className="size-5.5" aria-hidden="true" />
-              </div>
-              <p className="text-eyebrow text-camel-yellow-500">Our Vision</p>
-            </div>
+            <p className="text-eyebrow text-camel-yellow-500">Our Vision</p>
             <p className="text-balance text-xl font-bold leading-snug md:text-2xl">
               To be the preferred manufacturer and supplier of cement that
               partners in building Tanzania, engages with its community and
@@ -192,12 +167,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="flex flex-col gap-6 rounded-2xl bg-concrete-900 p-8 text-white shadow-card md:p-10">
-            <div className="flex items-center gap-3">
-              <div className="flex size-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-camel-yellow-500">
-                <TargetIcon className="size-5.5" aria-hidden="true" />
-              </div>
-              <p className="text-eyebrow text-camel-yellow-500">Our Mission</p>
-            </div>
+            <p className="text-eyebrow text-camel-yellow-500">Our Mission</p>
             <p className="text-balance text-xl font-bold leading-snug md:text-2xl">
               To deliver innovative products that meet customer needs through
               skilled people, high operating standards and consistent
