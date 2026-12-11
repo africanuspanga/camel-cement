@@ -8,18 +8,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRightIcon,
-  BadgeCheckIcon,
-  ClipboardCheckIcon,
   FileTextIcon,
-  FlaskConicalIcon,
-  GaugeIcon,
-  HeartHandshakeIcon,
-  LeafIcon,
-  MountainIcon,
-  PackageCheckIcon,
-  TrendingUpIcon,
-  UsersIcon,
-  WarehouseIcon,
 } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -63,32 +52,26 @@ const certifications = [
  */
 const qualityPolicyCommitments = [
   {
-    icon: ClipboardCheckIcon,
     title: "Ensuring Product Conformance",
     body: "Implement and maintain strict quality control systems at every production stage — raw material testing, process monitoring, and finished product evaluation — to ensure conformity to specification.",
   },
   {
-    icon: HeartHandshakeIcon,
     title: "Customer Focus",
     body: "Understand and meet the needs of our customers by delivering consistent product performance, reliable service, and technical support.",
   },
   {
-    icon: TrendingUpIcon,
     title: "Continuous Improvement",
     body: "Use performance monitoring, data analysis, and feedback mechanisms to drive continual improvement of our Quality Management System (QMS).",
   },
   {
-    icon: BadgeCheckIcon,
     title: "Compliance and Certification",
     body: "Maintain compliance with applicable national (TZS/EAS) and international (EN/ISO) standards, and uphold certification requirements with regulatory authorities such as TBS.",
   },
   {
-    icon: UsersIcon,
     title: "Employee Involvement",
     body: "Promote training, awareness, and accountability among all staff to enhance quality consciousness and ownership of the QMS objectives.",
   },
   {
-    icon: LeafIcon,
     title: "Sustainability and Integrity",
     body: "Operate responsibly by minimizing environmental impact, ensuring workplace safety, and maintaining transparency and integrity in all quality activities.",
   },
@@ -96,32 +79,26 @@ const qualityPolicyCommitments = [
 
 const qualitySteps = [
   {
-    icon: MountainIcon,
     title: "Raw Material Control",
     body: "Production quality begins with controlled inputs and disciplined handling of manufacturing materials.",
   },
   {
-    icon: GaugeIcon,
     title: "Process Monitoring",
     body: "Production is monitored through defined operating controls to support consistency from one batch to the next.",
   },
   {
-    icon: FlaskConicalIcon,
     title: "Laboratory Testing",
     body: "Product performance is assessed through quality checks and approved testing procedures.",
   },
   {
-    icon: PackageCheckIcon,
     title: "Packaging Integrity",
     body: "Bags are inspected and handled to protect product quality during storage, dispatch and transportation.",
   },
   {
-    icon: WarehouseIcon,
     title: "Storage and Dispatch",
     body: "Finished cement is stored and dispatched through organised processes designed to protect condition and support reliable delivery.",
   },
   {
-    icon: TrendingUpIcon,
     title: "Continuous Improvement",
     body: "Camel Cement continues to improve systems, technology, staff capability and customer feedback processes.",
   },
@@ -212,7 +189,7 @@ export default async function QualityPage() {
             {certifications.map((cert) => (
               <div
                 key={cert.name}
-                className="flex flex-col gap-4 rounded-lg border border-concrete-200 bg-white p-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                className="flex flex-col gap-4 rounded-lg border border-concrete-200 bg-white p-6 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
               >
                 <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-concrete-50 p-5">
                   <Image

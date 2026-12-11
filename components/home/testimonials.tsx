@@ -51,14 +51,7 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
     .join(" · ");
 
   return (
-    <figure className="relative flex flex-col rounded-lg border border-concrete-200 bg-white p-7 shadow-card transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-raised">
-      {/* Subtle yellow detail + oversized quotation mark */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute top-4 right-6 font-heading text-[64px] leading-none font-bold text-camel-yellow-500/25 select-none"
-      >
-        &ldquo;
-      </span>
+    <figure className="flex flex-col rounded-lg border border-concrete-200 bg-white p-7 shadow-card">
 
       <div className="flex items-center gap-2">
         <Stars rating={testimonial.rating} />
@@ -102,6 +95,12 @@ function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   );
 }
 
+/**
+ * The fallback set is for running the site without Supabase (local preview)
+ * only. Once the database is connected, an empty or failed read hides the
+ * section: otherwise unpublishing every review in Admin → Testimonials would
+ * quietly bring the sample set back onto the live site.
+ */
 async function getTestimonials(): Promise<Testimonial[]> {
   const supabase = createPublicClient();
   if (!supabase) return fallbackTestimonials;
@@ -112,13 +111,15 @@ async function getTestimonials(): Promise<Testimonial[]> {
     .eq("published", true)
     .order("display_order", { ascending: true });
 
-  if (error || !data || data.length === 0) return fallbackTestimonials;
+  if (error || !data) return [];
   return data.map((row) => ({ ...row, rating: Number(row.rating) }));
 }
 
 /** Homepage social-proof section fed by the `testimonials` table. */
 export async function TestimonialsSection() {
   const testimonials = await getTestimonials();
+  if (testimonials.length === 0) return null;
+
   const average =
     testimonials.reduce((sum, item) => sum + item.rating, 0) /
     testimonials.length;

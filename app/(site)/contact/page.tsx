@@ -86,10 +86,11 @@ export default function ContactPage() {
                   key={card.title}
                   className="min-w-0 rounded-2xl bg-white p-6 shadow-card"
                 >
-                  <span className="flex size-11 items-center justify-center rounded-full bg-camel-yellow-100 text-camel-black">
-                    <Icon aria-hidden="true" className="size-5" />
-                  </span>
-                  <h2 className="mt-4 font-bold text-concrete-950">
+                  <h2 className="flex items-center gap-2 font-bold text-concrete-950">
+                    <Icon
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-concrete-500"
+                    />
                     {card.title}
                   </h2>
                   <ul className="mt-2 space-y-1">

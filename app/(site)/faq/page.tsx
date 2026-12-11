@@ -8,12 +8,8 @@ import { site } from "@/lib/site";
 import { JsonLd, faqJsonLd } from "@/lib/seo";
 import {
   ArrowRightIcon,
-  CalculatorIcon,
   ChevronDownIcon,
   MessageCircleQuestionIcon,
-  PackageIcon,
-  ShoppingCartIcon,
-  WarehouseIcon,
 } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -24,10 +20,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const categoryOrder = [
-  { key: "Products", label: "Product Questions", icon: PackageIcon },
-  { key: "Ordering", label: "Ordering Questions", icon: ShoppingCartIcon },
-  { key: "Calculator", label: "Calculator Questions", icon: CalculatorIcon },
-  { key: "Storage", label: "Storage Questions", icon: WarehouseIcon },
+  { key: "Products", label: "Product Questions" },
+  { key: "Ordering", label: "Ordering Questions" },
+  { key: "Calculator", label: "Calculator Questions" },
+  { key: "Storage", label: "Storage Questions" },
 ];
 
 export default function FaqPage() {
@@ -61,14 +57,9 @@ export default function FaqPage() {
             if (items.length === 0) return null;
             return (
               <div key={category.key} className="space-y-5">
-                <div className="flex items-center gap-3">
-                  <div className="flex size-11 items-center justify-center rounded-lg bg-camel-green-50 text-camel-green-700">
-                    <category.icon className="size-5.5" aria-hidden="true" />
-                  </div>
-                  <h2 className="text-h3 text-concrete-950">
-                    {category.label}
-                  </h2>
-                </div>
+                <h2 className="text-h3 text-concrete-950">
+                  {category.label}
+                </h2>
                 {/*
                   Native <details>: every answer is in the HTML, so Google and
                   AI crawlers can read it (a Radix accordion unmounts closed

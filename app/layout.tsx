@@ -57,11 +57,10 @@ export default function RootLayout({
         {children}
         <Toaster position="bottom-right" />
         <JsonLd data={siteJsonLd()} />
+        {/* Phone, WhatsApp and email taps feed both GA and Admin → Analytics. */}
+        <ContactClickTracker />
         {process.env.NEXT_PUBLIC_GA_ID ? (
-          <>
-            <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-            <ContactClickTracker />
-          </>
+          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         ) : null}
       </body>
     </html>

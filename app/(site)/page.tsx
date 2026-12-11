@@ -18,22 +18,12 @@ import { articles } from "@/lib/articles";
 import { site } from "@/lib/site";
 import {
   ArrowRightIcon,
-  Building2Icon,
   CalculatorIcon,
   CheckCircle2Icon,
-  CompassIcon,
-  FactoryIcon,
-  FlaskConicalIcon,
-  HandshakeIcon,
-  HomeIcon,
-  LandmarkIcon,
-  LayersIcon,
   MapPinIcon,
   PhoneIcon,
-  RouteIcon,
   SproutIcon,
   TruckIcon,
-  WarehouseIcon,
 } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -49,22 +39,18 @@ export const revalidate = 300;
 
 const whyItems = [
   {
-    icon: FlaskConicalIcon,
     title: "Reliable Quality",
     body: "Cement you can depend on, from the first mix to the final finish.",
   },
   {
-    icon: LayersIcon,
     title: "Built for Performance",
     body: "Products designed to support strong, durable, and lasting construction.",
   },
   {
-    icon: Building2Icon,
     title: "Solutions for Every Project",
     body: "A range of cement products to meet different construction needs.",
   },
   {
-    icon: HandshakeIcon,
     title: "Here to Support You",
     body: "From choosing the right product to finding a dealer, we are here to support your building journey.",
   },
@@ -73,17 +59,14 @@ const whyItems = [
 /** The three plain-language buckets the client uses to introduce the range. */
 const rangeBuckets = [
   {
-    icon: HomeIcon,
     title: "For Homes & Everyday Construction",
     body: "Reliable solutions for residential construction, renovations, masonry, plastering, and more.",
   },
   {
-    icon: LayersIcon,
     title: "For Strength & Performance",
     body: "Cement solutions designed for projects that demand strength, durability, and reliable performance.",
   },
   {
-    icon: LandmarkIcon,
     title: "For Large Scale Projects",
     body: "Trusted products to support commercial developments, infrastructure, and projects built to last.",
   },
@@ -122,12 +105,12 @@ const certifications = [
 ];
 
 const projectCategories = [
-  { icon: HomeIcon, title: "Homes Built to Last" },
-  { icon: Building2Icon, title: "Commercial Developments" },
-  { icon: RouteIcon, title: "Roads and Infrastructure" },
-  { icon: WarehouseIcon, title: "Precast and Block Production" },
-  { icon: FactoryIcon, title: "Industrial Construction" },
-  { icon: LandmarkIcon, title: "Public and Institutional Projects" },
+  { title: "Homes Built to Last" },
+  { title: "Commercial Developments" },
+  { title: "Roads and Infrastructure" },
+  { title: "Precast and Block Production" },
+  { title: "Industrial Construction" },
+  { title: "Public and Institutional Projects" },
 ];
 
 export default async function HomePage() {
@@ -218,10 +201,7 @@ export default async function HomePage() {
             heading="Find the Cement That Fits Your Project"
             body="Answer a few simple questions about what you are building, the work being carried out and the performance you need. We will guide you towards the most suitable Camel Cement grade and the next practical step."
           />
-          <div className="flex flex-col items-start gap-5 rounded-3xl border border-concrete-200 bg-white p-8 shadow-card">
-            <div className="flex size-12 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
-              <CompassIcon className="size-6" aria-hidden="true" />
-            </div>
+          <div className="flex flex-col items-start gap-5 rounded-2xl border border-concrete-200 bg-white p-8 shadow-card">
             <ul className="space-y-2.5 text-[15px] text-concrete-800">
               {[
                 "What are you building?",
@@ -382,7 +362,7 @@ export default async function HomePage() {
             {certifications.map((cert) => (
               <div
                 key={cert.name}
-                className="flex flex-col items-center gap-3 rounded-xl border border-concrete-200 bg-white p-6 text-center transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                className="flex flex-col items-center gap-3 rounded-xl border border-concrete-200 bg-white p-6 text-center"
               >
                 <div className="flex h-20 items-center justify-center">
                   <Image
@@ -464,7 +444,7 @@ export default async function HomePage() {
               <Link
                 key={category.title}
                 href="/projects"
-                className="group overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                className="group overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-shadow duration-200 hover:shadow-card"
               >
                 {galleryImages.length > 0 ? (
                   <div className="aspect-[16/9] overflow-hidden">
@@ -483,15 +463,9 @@ export default async function HomePage() {
                   />
                 )}
                 <div className="flex items-center justify-between gap-3 p-5">
-                  <div className="flex items-center gap-3">
-                    <category.icon
-                      className="size-5 text-camel-green-600"
-                      aria-hidden="true"
-                    />
-                    <h3 className="font-bold text-concrete-950">
-                      {category.title}
-                    </h3>
-                  </div>
+                  <h3 className="font-bold text-concrete-950">
+                    {category.title}
+                  </h3>
                   <ArrowRightIcon
                     className="size-4 text-concrete-400 transition-transform duration-150 group-hover:translate-x-1 group-hover:text-camel-black"
                     aria-hidden="true"
@@ -548,7 +522,7 @@ export default async function HomePage() {
             {latestArticles.map((article) => (
               <article
                 key={article.slug}
-                className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-shadow duration-200 hover:shadow-card"
               >
                 {article.image ? (
                   <div className="aspect-[16/10] overflow-hidden">

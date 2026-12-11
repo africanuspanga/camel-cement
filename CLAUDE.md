@@ -2,13 +2,14 @@
 
 # Camel Cement — Project Handover
 
-Last updated: 29 November 2026.
+Last updated: 11 December 2026.
 
 This file is the single source of truth for where the project stands. Read it
 before starting work. Update it when you finish a meaningful chunk.
 
 **Starting a new session?** Read *Last session* immediately below first. It is
-the current state of play and names the work left unfinished. The design round
+the current state of play and names the work left unfinished (migration 0005
+first). The design round
 under it explains a brand reversal (green) that earlier rounds argued against.
 
 ---
@@ -28,7 +29,85 @@ Tailwind v4, shadcn/ui, Supabase (Postgres + Auth + Storage), deployed on Vercel
 
 ---
 
-## Last session — 29 November 2026 (pre-launch technical round)
+## Last session — 11 December 2026 (final review, analytics, new bags)
+
+Branch **`final-review`**, uncommitted when the session ended (commit and push
+only on request).
+
+### ⚠️ Blocking: apply migration 0005
+
+Admin → Analytics reads `public.web_analytics_report()` from
+**`supabase/migrations/0005_web_analytics.sql`**, which is **not applied yet**
+(the Supabase CLI token in `.env.local` was rejected: "Invalid access token").
+Until it is, the page shows a "not switched on yet" notice and the collector's
+inserts fail on the new columns. Apply it with `npx supabase login`, then the
+push commands under *Database*, or paste the file into the Supabase SQL editor.
+It was tested against a local Supabase Postgres: correct figures for staff,
+refused for non-staff and anon.
+
+### Web analytics (first-party, cookieless)
+
+- Browser: `components/site/page-view-tracker.tsx` (in the site layout) sends a
+  page view per pathname; `trackEvent()` in `lib/analytics.ts` now sends every
+  conversion to **both** GA4 and `/api/analytics`. `ContactClickTracker` is
+  mounted whether or not GA is configured.
+- Collector: `app/api/analytics/route.ts` + `lib/web-analytics.ts`. Always
+  answers 204. **Records only when `VERCEL_ENV=production` or
+  `ANALYTICS_COLLECT=1`**, so previews and `next dev` never pollute the live
+  figures. Bots, `/admin`, `/api` and `/auth` are skipped. A visitor is an HMAC
+  of date + IP + user agent (salt `ANALYTICS_SALT`, falling back to the service
+  role key); no IP or user agent is stored, and ids change daily.
+- Dashboard: `app/admin/(dashboard)/analytics/page.tsx` →
+  `components/admin/traffic-section.tsx`, data shaped in `lib/admin/traffic.ts`
+  (source names, product names, contact-action labels). The overview page has
+  a "Website traffic" strip. Days are Africa/Dar_es_Salaam.
+- A new `generate_lead` form value needs a row in `ACTIONS` in
+  `lib/admin/traffic.ts`, or it will not show on the dashboard.
+
+### Card audit ("AI tells")
+
+- `FeatureRows` items no longer take an `icon` (47 removed). Do not add them
+  back. Link grids use `components/site/link-rows.tsx` (rule, title, arrow, no
+  box) instead of icon-chip tiles.
+- Product card: flat tint stage, sentence-case type line, one "Best for" line,
+  shadow-only hover. `KpiCard` lost its green icon chip; `icon` is optional.
+- Testimonials render nothing when the table is empty (the hard-coded sample
+  set is only for a site with no Supabase).
+
+### Content and images
+
+- New story: `camel-cement-customer-appreciation-cocktail` (event 1 Dec, dated
+  2 Dec because the copy says "yesterday"). `Article.gallery` renders extra
+  photos under the text.
+- **No old-bag stills remain.** About, Gallery and three articles now use crops
+  of the client's event photos (`public/blog-images/new-range-*.jpg`,
+  `customer-appreciation-*.jpg`, `public/about-new-range-unveiling.jpg`). The
+  **hero video still shows the old kraft bags; the client said that is fine.**
+- Favicon and app icons were redrawn from the camel in the Camel Oil vector
+  logo the client supplied (same yellow camel as the Camel Cement lockup).
+
+### Speed
+
+- The homepage logo strip is a CSS marquee (`.logo-marquee` in `globals.css`);
+  the `motion` slider it replaced cost ~42 KB gzipped JS. `motion` and
+  `react-use-measure` are now unused in `package.json`.
+- **Never put an entrance animation on a page's LCP element.** The hero `<h1>`
+  faded in and held LCP back ~0.6 s; local production measurement went from
+  1.2 s to 0.47 s (CLS 0).
+- PageSpeed Insights could not run (daily API quota exhausted): **run it on the
+  live site after deploy.** All major search and AI crawlers (Googlebot,
+  bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot) got
+  200s from the live site on 11 December.
+
+### Still open from this round
+
+- Home testimonials are July sample data shown with Google badges and stars.
+- Careers lists seeded sample vacancies that say so and closed on 8 August.
+- "SupaImara" can read as "Supalmara" in Manrope (capital I vs l).
+
+---
+
+## Previous session — 29 November 2026 (pre-launch technical round)
 
 Branch **`prelaunch-checklist`**, uncommitted when the session ended (commit and
 push only on request). Design round 2 *was* merged to `main` and is live. The full

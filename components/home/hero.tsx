@@ -26,8 +26,7 @@ export function HomeHero() {
       <div className="container-site relative flex flex-col items-center justify-center gap-6 pb-28 pt-44 text-center md:pb-36 md:pt-52 lg:pb-44 lg:pt-60">
         <p
           className={cn(
-            "flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 backdrop-blur-sm",
-            "animate-in fade-in slide-in-from-bottom-10 fill-mode-backwards duration-500 ease-out"
+            "flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 backdrop-blur-sm"
           )}
         >
           <span
@@ -39,11 +38,12 @@ export function HomeHero() {
           </span>
         </p>
 
+        {/* No entrance animation on the headline: it is the page's Largest
+            Contentful Paint, and fading it in held LCP back by ~0.6 s. */}
         <h1
           className={cn(
             "max-w-5xl text-balance font-extrabold leading-[0.98] tracking-[-0.04em] text-white",
-            "text-[clamp(3.5rem,10vw,7.5rem)]",
-            "animate-in fade-in slide-in-from-bottom-10 fill-mode-backwards delay-100 duration-500 ease-out"
+            "text-[clamp(3.5rem,10vw,7.5rem)]"
           )}
         >
           Building Stronger.{" "}

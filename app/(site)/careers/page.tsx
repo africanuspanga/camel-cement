@@ -8,21 +8,9 @@ import { Badge } from "@/components/ui/badge";
 import { createPublicClient } from "@/lib/supabase/public";
 import { Button } from "@/components/ui/button";
 import {
-  AwardIcon,
   BriefcaseIcon,
   CalendarIcon,
-  GraduationCapIcon,
-  HandshakeIcon,
-  HardHatIcon,
-  HeartHandshakeIcon,
-  LeafIcon,
-  LightbulbIcon,
   MapPinIcon,
-  QuoteIcon,
-  ScaleIcon,
-  ShieldCheckIcon,
-  TrendingUpIcon,
-  UsersIcon,
 } from "lucide-react";
 
 export const metadata: Metadata = pageMetadata({
@@ -38,32 +26,26 @@ export const revalidate = 300;
 
 const whyWorkWithUs = [
   {
-    icon: TrendingUpIcon,
     title: "Career Growth",
     body: "Opportunities to develop your skills and progress professionally.",
   },
   {
-    icon: GraduationCapIcon,
     title: "Learning & Development",
     body: "Continuous learning and training to support your growth.",
   },
   {
-    icon: ShieldCheckIcon,
     title: "A Safe & Supportive Workplace",
     body: "An environment built on respect, teamwork, and wellbeing.",
   },
   {
-    icon: AwardIcon,
     title: "Competitive Benefits",
     body: "Remuneration and benefits designed to support our employees.",
   },
   {
-    icon: UsersIcon,
     title: "A Culture of Collaboration",
     body: "Work alongside talented people and contribute to meaningful projects.",
   },
   {
-    icon: HardHatIcon,
     title: "A Chance to Make an Impact",
     body: "Be part of the work contributing to Tanzania's growth and development.",
   },
@@ -72,32 +54,26 @@ const whyWorkWithUs = [
 /** "Life at Camel Cement" values, from the client's website review. */
 const cultureValues = [
   {
-    icon: ScaleIcon,
     title: "Integrity",
     body: "We do the right thing and build trust through honesty and accountability.",
   },
   {
-    icon: HandshakeIcon,
     title: "Teamwork",
     body: "We achieve more when we work together.",
   },
   {
-    icon: AwardIcon,
     title: "Excellence",
     body: "We strive to deliver our best in everything we do.",
   },
   {
-    icon: LightbulbIcon,
     title: "Innovation",
     body: "We welcome new ideas and continuously look for better ways to grow.",
   },
   {
-    icon: HeartHandshakeIcon,
     title: "Customer Focus",
     body: "We put our customers at the heart of what we do.",
   },
   {
-    icon: LeafIcon,
     title: "Sustainability",
     body: "We are committed to building a stronger future for our business, communities, and environment.",
   },
@@ -374,12 +350,8 @@ export default async function CareersPage() {
                 key={quote.slice(0, 32)}
                 className="flex h-full flex-col gap-4 rounded-lg border border-concrete-200 bg-white p-7 shadow-[0_1px_2px_rgba(20,31,23,0.05)]"
               >
-                <QuoteIcon
-                  className="size-7 text-camel-yellow-500"
-                  aria-hidden="true"
-                />
-                <blockquote className="text-[15px] leading-relaxed text-concrete-800">
-                  {quote}
+                <blockquote className="text-base leading-relaxed text-concrete-800">
+                  &ldquo;{quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-auto border-t border-concrete-100 pt-4 text-sm font-semibold text-concrete-600">
                   Camel Cement team member

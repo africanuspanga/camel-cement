@@ -175,7 +175,7 @@ export default async function NewsPage({
               {rest.map((article) => (
                 <article
                   key={article.slug}
-                  className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-all duration-[220ms] hover:-translate-y-[3px] hover:border-concrete-200 hover:shadow-card"
+                  className="group relative flex flex-col overflow-hidden rounded-lg border border-concrete-200 bg-white shadow-[0_1px_2px_rgba(20,31,23,0.05)] transition-shadow duration-200 hover:shadow-card"
                 >
                   <ArticleImage
                     src={article.image}
