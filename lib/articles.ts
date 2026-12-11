@@ -1124,7 +1124,7 @@ export const articles: Article[] = [
   },
   {
     slug: "how-to-choose-the-right-cement",
-    image: "/blog-images/new-range-seven-bags.jpg",
+    image: "/blog-images/new-range-lineup.jpg",
     title: "How to Choose the Right Cement for Your Construction Project",
     excerpt:
       "Different construction activities require different cement characteristics. This guide explains how strength class, early strength development and project type can help you make a better choice.",
