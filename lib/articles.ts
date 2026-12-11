@@ -1140,7 +1140,7 @@ export const articles: Article[] = [
   },
   {
     slug: "42-5-and-32-5-cement-grades-explained",
-    image: "/blog-images/new-range-grades.jpg",
+    image: "/blog-images/new-range-grades-split.jpg",
     title: "42.5 and 32.5 Cement Grades Explained",
     excerpt:
       "The numbers and letters printed on a cement bag communicate important performance information. Learn what 32.5, 42.5, N and R mean.",
@@ -1172,7 +1172,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cement-storage-mistakes",
-    image: "/blog-images/new-range-storage.jpg",
+    image: "/blog-images/new-range-group.jpg",
     title: "Seven Cement Storage Mistakes That Can Affect Quality",
     excerpt:
       "Cement can lose performance when exposed to moisture or stored incorrectly. Avoid these common storage mistakes on construction sites and in shops.",
