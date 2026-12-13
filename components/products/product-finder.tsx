@@ -270,7 +270,7 @@ function OptionCards<T extends string>({
 export function ProductFinder({
   prices,
 }: {
-  prices?: Record<string, number>;
+  prices?: Record<string, number> | null;
 }) {
   const [step, setStep] = useState(0);
   const [showResult, setShowResult] = useState(false);
@@ -461,7 +461,7 @@ function FinderResult({
   reasons: string[];
   hasSpecification: boolean;
   onRestart: () => void;
-  prices?: Record<string, number>;
+  prices?: Record<string, number> | null;
 }) {
   return (
     <div className="mx-auto max-w-5xl space-y-10">

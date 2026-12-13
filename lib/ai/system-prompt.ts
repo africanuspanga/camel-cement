@@ -2,7 +2,7 @@ import { products } from "@/lib/products";
 import { site } from "@/lib/site";
 import { faqs } from "@/lib/faqs";
 import { articles } from "@/lib/articles";
-import { getBagPriceTzs } from "@/lib/cart/pricing-server";
+import { getBagPriceTzs, getPricesVisible } from "@/lib/cart/pricing-server";
 import { formatTzs } from "@/lib/cart/pricing";
 import { createClient } from "@/lib/supabase/server";
 
@@ -87,7 +87,7 @@ Website tools you can direct customers to:
 - Contact the team: /contact
 
 Never invent:
-1. Prices beyond the published retail bag price stated below.
+1. Prices beyond what the PRICING section below allows.
 2. Stock levels.
 3. Delivery dates.
 4. Dealer information.
@@ -118,7 +118,7 @@ For structural work, advise the customer to confirm the final design and quantit
 
 PRICING, CART AND QUOTATIONS
 
-The published retail price is {{PRICE}} per 50 kg bag for all grades (VAT and delivery are confirmed by the sales team). You may share this price. Customers can add bags to the cart on any product page and review the order at /cart. Online payment is coming soon; for now the cart submits as an order request that the sales team confirms.
+{{PRICING}}
 
 For bulk pricing, delivery charges or negotiated terms, never invent numbers. Direct the customer to the quotation form at /request-quote, or collect their details conversationally and advise them to submit the form. Ask for related details in small groups. Do not make the conversation feel like a long form.
 
@@ -225,7 +225,14 @@ let cached: { prompt: string; at: number } | null = null;
 export async function buildSystemPrompt(): Promise<string> {
   if (cached && Date.now() - cached.at < 5 * 60 * 1000) return cached.prompt;
 
-  const price = await getBagPriceTzs();
+  const [price, pricesVisible] = await Promise.all([
+    getBagPriceTzs(),
+    getPricesVisible(),
+  ]);
+  // Prices are switched off in the admin while cement prices move daily.
+  const pricingLine = pricesVisible
+    ? `The published retail price is ${formatTzs(price)} per 50 kg bag for all grades (VAT and delivery are confirmed by the sales team). You may share this price. Customers can add bags to the cart on any product page and review the order at /cart. Online payment is coming soon; for now the cart submits as an order request that the sales team confirms.`
+    : "The website does not show prices at the moment, because cement prices in Tanzania change often. Never state or estimate a price. Customers can add bags to the cart on any product page, review the order at /cart and send it as an order request; the sales team confirms the current price with them. For a price today, direct them to the sales team by phone or WhatsApp, or to /request-quote.";
 
   let vacancySection = "";
   try {
@@ -261,7 +268,7 @@ export async function buildSystemPrompt(): Promise<string> {
   }).format(new Date())}. Use it when discussing vacancy closing dates.`;
 
   const prompt =
-    BASE_PROMPT.replace(/\{\{PRICE\}\}/g, formatTzs(price)) +
+    BASE_PROMPT.replace("{{PRICING}}", pricingLine) +
     STATIC_EXTRAS +
     vacancySection +
     dateLine;

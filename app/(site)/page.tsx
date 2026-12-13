@@ -7,7 +7,7 @@ import Image from "next/image";
 import { HomeHero } from "@/components/home/hero";
 import { AmsonsBand } from "@/components/home/amsons-band";
 import { TestimonialsSection } from "@/components/home/testimonials";
-import { getProductPricesTzs } from "@/lib/cart/pricing-server";
+import { getPublicPrices } from "@/lib/cart/pricing-server";
 import { ProductCard } from "@/components/site/product-card";
 import { Section, SectionHeading } from "@/components/site/section";
 import { FeatureRows } from "@/components/site/feature-rows";
@@ -114,7 +114,7 @@ const projectCategories = [
 ];
 
 export default async function HomePage() {
-  const prices = await getProductPricesTzs();
+  const prices = await getPublicPrices();
   const latestArticles = articles.slice(0, 3);
   // Gallery photography for the projects section; falls back to designed
   // placeholders until files exist in public/gallery.
@@ -186,7 +186,7 @@ export default async function HomePage() {
                 key={product.slug}
                 product={product}
                 priority={i < 2}
-                priceTzs={prices[product.slug]}
+                priceTzs={prices?.[product.slug]}
               />
             ))}
           </div>

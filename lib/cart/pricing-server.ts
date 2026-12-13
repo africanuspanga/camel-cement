@@ -6,27 +6,51 @@ import { products } from "@/lib/products";
 /** Price per 50 kg bag for every product slug. */
 export type ProductPrices = Record<string, number>;
 
+type PriceSetting = { amount: number; showPrices: boolean };
+
 /**
- * Live bag price from site_settings (key: cement_price_tzs), admin-editable.
- * Deduplicated per render; falls back to the default when Supabase is unavailable.
+ * The `cement_price_tzs` site setting: the fallback bag price plus the
+ * "show prices" switch staff flip in Admin → Products. The switch lives inside
+ * this setting's JSON because the public read policy (migration 0003) already
+ * covers this key, so no migration is needed.
+ *
+ * Prices stay hidden unless `show_prices` is explicitly true. Cement prices in
+ * Tanzania move daily (client request, December 2026), so a missing value, a
+ * failed read or no Supabase at all all mean "hidden".
  */
-export const getBagPriceTzs = cache(async (): Promise<number> => {
+const getPriceSetting = cache(async (): Promise<PriceSetting> => {
+  const fallback: PriceSetting = { amount: PRICE_PER_BAG_TZS, showPrices: false };
   try {
     const supabase = createPublicClient();
-    if (!supabase) return PRICE_PER_BAG_TZS;
+    if (!supabase) return fallback;
     const { data } = await supabase
       .from("site_settings")
       .select("value")
       .eq("key", "cement_price_tzs")
       .maybeSingle();
-    const amount = Number(
-      (data?.value as { amount?: number } | null)?.amount
-    );
-    return Number.isFinite(amount) && amount > 0 ? amount : PRICE_PER_BAG_TZS;
+    const value = (data?.value ?? null) as {
+      amount?: number;
+      show_prices?: boolean;
+    } | null;
+    const amount = Number(value?.amount);
+    return {
+      amount: Number.isFinite(amount) && amount > 0 ? amount : PRICE_PER_BAG_TZS,
+      showPrices: value?.show_prices === true,
+    };
   } catch {
-    return PRICE_PER_BAG_TZS;
+    return fallback;
   }
 });
+
+/** Live fallback bag price (admin-editable). Deduplicated per render. */
+export const getBagPriceTzs = cache(
+  async (): Promise<number> => (await getPriceSetting()).amount
+);
+
+/** Whether the public site shows prices at all. */
+export const getPricesVisible = cache(
+  async (): Promise<boolean> => (await getPriceSetting()).showPrices
+);
 
 /**
  * Per-product bag prices, keyed by slug. Each product uses its own
@@ -65,3 +89,13 @@ export const getProductPricesTzs = cache(async (): Promise<ProductPrices> => {
 export function priceFor(prices: ProductPrices, slug: string): number {
   return prices[slug] ?? PRICE_PER_BAG_TZS;
 }
+
+/**
+ * What public pages should render: the per-product prices when staff have
+ * prices switched on, or null when they are hidden. Every public surface reads
+ * this, never `getProductPricesTzs()` directly, so one switch hides them all.
+ */
+export const getPublicPrices = cache(
+  async (): Promise<ProductPrices | null> =>
+    (await getPricesVisible()) ? getProductPricesTzs() : null
+);

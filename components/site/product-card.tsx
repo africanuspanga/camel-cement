@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ProductBagImage } from "@/components/site/product-bag-image";
 import { Button } from "@/components/ui/button";
 import { AddToCartButton } from "@/components/cart/add-to-cart";
-import { PRICE_PER_BAG_TZS, formatTzs } from "@/lib/cart/pricing";
+import { formatTzs } from "@/lib/cart/pricing";
 import type { Product } from "@/lib/products";
 import { ArrowRightIcon, CalculatorIcon } from "lucide-react";
 
@@ -23,12 +23,13 @@ function lowerFirst(value: string) {
 export function ProductCard({
   product,
   priority = false,
-  priceTzs = PRICE_PER_BAG_TZS,
+  priceTzs,
   headingLevel = "h3",
 }: {
   product: Product;
   priority?: boolean;
-  priceTzs?: number;
+  /** Omit (or pass null) while prices are switched off in the admin. */
+  priceTzs?: number | null;
   /** "h2" where the grid sits straight under the page h1 (e.g. /products). */
   headingLevel?: "h2" | "h3";
 }) {
@@ -94,14 +95,16 @@ export function ProductCard({
         </p>
 
         <div className="relative z-10 mt-auto space-y-3.5 border-t border-concrete-100 pt-4">
-          <div className="flex items-end justify-between gap-3">
+          {/* Prices are switched off in the admin while cement prices move
+              daily; the card then goes straight to the action. */}
+          {priceTzs != null ? (
             <p className="text-xl font-bold tabular-nums leading-none text-concrete-950">
               {formatTzs(priceTzs)}
               <span className="ml-1.5 text-xs font-medium text-concrete-600">
                 per {product.bagSize}
               </span>
             </p>
-          </div>
+          ) : null}
           {/* One primary action. "View Details" and "Calculate" step back to
               text links — two competing pills is what made the card read as a
               template rather than a shopfront. The links carry py-2.5 with a
