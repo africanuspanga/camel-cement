@@ -87,7 +87,8 @@ function CartLine({
 }: {
   product: Product;
   qty: number;
-  pricePerBag: number;
+  /** Null while prices are switched off in the admin. */
+  pricePerBag: number | null;
 }) {
   const { addBags, setBags, remove } = useCart();
 
@@ -122,10 +123,12 @@ function CartLine({
             {product.friendlyName}
           </Link>
         </p>
-        <p className="mt-0.5 text-sm text-concrete-600">
-          <span className="tabular-nums">{formatTzs(pricePerBag)}</span> per
-          bag
-        </p>
+        {pricePerBag != null ? (
+          <p className="mt-0.5 text-sm text-concrete-600">
+            <span className="tabular-nums">{formatTzs(pricePerBag)}</span> per
+            bag
+          </p>
+        ) : null}
       </div>
 
       <div className="flex items-center gap-1.5">
@@ -161,9 +164,11 @@ function CartLine({
         </Button>
       </div>
 
-      <p className="w-32 text-right text-base font-bold tabular-nums text-concrete-950 max-sm:ml-auto sm:w-36">
-        {formatTzs(qty * pricePerBag)}
-      </p>
+      {pricePerBag != null ? (
+        <p className="w-32 text-right text-base font-bold tabular-nums text-concrete-950 max-sm:ml-auto sm:w-36">
+          {formatTzs(qty * pricePerBag)}
+        </p>
+      ) : null}
 
       <Button
         type="button"
@@ -181,7 +186,7 @@ function CartLine({
 
 /* ── Empty state ────────────────────────────────────────────── */
 
-function EmptyCart({ fromPrice }: { fromPrice: number }) {
+function EmptyCart({ fromPrice }: { fromPrice: number | null }) {
   return (
     <div className="mx-auto max-w-xl rounded-2xl border border-concrete-200 bg-concrete-50 px-6 py-14 text-center md:py-16">
       <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-camel-green-50 text-camel-green-700">
@@ -189,8 +194,9 @@ function EmptyCart({ fromPrice }: { fromPrice: number }) {
       </div>
       <h2 className="mt-5 text-h3 text-concrete-950">Your cart is empty</h2>
       <p className="mx-auto mt-3 max-w-sm text-[15px] leading-relaxed text-concrete-800">
-        Add bags of any Camel Cement grade and we will put together your order
-        — prices start from {formatTzs(fromPrice)} per 50 kg bag.
+        {fromPrice != null
+          ? `Add bags of any Camel Cement grade and we will put together your order — prices start from ${formatTzs(fromPrice)} per 50 kg bag.`
+          : "Add bags of any Camel Cement grade and we will put together your order. Our sales team confirms the price with you."}
       </p>
       <Button
         asChild
@@ -222,11 +228,20 @@ function CartSkeleton() {
 
 /* ── Cart view ──────────────────────────────────────────────── */
 
-export function CartView({ prices }: { prices: Record<string, number> }) {
+/**
+ * `prices` is null while prices are switched off in Admin → Products: the cart
+ * then shows bags and weight only, and its main action sends the order request.
+ */
+export function CartView({
+  prices,
+}: {
+  prices: Record<string, number> | null;
+}) {
   const { ready, items, totalBags } = useCart();
   const [payOpen, setPayOpen] = React.useState(false);
 
-  const priceOf = (slug: string) => prices[slug] ?? 0;
+  const showPrices = prices !== null;
+  const priceOf = (slug: string) => prices?.[slug] ?? 0;
 
   const lineItems = products.flatMap((product) => {
     const item = items.find((entry) => entry.slug === product.slug);
@@ -240,7 +255,9 @@ export function CartView({ prices }: { prices: Record<string, number> }) {
     (total, { product, qty }) => total + qty * priceOf(product.slug),
     0
   );
-  const fromPrice = Math.min(...products.map((p) => priceOf(p.slug)));
+  const fromPrice = showPrices
+    ? Math.min(...products.map((p) => priceOf(p.slug)))
+    : null;
 
   return (
     <Section surface="white" className="pt-10 md:pt-12 lg:pt-14">
@@ -259,7 +276,7 @@ export function CartView({ prices }: { prices: Record<string, number> }) {
                     key={product.slug}
                     product={product}
                     qty={qty}
-                    pricePerBag={priceOf(product.slug)}
+                    pricePerBag={showPrices ? priceOf(product.slug) : null}
                   />
                 ))}
               </ul>
@@ -288,8 +305,10 @@ export function CartView({ prices }: { prices: Record<string, number> }) {
                             {product.friendlyName}
                           </p>
                           <p className="text-xs font-semibold tabular-nums text-concrete-600">
-                            {product.grade} ·{" "}
-                            {formatTzs(priceOf(product.slug))}
+                            {product.grade}
+                            {showPrices
+                              ? ` · ${formatTzs(priceOf(product.slug))}`
+                              : null}
                           </p>
                         </div>
                         <AddToCartButton
@@ -320,25 +339,42 @@ export function CartView({ prices }: { prices: Record<string, number> }) {
                     {formatBagsWeight(totalBags)}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between gap-4 border-t border-concrete-200 pt-4">
-                  <dt className="font-bold text-concrete-950">Subtotal</dt>
-                  <dd className="text-xl font-bold tabular-nums text-concrete-950">
-                    {formatTzs(subtotal)}
-                  </dd>
-                </div>
+                {showPrices ? (
+                  <div className="flex items-center justify-between gap-4 border-t border-concrete-200 pt-4">
+                    <dt className="font-bold text-concrete-950">Subtotal</dt>
+                    <dd className="text-xl font-bold tabular-nums text-concrete-950">
+                      {formatTzs(subtotal)}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
               <p className="mt-4 text-sm leading-relaxed text-concrete-600">
-                Delivery charges confirmed by our sales team.
+                {showPrices
+                  ? "Delivery charges confirmed by our sales team."
+                  : "Cement prices change often, so our sales team confirms today’s price and delivery with you."}
               </p>
-              <Button
-                type="button"
-                size="lg"
-                onClick={() => setPayOpen(true)}
-                className="mt-6 h-12 w-full rounded-full bg-camel-yellow-500 font-bold text-camel-black hover:bg-camel-yellow-600"
-              >
-                <CreditCardIcon aria-hidden="true" />
-                Pay Now
-              </Button>
+              {showPrices ? (
+                <Button
+                  type="button"
+                  size="lg"
+                  onClick={() => setPayOpen(true)}
+                  className="mt-6 h-12 w-full rounded-full bg-camel-yellow-500 font-bold text-camel-black hover:bg-camel-yellow-600"
+                >
+                  <CreditCardIcon aria-hidden="true" />
+                  Pay Now
+                </Button>
+              ) : (
+                <Button
+                  asChild
+                  size="lg"
+                  className="mt-6 h-12 w-full rounded-full bg-camel-yellow-500 font-bold text-camel-black hover:bg-camel-yellow-600"
+                >
+                  <Link href="/order">
+                    Send Order Request
+                    <ArrowRightIcon aria-hidden="true" />
+                  </Link>
+                </Button>
+              )}
               <p className="mt-4 text-center text-sm">
                 <Link
                   href="/request-quote"

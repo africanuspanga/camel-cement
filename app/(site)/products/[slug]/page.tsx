@@ -33,7 +33,7 @@ import { JsonLd, breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
 import { pageMetadata } from "@/lib/metadata";
 import { AddToCartButton } from "@/components/cart/add-to-cart";
 import { formatTzs } from "@/lib/cart/pricing";
-import { getProductPricesTzs, priceFor } from "@/lib/cart/pricing-server";
+import { getPublicPrices } from "@/lib/cart/pricing-server";
 import {
   ArrowRightIcon,
   CalculatorIcon,
@@ -85,8 +85,9 @@ export default async function ProductDetailPage({
     if (replacement) permanentRedirect(`/products/${replacement}`);
     notFound();
   }
-  const prices = await getProductPricesTzs();
-  const priceTzs = priceFor(prices, product.slug);
+  // Null while prices are switched off in Admin → Products.
+  const prices = await getPublicPrices();
+  const priceTzs = prices?.[product.slug] ?? null;
 
   const compareProduct = getProduct(product.compareWith);
   const relatedProducts = products.filter((p) => p.slug !== product.slug);
@@ -212,17 +213,24 @@ export default async function ProductDetailPage({
                   </dd>
                 </div>
               </dl>
-              <div>
-                <p className="text-2xl font-bold tabular-nums text-concrete-950">
-                  {formatTzs(priceTzs)}{" "}
-                  <span className="text-base font-semibold text-concrete-800">
-                    per 50 kg bag
-                  </span>
+              {priceTzs != null ? (
+                <div>
+                  <p className="text-2xl font-bold tabular-nums text-concrete-950">
+                    {formatTzs(priceTzs)}{" "}
+                    <span className="text-base font-semibold text-concrete-800">
+                      per 50 kg bag
+                    </span>
+                  </p>
+                  <p className="mt-1 text-sm text-concrete-600">
+                    VAT and delivery confirmed at checkout.
+                  </p>
+                </div>
+              ) : (
+                <p className="text-sm text-concrete-600">
+                  Add bags to your cart and send the order. Our sales team
+                  confirms today&rsquo;s price and delivery with you.
                 </p>
-                <p className="mt-1 text-sm text-concrete-600">
-                  VAT and delivery confirmed at checkout.
-                </p>
-              </div>
+              )}
               <div className="flex flex-wrap gap-3">
                 <AddToCartButton slug={product.slug} size="lg" />
                 <Button
@@ -434,7 +442,7 @@ export default async function ProductDetailPage({
               <ProductCard
                 key={related.slug}
                 product={related}
-                priceTzs={priceFor(prices, related.slug)}
+                priceTzs={prices?.[related.slug]}
               />
             ))}
           </div>

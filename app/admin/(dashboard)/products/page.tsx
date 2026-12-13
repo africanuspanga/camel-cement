@@ -4,9 +4,10 @@ import { Database } from "lucide-react";
 
 import { PageHeader } from "@/components/admin/page-header";
 import { PriceCard } from "@/components/admin/products/price-card";
+import { PriceVisibilityCard } from "@/components/admin/products/price-visibility-card";
 import { ProductActiveSwitch } from "@/components/admin/product-active-switch";
 import { ProductPriceField } from "@/components/admin/products/product-price-field";
-import { getBagPriceTzs } from "@/lib/cart/pricing-server";
+import { getBagPriceTzs, getPricesVisible } from "@/lib/cart/pricing-server";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Card } from "@/components/ui/card";
 import { products as fallbackProducts } from "@/lib/products";
@@ -41,7 +42,10 @@ interface ProductCardData {
 
 export default async function ProductsPage() {
   const supabase = await createClient();
-  const currentPrice = await getBagPriceTzs();
+  const [currentPrice, pricesVisible] = await Promise.all([
+    getBagPriceTzs(),
+    getPricesVisible(),
+  ]);
 
   let items: ProductCardData[] = [];
   let fromDatabase = false;
@@ -88,8 +92,10 @@ export default async function ProductsPage() {
     <div className="space-y-5">
       <PageHeader
         title="Products"
-        description="The Camel Cement grades shown on the public website. Set each product's own bag price, or leave it empty to use the default."
+        description="The Camel Cement grades shown on the public website. Prices are hidden from customers until you switch them on below. Set each product's own bag price, or leave it empty to use the default."
       />
+
+      <PriceVisibilityCard visible={pricesVisible} />
 
       <PriceCard currentPrice={currentPrice} />
 

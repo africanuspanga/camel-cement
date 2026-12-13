@@ -118,8 +118,15 @@ export function articleJsonLd(article: Article): object {
   };
 }
 
-/** Product schema for a cement product page. */
-export function productJsonLd(product: Product, priceTzs: number): object {
+/**
+ * Product schema for a cement product page. `priceTzs` is null while prices
+ * are switched off: the Offer is left out then, because an Offer without a
+ * price is invalid for Google and a stale price is worse than none.
+ */
+export function productJsonLd(
+  product: Product,
+  priceTzs: number | null
+): object {
   const url = absoluteUrl(`/products/${product.slug}`);
   return {
     "@context": "https://schema.org",
@@ -143,14 +150,18 @@ export function productJsonLd(product: Product, priceTzs: number): object {
       { "@type": "PropertyValue", name: "Bag size", value: product.bagSize },
       { "@type": "PropertyValue", name: "Standard", value: CEMENT_STANDARD },
     ],
-    offers: {
-      "@type": "Offer",
-      url,
-      price: priceTzs,
-      priceCurrency: "TZS",
-      availability: "https://schema.org/InStock",
-      seller: organizationRef,
-    },
+    ...(priceTzs != null
+      ? {
+          offers: {
+            "@type": "Offer",
+            url,
+            price: priceTzs,
+            priceCurrency: "TZS",
+            availability: "https://schema.org/InStock",
+            seller: organizationRef,
+          },
+        }
+      : {}),
   };
 }
 

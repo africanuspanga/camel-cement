@@ -7,10 +7,10 @@ Last updated: 11 December 2026.
 This file is the single source of truth for where the project stands. Read it
 before starting work. Update it when you finish a meaningful chunk.
 
-**Starting a new session?** Read *Last session* immediately below first. It is
-the current state of play and names the work left unfinished (migration 0005
-first). The design round
-under it explains a brand reversal (green) that earlier rounds argued against.
+**Starting a new session?** Read *Last session* immediately below first, and
+work through its **Start here** list in order (migration 0005 first). The
+design round further down explains a brand reversal (green) that earlier rounds
+argued against.
 
 ---
 
@@ -29,21 +29,70 @@ Tailwind v4, shadcn/ui, Supabase (Postgres + Auth + Storage), deployed on Vercel
 
 ---
 
+## Pricing switch — 14 December 2026 (uncommitted on `final-review`)
+
+The client asked to hide all prices because cement prices in Tanzania change
+daily. Customers still add bags to the cart and send order requests.
+
+- Switch: **Admin → Products → "Prices on the website"**
+  (`components/admin/products/price-visibility-card.tsx`, action
+  `setPricesVisible` in `lib/admin/pricing-actions.ts`).
+- Stored as `show_prices` **inside the existing `cement_price_tzs` setting's
+  JSON**, so the public read policy from migration 0003 already covers it and
+  no migration is needed. `updateBagPrice` keeps the flag when it writes.
+- **Hidden unless `show_prices` is exactly true.** A missing value, a failed
+  read or no Supabase all mean hidden. Re-running `seed-extras.ts` resets the
+  setting, so prices go back to hidden.
+- Public pages read **`getPublicPrices()`** (null while hidden), never
+  `getProductPricesTzs()` directly. Hidden means: no price on cards or product
+  pages, no Offer in Product JSON-LD, the cart shows bags and weight with a
+  "Send Order Request" button instead of a subtotal and "Pay Now", and the AI
+  assistant is told never to state a price.
+
 ## Last session — 11 December 2026 (final review, analytics, new bags)
 
-Branch **`final-review`**, uncommitted when the session ended (commit and push
-only on request).
+**Everything is merged to `main` and live** on www.camelcement.com. Working
+branch `final-review` matches `main` apart from this handover. Vercel deploys
+automatically on every push to `main` (project `rhotia-finanace/camel-cement`;
+it reports a "Vercel" status on the GitHub commit, readable with
+`gh api repos/africanuspanga/camel-cement/commits/<sha>/statuses`).
+
+| Commit on main | What shipped |
+|---|---|
+| `3f2fbd2` (from `bc971e9`) | Analytics, card audit, event story, old-bag stills replaced, favicon, speed |
+| `b4711fa` (from `4e8b031`) | "How to Choose" uses the studio lineup of all seven bags |
+| `cf508ba` (from `68b247f`) | "Grades Explained" and "Storage Mistakes" use clean renders too |
+
+### Start here next session
+
+1. **Apply migration 0005** (blocking; details below). Then open the live site
+   on a phone, wait a minute, and check Admin → Analytics shows the visit.
+2. **Run PageSpeed** (https://pagespeed.web.dev) on the live homepage, mobile
+   and desktop. It could not run on 11 Dec (Google API quota). Note the scores
+   here.
+3. **Check mobile visually.** Still never done in a real narrow viewport (the
+   Chrome extension cannot resize the window). Use Chrome DevTools device mode.
+4. **Client decisions** to chase (see *Still open* at the end of this section).
+5. Optional tidy-up: `npm uninstall motion react-use-measure` (unused now);
+   set `ANALYTICS_SALT` in Vercel (setting it later changes visitor ids once,
+   which only splits one day's unique-visitor count).
+6. The 29 November list further down is still open (Search Console, GA4 key
+   events, cookie consent, OpenAI budget, firewall rate limits, direct-to-
+   storage uploads, replace `xlsx`, function region, 4 broken gallery rows).
 
 ### ⚠️ Blocking: apply migration 0005
 
 Admin → Analytics reads `public.web_analytics_report()` from
 **`supabase/migrations/0005_web_analytics.sql`**, which is **not applied yet**
 (the Supabase CLI token in `.env.local` was rejected: "Invalid access token").
-Until it is, the page shows a "not switched on yet" notice and the collector's
-inserts fail on the new columns. Apply it with `npx supabase login`, then the
-push commands under *Database*, or paste the file into the Supabase SQL editor.
-It was tested against a local Supabase Postgres: correct figures for staff,
-refused for non-staff and anon.
+Apply it with `npx supabase login`, then the push commands under *Database*,
+or paste the file into the Supabase SQL editor. It was tested against a local
+Supabase Postgres: correct figures for staff, refused for non-staff and anon.
+
+Until it is applied, the live site is fine for visitors, but: the analytics
+page and the overview strip show a "not switched on yet" notice, **no visits
+are being recorded**, and every page view logs `[analytics] insert failed`
+in the Vercel function logs (the insert names columns that do not exist yet).
 
 ### Web analytics (first-party, cookieless)
 
@@ -54,6 +103,8 @@ refused for non-staff and anon.
 - Collector: `app/api/analytics/route.ts` + `lib/web-analytics.ts`. Always
   answers 204. **Records only when `VERCEL_ENV=production` or
   `ANALYTICS_COLLECT=1`**, so previews and `next dev` never pollute the live
+  figures. **`.env.local` points at the live database**, so setting
+  `ANALYTICS_COLLECT=1` locally writes test visits into the client's real
   figures. Bots, `/admin`, `/api` and `/auth` are skipped. A visitor is an HMAC
   of date + IP + user agent (salt `ANALYTICS_SALT`, falling back to the service
   role key); no IP or user agent is stored, and ids change daily.
@@ -61,6 +112,9 @@ refused for non-staff and anon.
   `components/admin/traffic-section.tsx`, data shaped in `lib/admin/traffic.ts`
   (source names, product names, contact-action labels). The overview page has
   a "Website traffic" strip. Days are Africa/Dar_es_Salaam.
+- The dashboard was checked only with sample figures on a temporary local
+  page. The real admin was not opened: the only staff login is a production
+  credential, so a person signs in, not an agent.
 - A new `generate_lead` form value needs a row in `ACTIONS` in
   `lib/admin/traffic.ts`, or it will not show on the dashboard.
 
@@ -78,31 +132,55 @@ refused for non-staff and anon.
 
 - New story: `camel-cement-customer-appreciation-cocktail` (event 1 Dec, dated
   2 Dec because the copy says "yesterday"). `Article.gallery` renders extra
-  photos under the text.
-- **No old-bag stills remain.** About, Gallery and three articles now use crops
-  of the client's event photos (`public/blog-images/new-range-*.jpg`,
-  `customer-appreciation-*.jpg`, `public/about-new-range-unveiling.jpg`). The
-  **hero video still shows the old kraft bags; the client said that is fine.**
+  photos under the text. Source photos: the client's WhatsApp images of
+  5 Dec in `~/Downloads`.
+- **No old-bag stills remain.** The **hero video still shows the old kraft
+  bags; the client said that is fine** (also used by the Gallery "brand film").
+- The three Product Guidance / Quality articles use **clean renders built from
+  `public/products/*.png`**, not photos: `new-range-lineup.jpg` (How to
+  Choose), `new-range-grades-split.jpg` (32.5 pair apart from the five 42.5),
+  `new-range-group.jpg` (Storage Mistakes). Each keeps every bag inside the
+  middle 90% of the width, because 16:10 news cards crop the sides of these
+  16:9 images. Bags overlap with the left neighbour on top, so overlaps hide
+  only the side panel, never the product name.
+- Event photos are used on the story itself, About
+  (`public/about-new-range-unveiling.jpg`) and three new Gallery items.
+- Share images in `public/og/news/` were regenerated for all four changed
+  articles. A new article needs one (1200×630, under 250 KB).
 - Favicon and app icons were redrawn from the camel in the Camel Oil vector
   logo the client supplied (same yellow camel as the Camel Cement lockup).
+- For Amsons' main website the client was given three landscape PNGs of the
+  new range (in `~/Downloads`, "Camel Cement new bags 1–3"): lineup on white,
+  group on light grey, brand black with the Camel Cement | Amsons lockup.
 
 ### Speed
 
 - The homepage logo strip is a CSS marquee (`.logo-marquee` in `globals.css`);
-  the `motion` slider it replaced cost ~42 KB gzipped JS. `motion` and
-  `react-use-measure` are now unused in `package.json`.
+  the `motion` slider it replaced cost ~42 KB gzipped JS. Homepage JS is now
+  ~253 KB gzipped, most of it the React/Next baseline.
 - **Never put an entrance animation on a page's LCP element.** The hero `<h1>`
   faded in and held LCP back ~0.6 s; local production measurement went from
   1.2 s to 0.47 s (CLS 0).
-- PageSpeed Insights could not run (daily API quota exhausted): **run it on the
-  live site after deploy.** All major search and AI crawlers (Googlebot,
-  bingbot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot) got
-  200s from the live site on 11 December.
+- All major search and AI crawlers (Googlebot, bingbot, GPTBot, OAI-SearchBot,
+  ChatGPT-User, ClaudeBot, PerplexityBot) got 200s from the live site on
+  11 December; the new story is in the sitemap, `/llms.txt` and Article JSON-LD.
 
-### Still open from this round
+### Working locally
 
-- Home testimonials are July sample data shown with Google badges and stars.
-- Careers lists seeded sample vacancies that say so and closed on 8 August.
+- Start dev with `npx next dev -p 3100 -H 127.0.0.1`. On `localhost` Chrome
+  failed to load the page, and Next blocks its dev assets for hostnames it was
+  not started on (pages then never hydrate and look broken). Port 3000 belongs
+  to another project.
+- The "1 Issue" hydration warning in dev comes from the Grammarly extension,
+  not the site.
+
+### Still open from this round (client decisions)
+
+- Home testimonials are July sample data shown with Google badges, star ratings
+  and a 4.7 aggregate; their quotes use old grade names. Remove, or replace
+  with real reviews.
+- Careers lists seeded sample vacancies whose text says they are samples; they
+  closed on 8 August but are still listed.
 - "SupaImara" can read as "Supalmara" in Manrope (capital I vs l).
 
 ---
@@ -459,8 +537,10 @@ blanket profiles insert on signup.**
 
 ## Database
 
-Supabase project is **live**. Migrations in `supabase/migrations/`, 0001–0004 all
-applied. To push new ones:
+Supabase project is **live**. Migrations in `supabase/migrations/`, 0001–0004
+applied. **0005 (`0005_web_analytics.sql`) is written but NOT applied yet**; see
+*Last session*. If the push below fails with "Invalid access token", run
+`npx supabase login` first. To push new ones:
 
 ```bash
 export $(grep -E "^SUPABASE_(ACCESS_TOKEN|PROJECT_REF)=" .env.local | xargs)

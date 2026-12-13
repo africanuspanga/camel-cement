@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import { Section, Eyebrow } from "@/components/site/section";
 import { CartView } from "@/components/cart/cart-view";
-import { getProductPricesTzs } from "@/lib/cart/pricing-server";
+import { getPublicPrices } from "@/lib/cart/pricing-server";
 import { formatTzs } from "@/lib/cart/pricing";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,8 +18,9 @@ export const metadata: Metadata = pageMetadata({
 export const revalidate = 300;
 
 export default async function CartPage() {
-  const prices = await getProductPricesTzs();
-  const fromPrice = Math.min(...Object.values(prices));
+  // Null while prices are switched off in Admin → Products.
+  const prices = await getPublicPrices();
+  const fromPrice = prices ? Math.min(...Object.values(prices)) : null;
 
   return (
     <>
@@ -37,11 +38,21 @@ export default async function CartPage() {
             Your Cement Order
           </h1>
           <p className="max-w-2xl text-lead text-concrete-800">
-            Every Camel Cement grade is supplied in 50 kg bags, from{" "}
-            <span className="font-bold tabular-nums text-concrete-950">
-              {formatTzs(fromPrice)}
-            </span>{" "}
-            per bag. Adjust your quantities below, then send us your order.
+            {fromPrice != null ? (
+              <>
+                Every Camel Cement grade is supplied in 50 kg bags, from{" "}
+                <span className="font-bold tabular-nums text-concrete-950">
+                  {formatTzs(fromPrice)}
+                </span>{" "}
+                per bag. Adjust your quantities below, then send us your order.
+              </>
+            ) : (
+              <>
+                Every Camel Cement grade is supplied in 50 kg bags. Adjust
+                your quantities below, then send us your order and our sales
+                team will confirm the price.
+              </>
+            )}
           </p>
         </div>
       </Section>

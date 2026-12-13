@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { ProductCard } from "@/components/site/product-card";
-import { getProductPricesTzs } from "@/lib/cart/pricing-server";
+import { getPublicPrices } from "@/lib/cart/pricing-server";
 import { Section, SectionHeading, Eyebrow } from "@/components/site/section";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -38,7 +38,7 @@ const stickyCellClasses =
   "sticky left-0 z-10 w-44 min-w-44 bg-white whitespace-normal align-top";
 
 export default async function ProductsPage() {
-  const prices = await getProductPricesTzs();
+  const prices = await getPublicPrices();
   return (
     <>
       {/* Hero */}
@@ -89,7 +89,7 @@ export default async function ProductsPage() {
                 key={product.slug}
                 product={product}
                 priority={i < 2}
-                priceTzs={prices[product.slug]}
+                priceTzs={prices?.[product.slug]}
                 headingLevel="h2"
               />
             ))}
